@@ -15,8 +15,8 @@ const playfairDisplay = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Rolly Academy - Hệ thống Đào tạo & Đánh giá F&B bằng AI",
-  description: "Nền tảng đào tạo nhập vai thời gian thực bằng AI Voice Persona tiêu chuẩn 5 sao quốc tế",
+  title: "Rolly LMS - Hệ thống Đào tạo & Đánh giá F&B Trực tuyến",
+  description: "Nền tảng đào tạo LMS nhập vai thời gian thực bằng AI Voice và chuẩn hóa quy trình SOP",
   icons: {
     icon: [
       { url: "/icon.svg", type: "image/svg+xml" }
@@ -33,7 +33,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="vi" className={`${plusJakartaSans.variable} ${playfairDisplay.variable} h-full antialiased`}>
-      <body className="min-h-full font-sans bg-[#F8FAFC] text-[#0F172A] flex flex-col justify-between">
+      <body className="min-h-full font-sans bg-slate-50 text-slate-900 flex flex-col justify-between">
         {children}
       </body>
     </html>

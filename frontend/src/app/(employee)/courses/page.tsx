@@ -109,57 +109,61 @@ export function CoursesPage() {
 
   return (
     <div className="space-y-4 sm:space-y-6">
-      <EmployeeHeader breadcrumb="Học tập & Tài liệu" />
+      <EmployeeHeader breadcrumb="Khóa học & Tài liệu SOP" />
 
       {/* 1. Welcome & Stats Banner */}
-      <section className="bg-white rounded-2xl p-4 sm:p-6 lg:p-8 border border-[#EAE5D9] shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-6">
+      <section className="bg-white rounded-2xl p-4 sm:p-6 lg:p-8 border border-slate-200 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-6">
         <div className="max-w-xl min-w-0">
-          <h1 className="font-serif text-xl sm:text-2xl lg:text-[28px] font-bold text-[#0F172A] tracking-tight mb-2">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-[11px] font-semibold mb-2.5">
+            <BookOpen className="w-3.5 h-3.5" />
+            <span>Chương trình Đào tạo Tiêu chuẩn 2026</span>
+          </div>
+          <h1 className="font-sans text-xl sm:text-2xl lg:text-[26px] font-bold text-slate-900 tracking-tight mb-2">
             Xin chào, Sommelier Nguyễn Hoàng Long 👋
           </h1>
-          <p className="text-[#64748B] text-[13px] sm:text-[13.5px] leading-relaxed mb-4">
-            Lộ trình Chuyên gia Rượu vang &amp; Dịch vụ Bàn Cao cấp (Level 2). Đã hoàn thành 78% chỉ tiêu học tập chuyên sâu tháng 10/2026.
+          <p className="text-slate-600 text-[13px] sm:text-[14px] leading-relaxed mb-4">
+            Lộ trình Chuyên gia Rượu vang &amp; Dịch vụ Bàn Cao cấp (Level 2). Đã hoàn thành 78% chỉ tiêu học tập chuyên sâu tháng này.
           </p>
           <div className="space-y-1.5">
-            <div className="w-full bg-[#F1EFE9] h-2 rounded-full overflow-hidden">
-              <div className="bg-[#C69214] h-full rounded-full transition-all duration-500" style={{ width: "78%" }}></div>
+            <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+              <div className="bg-blue-600 h-full rounded-full transition-all duration-500" style={{ width: "78%" }}></div>
             </div>
-            <div className="flex items-center justify-between text-[11px] sm:text-[11.5px] font-medium text-[#475569]">
-              <span className="flex items-center gap-1.5 text-[#0F172A] font-semibold truncate">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#16A34A] shrink-0" />
+            <div className="flex items-center justify-between text-[11.5px] font-medium text-slate-600">
+              <span className="flex items-center gap-1.5 text-slate-800 font-semibold truncate">
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                 <span className="truncate">14/18 Học phần đã đạt chuẩn kiểm định</span>
               </span>
-              <span className="font-bold text-[#A67C1E] shrink-0">78%</span>
+              <span className="font-bold text-blue-600 shrink-0">78%</span>
             </div>
           </div>
         </div>
 
-        {/* 3 Stats Cards: Responsive flex on small screens */}
+        {/* 3 Stats Cards */}
         <div className="grid grid-cols-3 gap-2 sm:gap-3 shrink-0 w-full lg:w-auto">
-          <div className="bg-[#FAF9F5] border border-[#ECE5D8] rounded-xl p-2.5 sm:p-3.5 text-center min-w-0">
-            <span className="text-[9.5px] sm:text-[10px] font-bold tracking-wider text-[#94A3B8] uppercase block truncate">ĐIỂM TB</span>
-            <div className="text-base sm:text-lg lg:text-[20px] font-bold text-[#0F172A] mt-0.5 truncate">
-              84.2<span className="text-[11px] sm:text-[12px] text-[#64748B]">/100</span>
+          <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 sm:p-4 text-center min-w-0">
+            <span className="text-[10px] font-bold tracking-wider text-slate-500 uppercase block truncate">ĐIỂM TB</span>
+            <div className="text-base sm:text-lg lg:text-[20px] font-bold text-slate-900 mt-0.5 truncate">
+              84.2<span className="text-[12px] text-slate-500 font-normal">/100</span>
             </div>
-            <span className="inline-block mt-1 px-1.5 sm:px-2 py-0.5 bg-[#F4EEDB] text-[#8C6005] rounded-md text-[9.5px] sm:text-[10px] font-bold truncate max-w-full">
-              Distinction
+            <span className="inline-block mt-1 px-2 py-0.5 bg-blue-100 text-blue-800 rounded-md text-[10px] font-bold truncate max-w-full">
+              Khá giỏi
             </span>
           </div>
 
-          <div className="bg-[#FAF9F5] border border-[#ECE5D8] rounded-xl p-2.5 sm:p-3.5 text-center min-w-0">
-            <span className="text-[9.5px] sm:text-[10px] font-bold tracking-wider text-[#94A3B8] uppercase block truncate">THỰC CHIẾN</span>
-            <div className="text-base sm:text-lg lg:text-[20px] font-bold text-[#0F172A] mt-0.5 truncate">
-              18.5<span className="text-[11px] sm:text-[12px] text-[#64748B]"> giờ</span>
+          <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 sm:p-4 text-center min-w-0">
+            <span className="text-[10px] font-bold tracking-wider text-slate-500 uppercase block truncate">THỰC CHIẾN</span>
+            <div className="text-base sm:text-lg lg:text-[20px] font-bold text-slate-900 mt-0.5 truncate">
+              18.5<span className="text-[12px] text-slate-500 font-normal"> giờ</span>
             </div>
-            <span className="inline-block mt-1 px-1.5 sm:px-2 py-0.5 bg-[#DCFCE7] text-[#166534] rounded-md text-[9.5px] sm:text-[10px] font-bold truncate max-w-full">
+            <span className="inline-block mt-1 px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded-md text-[10px] font-bold truncate max-w-full">
               +3.2h tuần này
             </span>
           </div>
 
-          <div className="bg-[#FAF9F5] border border-[#ECE5D8] rounded-xl p-2.5 sm:p-3.5 text-center min-w-0">
-            <span className="text-[9.5px] sm:text-[10px] font-bold tracking-wider text-[#94A3B8] uppercase block truncate">HUY HIỆU</span>
-            <div className="text-base sm:text-lg lg:text-[20px] font-bold text-[#0F172A] mt-0.5 truncate">Tier 2</div>
-            <span className="inline-block mt-1 px-1.5 sm:px-2 py-0.5 bg-[#F4EEDB] text-[#8C6005] rounded-md text-[9.5px] sm:text-[10px] font-bold truncate max-w-full">
+          <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 sm:p-4 text-center min-w-0">
+            <span className="text-[10px] font-bold tracking-wider text-slate-500 uppercase block truncate">CẤP BẬC</span>
+            <div className="text-base sm:text-lg lg:text-[20px] font-bold text-slate-900 mt-0.5 truncate">Level 2</div>
+            <span className="inline-block mt-1 px-2 py-0.5 bg-blue-100 text-blue-800 rounded-md text-[10px] font-bold truncate max-w-full">
               Cellar Master
             </span>
           </div>
@@ -169,29 +173,29 @@ export function CoursesPage() {
       {/* 2. Search & Filter Bar */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         <div className="relative w-full sm:w-80">
-          <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#94A3B8]" />
+          <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
           <input
             type="text"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Tìm theo tên bài học, SOP, kỹ năng..."
-            className="w-full min-h-[44px] pl-10 pr-4 py-2.5 bg-white border border-[#E2E8F0] rounded-xl text-[13px] text-[#0F172A] placeholder-[#94A3B8] focus:outline-none focus:border-[#C69214] focus:ring-2 focus:ring-[#C69214]/15 transition"
+            className="w-full min-h-[44px] pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-[13px] text-slate-800 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition"
           />
         </div>
 
         <div className="flex items-center gap-2 w-full sm:w-auto">
-          <div className="relative w-full sm:w-48">
+          <div className="relative w-full sm:w-52">
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="w-full min-h-[44px] appearance-none pl-3.5 pr-8 py-2.5 bg-white border border-[#E2E8F0] rounded-xl text-[13px] text-[#475569] font-medium focus:outline-none focus:border-[#C69214] transition cursor-pointer"
+              className="w-full min-h-[44px] appearance-none pl-3.5 pr-8 py-2.5 bg-white border border-slate-200 rounded-xl text-[13px] text-slate-700 font-medium focus:outline-none focus:border-blue-500 transition cursor-pointer"
             >
               <option value="all">Trạng thái: Tất cả</option>
               <option value="completed">Đã hoàn thành 100%</option>
-              <option value="in_progress">Đang học dở</option>
+              <option value="in_progress">Đang học</option>
               <option value="not_started">Chưa học</option>
             </select>
-            <ChevronDown className="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-[#94A3B8] pointer-events-none" />
+            <ChevronDown className="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
           </div>
         </div>
       </div>
@@ -201,7 +205,7 @@ export function CoursesPage() {
         {filteredCourses.map((course) => (
           <div 
             key={course.id}
-            className="bg-white rounded-2xl overflow-hidden border border-[#ECE5D8] shadow-xs flex flex-col justify-between hover:shadow-md transition group"
+            className="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-xs flex flex-col justify-between hover:shadow-md hover:border-blue-300 transition group"
           >
             <div>
               {/* Image & Badges Header */}
@@ -211,27 +215,27 @@ export function CoursesPage() {
                   alt={course.title} 
                   className="w-full h-full object-cover group-hover:scale-105 transition duration-500" 
                 />
-                <div className="absolute top-3 left-3 bg-[#0F172A]/85 backdrop-blur-xs text-white text-[11px] font-bold px-2.5 py-1 rounded-md tracking-wider">
+                <div className="absolute top-3 left-3 bg-blue-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-md tracking-wider shadow-xs">
                   {course.code}
                 </div>
 
                 {/* Status Pill on Bottom Right */}
                 <div className="absolute bottom-3 right-3">
                   {course.status === "completed" && (
-                    <span className="bg-white/95 backdrop-blur-xs border border-emerald-300 text-emerald-800 text-[10.5px] sm:text-[11px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1 shadow-xs">
+                    <span className="bg-white/95 backdrop-blur-xs border border-emerald-300 text-emerald-800 text-[11px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1 shadow-xs">
                       <CheckCircle2 className="w-3 h-3 text-emerald-600" />
-                      Đã hoàn thành 100%
+                      Hoàn thành 100%
                     </span>
                   )}
                   {course.status === "in_progress" && (
-                    <span className="bg-white/95 backdrop-blur-xs border border-amber-300 text-amber-800 text-[10.5px] sm:text-[11px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1 shadow-xs">
-                      <Clock className="w-3 h-3 text-amber-600" />
+                    <span className="bg-white/95 backdrop-blur-xs border border-blue-300 text-blue-800 text-[11px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1 shadow-xs">
+                      <Clock className="w-3 h-3 text-blue-600" />
                       Đang học {course.progressPercent}%
                     </span>
                   )}
                   {course.status === "not_started" && (
-                    <span className="bg-white/95 backdrop-blur-xs border border-slate-300 text-slate-600 text-[10.5px] sm:text-[11px] font-medium px-2.5 py-1 rounded-full flex items-center gap-1 shadow-xs">
-                      Chưa học 0%
+                    <span className="bg-white/95 backdrop-blur-xs border border-slate-300 text-slate-600 text-[11px] font-medium px-2.5 py-1 rounded-full flex items-center gap-1 shadow-xs">
+                      Chưa học
                     </span>
                   )}
                 </div>
@@ -239,14 +243,14 @@ export function CoursesPage() {
 
               {/* Content Body */}
               <div className="p-4 sm:p-5">
-                <h3 className="font-serif font-bold text-[15px] sm:text-[16px] text-[#0F172A] leading-snug line-clamp-2 mb-2 group-hover:text-[#A67C1E] transition">
+                <h3 className="font-sans font-bold text-[15px] sm:text-[16px] text-slate-900 leading-snug line-clamp-2 mb-2 group-hover:text-blue-600 transition">
                   {course.title}
                 </h3>
-                <div className="flex items-center gap-1 text-[11.5px] sm:text-[12px] text-[#94A3B8] mb-3">
+                <div className="flex items-center gap-1 text-[12px] text-slate-400 mb-3">
                   <Clock className="w-3.5 h-3.5" />
                   <span>{course.duration}</span>
                 </div>
-                <p className="text-[12.5px] sm:text-[13px] text-[#64748B] line-clamp-2 leading-relaxed">
+                <p className="text-[13px] text-slate-600 line-clamp-2 leading-relaxed">
                   {course.description}
                 </p>
               </div>
@@ -257,16 +261,16 @@ export function CoursesPage() {
               <button 
                 type="button"
                 onClick={() => alert(`Đang mở tài liệu: ${course.title}`)}
-                className="min-h-[42px] py-2 px-3 bg-white hover:bg-[#F8FAFC] border border-[#CBD5E1] rounded-xl text-[12px] sm:text-[12.5px] font-semibold text-[#1E293B] flex items-center justify-center gap-1.5 transition cursor-pointer"
+                className="min-h-[42px] py-2 px-3 bg-white hover:bg-slate-50 border border-slate-200 rounded-xl text-[12.5px] font-semibold text-slate-700 flex items-center justify-center gap-1.5 transition cursor-pointer"
               >
-                {course.type === "video" ? <Play className="w-3.5 h-3.5 text-[#C69214]" /> : <FileText className="w-3.5 h-3.5 text-[#C69214]" />}
+                {course.type === "video" ? <Play className="w-3.5 h-3.5 text-blue-600" /> : <FileText className="w-3.5 h-3.5 text-blue-600" />}
                 <span>{course.type === "video" ? "Xem Video" : "Đọc PDF"}</span>
               </button>
 
               <button 
                 type="button"
                 onClick={() => alert(`Bắt đầu bài kiểm tra cho: ${course.code}`)}
-                className="min-h-[42px] py-2 px-3 bg-[#C69214] hover:bg-[#B38210] active:scale-[0.99] text-white rounded-xl text-[12px] sm:text-[12.5px] font-bold flex items-center justify-center gap-1.5 transition shadow-xs cursor-pointer"
+                className="min-h-[42px] py-2 px-3 bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white rounded-xl text-[12.5px] font-bold flex items-center justify-center gap-1.5 transition shadow-xs cursor-pointer"
               >
                 <Award className="w-3.5 h-3.5" />
                 <span>Kiểm tra</span>
@@ -277,24 +281,24 @@ export function CoursesPage() {
       </div>
 
       {/* 4. Pagination */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-[#EAE5D9]">
-        <div className="text-[12px] sm:text-[12.5px] text-[#64748B] text-center sm:text-left">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-slate-200">
+        <div className="text-[12.5px] text-slate-500 text-center sm:text-left">
           Hiển thị 1 - 6 trong tổng số 18 bài học tài liệu
         </div>
         <div className="flex items-center gap-1.5">
-          <button className="min-h-[36px] min-w-[36px] rounded-lg border border-[#E2E8F0] bg-white flex items-center justify-center text-[13px] text-[#64748B] hover:bg-slate-50 transition cursor-pointer">
+          <button className="min-h-[36px] min-w-[36px] rounded-lg border border-slate-200 bg-white flex items-center justify-center text-[13px] text-slate-600 hover:bg-slate-50 transition cursor-pointer">
             &lt;
           </button>
-          <button className="min-h-[36px] min-w-[36px] rounded-lg bg-[#C69214] text-white font-bold flex items-center justify-center text-[13px] shadow-xs">
+          <button className="min-h-[36px] min-w-[36px] rounded-lg bg-blue-600 text-white font-bold flex items-center justify-center text-[13px] shadow-xs">
             1
           </button>
-          <button className="min-h-[36px] min-w-[36px] rounded-lg border border-[#E2E8F0] bg-white flex items-center justify-center text-[13px] text-[#64748B] hover:bg-slate-50 transition cursor-pointer">
+          <button className="min-h-[36px] min-w-[36px] rounded-lg border border-slate-200 bg-white flex items-center justify-center text-[13px] text-slate-600 hover:bg-slate-50 transition cursor-pointer">
             2
           </button>
-          <button className="min-h-[36px] min-w-[36px] rounded-lg border border-[#E2E8F0] bg-white flex items-center justify-center text-[13px] text-[#64748B] hover:bg-slate-50 transition cursor-pointer">
+          <button className="min-h-[36px] min-w-[36px] rounded-lg border border-slate-200 bg-white flex items-center justify-center text-[13px] text-slate-600 hover:bg-slate-50 transition cursor-pointer">
             3
           </button>
-          <button className="min-h-[36px] min-w-[36px] rounded-lg border border-[#E2E8F0] bg-white flex items-center justify-center text-[13px] text-[#64748B] hover:bg-slate-50 transition cursor-pointer">
+          <button className="min-h-[36px] min-w-[36px] rounded-lg border border-slate-200 bg-white flex items-center justify-center text-[13px] text-slate-600 hover:bg-slate-50 transition cursor-pointer">
             &gt;
           </button>
         </div>

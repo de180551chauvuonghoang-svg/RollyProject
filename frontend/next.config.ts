@@ -2,6 +2,10 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* config options here */
+  experimental: {
+    // @ts-ignore
+    agentUpgrade: "security",
+  },
   allowedDevOrigins: [
     "192.168.1.72",
     "localhost:3000",

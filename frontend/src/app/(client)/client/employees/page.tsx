@@ -36,18 +36,18 @@ export function ClientEmployeesPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
         <div>
-          <h1 className="font-serif text-xl sm:text-2xl lg:text-[28px] font-bold text-[#0F172A] tracking-tight mb-1">
+          <h1 className="font-sans text-xl sm:text-2xl lg:text-[28px] font-bold text-slate-900 tracking-tight mb-1">
             Danh Sách Nhân Sự &amp; Cấp Bậc (24)
           </h1>
-          <p className="text-[13px] sm:text-[13.5px] text-[#64748B]">
-            Theo dõi tiến trình đào tạo, bảng điểm kiểm tra thực hành AI Voice và chứng chỉ chuyên môn của từng nhân sự.
+          <p className="text-[13px] sm:text-[14px] text-slate-600">
+            Theo dõi tiến trình học tập, bảng điểm kiểm tra thực hành AI Voice và chứng chỉ chuyên môn của từng nhân sự.
           </p>
         </div>
 
         <button
           type="button"
           onClick={() => alert("Mở form thêm nhân sự mới")}
-          className="min-h-[44px] px-4 py-2.5 bg-[#C69214] hover:bg-[#B38210] active:scale-[0.99] text-white font-bold rounded-xl text-[13px] flex items-center gap-2 shadow-xs transition self-start sm:self-auto cursor-pointer"
+          className="min-h-[44px] px-4 py-2.5 bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-bold rounded-xl text-[13px] flex items-center gap-2 shadow-xs transition self-start sm:self-auto cursor-pointer"
         >
           <UserPlus className="w-4 h-4" />
           <span>+ Thêm nhân sự</span>
@@ -55,7 +55,7 @@ export function ClientEmployeesPage() {
       </div>
 
       {/* Filter and Search */}
-      <div className="bg-white rounded-2xl p-4 border border-[#ECE5D8] shadow-xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+      <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         <div className="relative flex-1 max-w-md">
           <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
           <input
@@ -63,7 +63,7 @@ export function ClientEmployeesPage() {
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Tìm theo tên nhân viên, vị trí chuyên môn..."
-            className="w-full min-h-[44px] pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-[13px] text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#C69214] transition"
+            className="w-full min-h-[44px] pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-[13px] text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition"
           />
         </div>
 
@@ -76,7 +76,7 @@ export function ClientEmployeesPage() {
       </div>
 
       {/* Staff Table */}
-      <div className="bg-white rounded-2xl border border-[#ECE5D8] shadow-xs overflow-hidden">
+      <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-[13.5px]">
             <thead>
@@ -91,19 +91,19 @@ export function ClientEmployeesPage() {
             </thead>
             <tbody className="divide-y divide-slate-100">
               {filtered.map((staff) => (
-                <tr key={staff.id} className="hover:bg-[#FAF8F5] transition">
+                <tr key={staff.id} className="hover:bg-slate-50 transition">
                   <td className="py-3.5 px-4 font-semibold text-slate-900">
                     <div>{staff.name}</div>
                     <div className="text-[12px] text-slate-400 font-normal">{staff.email}</div>
                   </td>
                   <td className="py-3.5 px-4 text-slate-700">
                     <div className="font-medium">{staff.role}</div>
-                    <div className="text-[11.5px] text-[#8C6005] font-semibold">{staff.level}</div>
+                    <div className="text-[11.5px] text-blue-600 font-semibold">{staff.level}</div>
                   </td>
                   <td className="py-3.5 px-4 text-center">
                     <span className="font-semibold text-slate-800">{staff.completedLessons}/{staff.totalLessons}</span>
                     <div className="w-24 bg-slate-100 h-1.5 rounded-full mx-auto mt-1 overflow-hidden">
-                      <div className="bg-[#C69214] h-full rounded-full" style={{ width: `${(staff.completedLessons / staff.totalLessons) * 100}%` }}></div>
+                      <div className="bg-blue-600 h-full rounded-full transition-all duration-300" style={{ width: `${(staff.completedLessons / staff.totalLessons) * 100}%` }}></div>
                     </div>
                   </td>
                   <td className="py-3.5 px-4 text-center">
@@ -121,7 +121,7 @@ export function ClientEmployeesPage() {
                     <button
                       type="button"
                       onClick={() => alert(`Xem chi tiết hồ sơ nhân sự: ${staff.name}`)}
-                      className="p-1.5 text-slate-400 hover:text-slate-800 rounded-lg hover:bg-slate-100 transition inline-flex items-center cursor-pointer"
+                      className="p-1.5 text-slate-400 hover:text-blue-600 rounded-lg hover:bg-blue-50 transition inline-flex items-center cursor-pointer"
                     >
                       <ChevronRight className="w-4 h-4" />
                     </button>
@@ -137,4 +137,3 @@ export function ClientEmployeesPage() {
 }
 
 export default ClientEmployeesPage;
-

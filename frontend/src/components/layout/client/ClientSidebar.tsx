@@ -12,8 +12,6 @@ import {
   Settings, 
   Store,
   X,
-  ShieldCheck,
-  ChevronRight,
   ExternalLink
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -58,7 +56,7 @@ export function ClientSidebar({ isOpen, onClose }: ClientSidebarProps) {
       {/* Sidebar Container */}
       <aside 
         className={cn(
-          "w-64 bg-[#0F172A] border-r border-slate-800 text-slate-300 flex flex-col justify-between p-4 shrink-0 transition-transform duration-300 z-50",
+          "w-64 bg-white border-r border-slate-200 text-slate-700 flex flex-col justify-between p-4 shrink-0 transition-transform duration-300 z-50",
           "fixed inset-y-0 left-0 h-full overflow-y-auto md:static md:translate-x-0 md:min-h-screen",
           isOpen ? "translate-x-0 shadow-2xl" : "-translate-x-full md:translate-x-0"
         )}
@@ -67,13 +65,13 @@ export function ClientSidebar({ isOpen, onClose }: ClientSidebarProps) {
         <div>
           {/* Header Row: Brand Logo + Mobile Close Button */}
           <div className="flex items-center justify-between mb-4">
-            <RollyLogo href={APP_ROUTES.CLIENT_DASHBOARD} theme="dark" size="md" subtitle="Client Portal" />
+            <RollyLogo href={APP_ROUTES.CLIENT_DASHBOARD} size="md" subtitle="Cổng Quản Lý" />
 
             {/* Mobile close button */}
             <button
               type="button"
               onClick={onClose}
-              className="md:hidden p-2 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer"
+              className="md:hidden p-2 text-slate-500 hover:text-slate-900 rounded-lg hover:bg-slate-100 transition min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer"
               aria-label="Đóng thanh điều hướng"
             >
               <X className="w-5 h-5" />
@@ -81,26 +79,26 @@ export function ClientSidebar({ isOpen, onClose }: ClientSidebarProps) {
           </div>
 
           {/* Branch / Multi-unit Selector */}
-          <div className="mb-5 p-2.5 bg-slate-900 border border-slate-800 rounded-xl flex items-center justify-between text-[12px] text-slate-300 font-medium">
+          <div className="mb-5 p-2.5 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between text-[12px] text-slate-700 font-medium">
             <div className="flex items-center gap-2 truncate">
-              <Store className="w-3.5 h-3.5 text-[#C69214] shrink-0" />
+              <Store className="w-3.5 h-3.5 text-blue-600 shrink-0" />
               <span className="truncate">The Landmark Dining</span>
             </div>
-            <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800">
-              Live
+            <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-blue-100 text-blue-700 border border-blue-200">
+              Active
             </span>
           </div>
 
           {/* Nav Header */}
           <p className="px-3 text-[10px] font-bold tracking-[0.16em] uppercase text-slate-400 mb-2">
-            QUẢN TRỊ DOANH NGHIỆP
+            HỆ THỐNG QUẢN TRỊ
           </p>
 
           {/* Nav Items */}
           <nav className="space-y-1">
             {clientNavItems.map((item) => {
               const Icon = item.icon;
-              const isActive = pathname.startsWith(item.href);
+              const isActive = pathname === item.href;
               return (
                 <Link
                   key={item.href}
@@ -109,16 +107,19 @@ export function ClientSidebar({ isOpen, onClose }: ClientSidebarProps) {
                   className={cn(
                     "flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[13.5px] font-medium transition min-h-[44px]",
                     isActive
-                      ? "bg-gradient-to-r from-[#C69214]/20 to-transparent text-[#F1C40F] font-semibold border-l-2 border-[#C69214]"
-                      : "text-slate-400 hover:bg-slate-850 hover:text-white"
+                      ? "bg-blue-50 text-blue-700 font-semibold border border-blue-200 shadow-2xs"
+                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
                   )}
                 >
                   <div className="flex items-center gap-3">
-                    <Icon className={cn("w-4 h-4 shrink-0", isActive ? "text-[#C69214]" : "text-slate-400")} />
+                    <Icon className={cn("w-4 h-4 shrink-0", isActive ? "text-blue-600" : "text-slate-400")} />
                     <span>{item.label}</span>
                   </div>
                   {item.badge && (
-                    <span className="px-2 py-0.5 rounded-full text-[10.5px] font-bold bg-slate-800 text-slate-300 border border-slate-700">
+                    <span className={cn(
+                      "px-2 py-0.5 rounded-full text-[11px] font-bold",
+                      isActive ? "bg-blue-200 text-blue-800" : "bg-slate-100 text-slate-600"
+                    )}>
                       {item.badge}
                     </span>
                   )}
@@ -128,29 +129,34 @@ export function ClientSidebar({ isOpen, onClose }: ClientSidebarProps) {
           </nav>
         </div>
 
-        {/* Bottom Section: Security Badge & Switch to Employee Portal */}
+        {/* Bottom Section: Plan Status & Switch to Employee Portal */}
         <div className="space-y-3 mt-6">
-          <div className="p-3.5 rounded-2xl bg-slate-900 border border-slate-800 shadow-2xs">
-            <div className="flex items-center gap-2 text-slate-200 font-semibold text-[12px] mb-1">
-              <ShieldCheck className="w-4 h-4 text-emerald-400" />
-              <span>Multi-Tenant RLS</span>
+          <div className="p-3.5 rounded-2xl bg-blue-50/70 border border-blue-100">
+            <div className="flex items-center justify-between mb-1.5">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-blue-700">
+                GÓI DOANH NGHIỆP
+              </span>
+              <span className="text-[10px] font-semibold text-emerald-600 bg-emerald-50 border border-emerald-200 px-1.5 py-0.2 rounded">
+                Standard
+              </span>
             </div>
-            <p className="text-[11px] text-slate-400 leading-snug">
-              Dữ liệu SOP và nhân sự được cách ly an toàn theo mã chi nhánh.
-            </p>
+            <div className="text-[12px] font-bold text-slate-900 mb-1">
+              Chi nhánh Landmark 01
+            </div>
+            <div className="text-[11px] text-slate-500">
+              Đang hoạt động: 24/50 Học viên
+            </div>
           </div>
 
-          {/* Switch to Employee Portal */}
           <Link
-            href={APP_ROUTES.EMPLOYEE_COURSES}
-            className="w-full py-2.5 px-3 rounded-xl bg-[#C69214] hover:bg-[#B38210] text-slate-950 font-bold text-[12px] flex items-center justify-between transition min-h-[42px] shadow-sm"
+            href={APP_ROUTES.COURSES}
+            className="w-full py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[12px] font-semibold flex items-center justify-between transition min-h-[42px]"
           >
-            <span>Vào Portal Học viên</span>
-            <ExternalLink className="w-3.5 h-3.5" />
+            <span>Vào Cổng Học Viên</span>
+            <ExternalLink className="w-3.5 h-3.5 text-slate-500" />
           </Link>
         </div>
       </aside>
     </>
   );
 }
-

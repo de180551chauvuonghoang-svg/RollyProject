@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { ChevronRight, User, Menu } from "lucide-react";
+import { ChevronRight, User, Menu, Bell } from "lucide-react";
 import { useSidebar } from "@/context/SidebarContext";
 
 interface EmployeeHeaderProps {
@@ -14,39 +14,50 @@ export function EmployeeHeader({ breadcrumb, onOpenSidebar }: EmployeeHeaderProp
   const handleOpen = onOpenSidebar || openSidebar;
 
   return (
-    <header className="h-16 px-4 sm:px-6 md:px-8 bg-white border border-[#EFEBE3] rounded-2xl flex items-center justify-between shrink-0 shadow-2xs">
+    <header className="h-16 px-4 sm:px-6 md:px-8 bg-white border border-slate-200 rounded-2xl flex items-center justify-between shrink-0 shadow-xs">
       {/* Left: Mobile Menu Toggle & Breadcrumb */}
       <div className="flex items-center gap-2 sm:gap-3 min-w-0">
         <button
           type="button"
           onClick={handleOpen}
-          className="md:hidden p-2 -ml-1 text-[#475569] hover:text-[#0F172A] rounded-xl hover:bg-slate-100 transition min-h-[44px] min-w-[44px] flex items-center justify-center shrink-0 cursor-pointer"
+          className="md:hidden p-2 -ml-1 text-slate-600 hover:text-slate-900 rounded-xl hover:bg-slate-100 transition min-h-[44px] min-w-[44px] flex items-center justify-center shrink-0 cursor-pointer"
           aria-label="Mở thanh điều hướng"
         >
           <Menu className="w-5 h-5" />
         </button>
 
-        <div className="flex items-center gap-1.5 sm:gap-2 text-[13px] sm:text-[13.5px] font-medium text-[#0F172A] truncate">
-          <ChevronRight className="w-4 h-4 text-[#94A3B8] shrink-0" />
-          <span className="truncate">{breadcrumb}</span>
+        <div className="flex items-center gap-1.5 sm:gap-2 text-[13px] sm:text-[14px] font-medium text-slate-800 truncate">
+          <span className="text-blue-600 font-semibold hidden sm:inline">Học viện Rolly</span>
+          <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
+          <span className="truncate text-slate-900 font-semibold">{breadcrumb}</span>
         </div>
       </div>
 
-      {/* Right: User Profile */}
-      <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
-        <div className="text-right hidden sm:block">
-          <div className="text-[13px] sm:text-[13.5px] font-bold text-[#0F172A] leading-tight">
-            Nguyễn Hoàng Long
+      {/* Right: Notifications & User Profile */}
+      <div className="flex items-center gap-2.5 sm:gap-4 shrink-0">
+        <button 
+          type="button"
+          className="p-2 text-slate-500 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition min-h-[40px] min-w-[40px] flex items-center justify-center relative cursor-pointer"
+          aria-label="Thông báo"
+        >
+          <Bell className="w-4 h-4" />
+          <span className="w-2 h-2 rounded-full bg-blue-600 absolute top-2 right-2 ring-2 ring-white"></span>
+        </button>
+
+        <div className="flex items-center gap-2.5">
+          <div className="text-right hidden sm:block">
+            <div className="text-[13px] sm:text-[13.5px] font-bold text-slate-900 leading-tight">
+              Nguyễn Hoàng Long
+            </div>
+            <div className="text-[11px] text-blue-600 font-medium">
+              Học viên • Sommelier Level 2
+            </div>
           </div>
-          <div className="text-[10.5px] sm:text-[11px] text-[#A67C1E] font-medium">
-            Head Sommelier Resident
+          <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-xs ring-2 ring-blue-100 shadow-xs shrink-0">
+            <User className="w-4 h-4 text-white" />
           </div>
-        </div>
-        <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gradient-to-br from-[#1E293B] to-[#0F172A] text-white flex items-center justify-center font-bold text-xs ring-2 ring-[#C69214]/50 shadow-xs shrink-0">
-          <User className="w-4 h-4" />
         </div>
       </div>
     </header>
   );
 }
-
