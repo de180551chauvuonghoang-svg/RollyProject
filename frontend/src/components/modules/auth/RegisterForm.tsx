@@ -2,10 +2,12 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { User, Mail, Lock, Eye, EyeOff, ChevronDown, Check } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { User, Mail, Lock, Eye, EyeOff, ChevronDown, Check, Sparkles, ArrowRight, ShieldCheck } from "lucide-react";
 import { APP_ROUTES } from "@/constants/routes";
 
 export function RegisterForm() {
+  const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
   const [agreed, setAgreed] = useState(true);
   const [formData, setFormData] = useState({
@@ -24,26 +26,33 @@ export function RegisterForm() {
       return;
     }
     setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 4000);
+    setTimeout(() => {
+      router.push("/courses");
+    }, 800);
   };
 
   return (
-    <section className="bg-white dark:bg-slate-900 p-6 sm:p-8 md:p-10 flex flex-col justify-between w-full transition-colors">
+    <section className="p-6 sm:p-8 md:p-9 flex flex-col justify-between w-full transition-colors">
       <div>
         {/* Form Header */}
         <div className="mb-5 sm:mb-6">
-          <h2 className="text-2xl sm:text-[28px] font-bold text-slate-900 dark:text-white tracking-tight mb-1.5">
-            Tạo tài khoản Học viên
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/80 border border-blue-200 dark:border-blue-900 text-blue-700 dark:text-blue-300 text-[11px] font-bold mb-3 shadow-2xs">
+            <Sparkles className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
+            <span>KHỞI TẠO LỘ TRÌNH ĐÀO TẠO</span>
+          </div>
+
+          <h2 className="text-2xl sm:text-[26px] font-extrabold text-slate-900 dark:text-white tracking-tight mb-1.5">
+            Tạo tài khoản Học viên ✨
           </h2>
-          <p className="text-[13px] sm:text-[14px] text-slate-600 dark:text-slate-300 leading-relaxed max-w-prose">
-            Đăng ký tài khoản để truy cập phòng luyện tập AI và giáo trình SOP của cơ sở.
+          <p className="text-[13px] text-slate-500 dark:text-slate-400 leading-relaxed">
+            Đăng ký để truy cập phòng luyện tập AI Voice và giáo trình SOP chuẩn 5 sao.
           </p>
         </div>
 
         {submitted && (
-          <div className="mb-5 p-3.5 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-900 text-emerald-800 dark:text-emerald-300 rounded-xl text-sm flex items-center gap-2">
+          <div className="mb-4 p-3 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-900 text-emerald-800 dark:text-emerald-300 rounded-xl text-[12.5px] font-medium flex items-center gap-2 animate-in fade-in duration-200">
             <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
-            <span className="text-[13px] sm:text-sm">Đăng ký thành công! Đang chuyển hướng vào hệ thống đào tạo...</span>
+            <span>Đăng ký thành công! Đang chuyển hướng vào hệ thống...</span>
           </div>
         )}
 
@@ -51,8 +60,8 @@ export function RegisterForm() {
         <form onSubmit={handleSubmit} className="space-y-3.5 sm:space-y-4">
           {/* 1. Họ và tên */}
           <div>
-            <label className="block text-[12px] sm:text-[13px] font-medium text-slate-700 dark:text-slate-300 mb-1.5">
-              Họ và tên nhân viên <span className="text-red-500">*</span>
+            <label className="block text-[11px] font-bold tracking-wider uppercase text-slate-700 dark:text-slate-300 mb-1.5">
+              HỌ VÀ TÊN NHÂN VIÊN <span className="text-red-500">*</span>
             </label>
             <div className="relative">
               <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 dark:text-slate-500">
@@ -64,15 +73,15 @@ export function RegisterForm() {
                 value={formData.fullName}
                 onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
                 placeholder="Nguyễn Hoàng Long"
-                className="w-full min-h-[46px] pl-10 pr-4 py-2.5 sm:py-3 bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-[14px] text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/40 transition"
+                className="w-full min-h-[44px] pl-10 pr-4 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-[13.5px] text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:bg-white dark:focus:bg-slate-800 focus:ring-4 focus:ring-blue-500/15 transition"
               />
             </div>
           </div>
 
           {/* 2. Email */}
           <div>
-            <label className="block text-[12px] sm:text-[13px] font-medium text-slate-700 dark:text-slate-300 mb-1.5">
-              Email công việc <span className="text-red-500">*</span>
+            <label className="block text-[11px] font-bold tracking-wider uppercase text-slate-700 dark:text-slate-300 mb-1.5">
+              EMAIL CÔNG VIỆC <span className="text-red-500">*</span>
             </label>
             <div className="relative">
               <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 dark:text-slate-500">
@@ -84,51 +93,51 @@ export function RegisterForm() {
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                 placeholder="hoanglong.sommelier@thelandmark.com"
-                className="w-full min-h-[46px] pl-10 pr-4 py-2.5 sm:py-3 bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-[14px] text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/40 transition"
+                className="w-full min-h-[44px] pl-10 pr-4 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-[13.5px] text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:bg-white dark:focus:bg-slate-800 focus:ring-4 focus:ring-blue-500/15 transition"
               />
             </div>
           </div>
 
           {/* 3. Chi nhánh & Vị trí chuyên môn */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-[12px] sm:text-[13px] font-medium text-slate-700 dark:text-slate-300 mb-1.5">
-                Chi nhánh công tác <span className="text-red-500">*</span>
+              <label className="block text-[11px] font-bold tracking-wider uppercase text-slate-700 dark:text-slate-300 mb-1.5">
+                CHI NHÁNH <span className="text-red-500">*</span>
               </label>
               <div className="relative">
                 <select
                   value={formData.branch}
                   onChange={(e) => setFormData({ ...formData, branch: e.target.value })}
-                  className="w-full min-h-[46px] appearance-none pl-3.5 pr-8 py-2.5 sm:py-3 bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-[13px] sm:text-[13.5px] text-slate-900 dark:text-slate-100 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/40 transition truncate cursor-pointer"
+                  className="w-full min-h-[44px] appearance-none pl-3 pr-8 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-[12.5px] text-slate-900 dark:text-slate-100 focus:outline-none focus:border-blue-500 focus:bg-white dark:focus:bg-slate-800 focus:ring-4 focus:ring-blue-500/15 transition truncate cursor-pointer"
                 >
-                  <option className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">The Landmark Dining Lounge</option>
+                  <option className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">The Landmark Dining</option>
                   <option className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">Bistro Trung tâm</option>
                   <option className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">Grand Heritage Lounge</option>
                   <option className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">Le Bistro Saigon</option>
                 </select>
-                <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-slate-400 dark:text-slate-500">
+                <div className="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none text-slate-400 dark:text-slate-500">
                   <ChevronDown className="w-4 h-4" />
                 </div>
               </div>
             </div>
 
             <div>
-              <label className="block text-[12px] sm:text-[13px] font-medium text-slate-700 dark:text-slate-300 mb-1.5">
-                Vị trí chuyên môn <span className="text-red-500">*</span>
+              <label className="block text-[11px] font-bold tracking-wider uppercase text-slate-700 dark:text-slate-300 mb-1.5">
+                VỊ TRÍ <span className="text-red-500">*</span>
               </label>
               <div className="relative">
                 <select
                   value={formData.position}
                   onChange={(e) => setFormData({ ...formData, position: e.target.value })}
-                  className="w-full min-h-[46px] appearance-none pl-3.5 pr-8 py-2.5 sm:py-3 bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-[13px] sm:text-[13.5px] text-slate-900 dark:text-slate-100 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/40 transition truncate cursor-pointer"
+                  className="w-full min-h-[44px] appearance-none pl-3 pr-8 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-[12.5px] text-slate-900 dark:text-slate-100 focus:outline-none focus:border-blue-500 focus:bg-white dark:focus:bg-slate-800 focus:ring-4 focus:ring-blue-500/15 transition truncate cursor-pointer"
                 >
-                  <option className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">Head Sommelier (Chuyên gia Rượu)</option>
-                  <option className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">Captain (Trưởng ca Phục vụ)</option>
+                  <option className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">Sommelier (Chuyên gia Rượu)</option>
+                  <option className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">Captain (Trưởng ca)</option>
                   <option className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">Bartender / Mixologist</option>
                   <option className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">Hostess (Tiếp tân Trưởng)</option>
-                  <option className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">Food Runner / Phụ bàn</option>
+                  <option className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">Phục vụ bàn tiệc (Server)</option>
                 </select>
-                <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-slate-400 dark:text-slate-500">
+                <div className="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none text-slate-400 dark:text-slate-500">
                   <ChevronDown className="w-4 h-4" />
                 </div>
               </div>
@@ -138,8 +147,8 @@ export function RegisterForm() {
           {/* 4. Mật khẩu */}
           <div>
             <div className="flex items-center justify-between mb-1.5">
-              <label className="text-[12px] sm:text-[13px] font-medium text-slate-700 dark:text-slate-300">
-                Mật khẩu <span className="text-red-500">*</span>
+              <label className="text-[11px] font-bold tracking-wider uppercase text-slate-700 dark:text-slate-300">
+                MẬT KHẨU <span className="text-red-500">*</span>
               </label>
               <span className="text-[11px] text-slate-400 dark:text-slate-500">
                 Tối thiểu 8 ký tự
@@ -155,13 +164,13 @@ export function RegisterForm() {
                 value={formData.password}
                 onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                 placeholder="••••••••••••"
-                className="w-full min-h-[46px] pl-10 pr-11 py-2.5 sm:py-3 bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-[14px] text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/40 transition"
+                className="w-full min-h-[44px] pl-10 pr-11 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-[13.5px] text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:bg-white dark:focus:bg-slate-800 focus:ring-4 focus:ring-blue-500/15 transition"
               />
               <button
                 type="button"
                 aria-label={showPassword ? "Ẩn mật khẩu" : "Hiện mật khẩu"}
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute inset-y-0 right-0 w-11 flex items-center justify-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 transition cursor-pointer"
+                className="absolute inset-y-0 right-0 w-10 flex items-center justify-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 transition cursor-pointer"
               >
                 {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
@@ -170,19 +179,19 @@ export function RegisterForm() {
 
           {/* 5. Checkbox cam kết */}
           <div className="pt-0.5">
-            <label className="min-h-[44px] flex items-start gap-2.5 cursor-pointer select-none py-1">
+            <label className="min-h-[36px] flex items-start gap-2.5 cursor-pointer select-none py-0.5">
               <div 
                 onClick={() => setAgreed(!agreed)}
-                className={`w-5 h-5 rounded mt-0.5 flex items-center justify-center transition border shrink-0 ${
+                className={`w-4.5 h-4.5 rounded-md mt-0.5 flex items-center justify-center transition border shrink-0 ${
                   agreed 
                     ? "bg-blue-600 border-blue-600 text-white" 
                     : "bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700"
                 }`}
               >
-                {agreed && <Check className="w-3.5 h-3.5 stroke-[3]" />}
+                {agreed && <Check className="w-3 h-3 stroke-[3]" />}
               </div>
-              <span className="text-[12.5px] text-slate-600 dark:text-slate-300 leading-snug break-words">
-                Tôi đồng ý tuân thủ quy chuẩn đào tạo và cam kết bảo mật tài liệu SOP nội bộ của cơ sở.
+              <span className="text-[12px] text-slate-600 dark:text-slate-300 leading-snug">
+                Tôi đồng ý tuân thủ quy chuẩn đào tạo và bảo mật tài liệu SOP nội bộ.
               </span>
             </label>
           </div>
@@ -191,19 +200,21 @@ export function RegisterForm() {
           <div className="pt-1">
             <button
               type="submit"
-              className="w-full min-h-[48px] py-3.5 px-4 bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-bold rounded-xl text-center tracking-wider text-[13.5px] uppercase transition shadow-sm cursor-pointer flex items-center justify-center"
+              className="w-full min-h-[46px] py-3 px-4 bg-gradient-to-r from-blue-600 via-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 active:scale-[0.99] text-white font-bold rounded-xl text-center tracking-wider text-[13px] uppercase transition shadow-md shadow-blue-500/25 cursor-pointer flex items-center justify-center gap-2 group"
             >
-              HOÀN TẤT ĐĂNG KÝ HỌC VIÊN
+              <span>HOÀN TẤT ĐĂNG KÝ HỌC VIÊN</span>
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
             </button>
           </div>
         </form>
       </div>
 
       {/* Bottom Form Footer Link */}
-      <div className="pt-6 text-center text-[13.5px] text-slate-500 dark:text-slate-400">
+      <div className="pt-5 mt-4 border-t border-slate-100 dark:border-slate-800 text-center text-[12.5px] text-slate-500 dark:text-slate-400">
         Đã có tài khoản học viên?{" "}
-        <Link href={APP_ROUTES.LOGIN} className="font-semibold text-blue-600 dark:text-blue-400 hover:underline inline-block min-h-[36px] py-1">
-          Đăng nhập ngay
+        <Link href={APP_ROUTES.LOGIN} className="font-bold text-blue-600 dark:text-blue-400 hover:underline inline-flex items-center gap-1">
+          <span>Đăng nhập ngay</span>
+          <ArrowRight className="w-3.5 h-3.5" />
         </Link>
       </div>
     </section>
