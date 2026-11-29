@@ -24,10 +24,12 @@ import {
   GraduationCap
 } from "lucide-react";
 import { RollyLogo } from "@/components/common/RollyLogo";
+import { SakugaButton, SakugaRating, SakugaToggle } from "@/components/sakuga";
 import { APP_ROUTES } from "@/constants/routes";
 
 export default function GuestHomePage() {
-  const [isPlayingAudio, setIsPlayingAudio] = useState(false);
+  const [toggleChecked, setToggleChecked] = useState(true);
+  const [currentRating, setCurrentRating] = useState(5);
 
   return (
     <div className="min-h-screen bg-white text-slate-900 flex flex-col justify-between selection:bg-blue-100 selection:text-blue-700">
@@ -54,12 +56,10 @@ export default function GuestHomePage() {
             >
               Đăng nhập
             </Link>
-            <Link
-              href={APP_ROUTES.REGISTER}
-              className="min-h-[42px] px-4 py-2 bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-bold rounded-xl text-[13px] flex items-center gap-1.5 shadow-sm transition"
-            >
-              <span>Dùng thử miễn phí</span>
-              <ArrowRight className="w-4 h-4" />
+            <Link href={APP_ROUTES.REGISTER}>
+              <SakugaButton variant="primary">
+                Dùng thử miễn phí
+              </SakugaButton>
             </Link>
           </div>
         </div>
@@ -88,22 +88,17 @@ export default function GuestHomePage() {
               Rolly giúp các nhà hàng, khách sạn và chuỗi F&amp;B huấn luyện nhân viên đối thoại trực tiếp bằng giọng nói với khách hàng ảo, chấm điểm phản xạ chuẩn SOP và cắt giảm 70% thời gian đào tạo thủ công.
             </p>
 
-            {/* Dual Call To Action */}
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4">
-              <Link
-                href={APP_ROUTES.ROLEPLAY}
-                className="w-full sm:w-auto min-h-[48px] px-6 py-3 bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-bold rounded-xl text-[14px] flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition"
-              >
-                <Bot className="w-4 h-4" />
-                <span>Trải nghiệm phòng luyện tập AI</span>
-                <ArrowRight className="w-4 h-4" />
+            {/* Dual Call To Action with Sakuga VFX Buttons */}
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <Link href={APP_ROUTES.ROLEPLAY}>
+                <SakugaButton variant="primary">
+                  Luyện tập AI Voice ngay
+                </SakugaButton>
               </Link>
-              <Link
-                href={APP_ROUTES.CLIENT_DASHBOARD}
-                className="w-full sm:w-auto min-h-[48px] px-6 py-3 bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 font-bold rounded-xl text-[14px] flex items-center justify-center gap-2 shadow-2xs transition"
-              >
-                <Building2 className="w-4 h-4 text-blue-600" />
-                <span>Dành cho Quản lý / Nhà hàng</span>
+              <Link href={APP_ROUTES.CLIENT_DASHBOARD}>
+                <SakugaButton variant="secondary">
+                  Cổng Quản lý Nhà hàng
+                </SakugaButton>
               </Link>
             </div>
 
@@ -134,9 +129,12 @@ export default function GuestHomePage() {
                 <div className="w-3 h-3 rounded-full bg-emerald-400" />
                 <span className="text-[12px] font-semibold text-slate-500 ml-2">Phòng thực hành AI Voice • Kịch bản Sommelier VVIP</span>
               </div>
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">AI Live Connected</span>
+              <div className="flex items-center gap-3">
+                <SakugaToggle 
+                  label="Trạng thái AI"
+                  checked={toggleChecked}
+                  onChange={(c) => setToggleChecked(c)}
+                />
               </div>
             </div>
 
@@ -157,13 +155,13 @@ export default function GuestHomePage() {
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-4">
                   <div className="text-right">
-                    <div className="text-[10px] font-bold text-slate-400 uppercase">ĐIỂM PHẢN XẠ</div>
-                    <div className="text-xl font-bold text-blue-600">92/100</div>
+                    <div className="text-[10px] font-bold text-slate-400 uppercase">ĐÁNH GIÁ PHẢN XẠ</div>
+                    <SakugaRating value={currentRating} onChange={(val) => setCurrentRating(val)} />
                   </div>
                   <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600 font-bold">
-                    A+
+                    92
                   </div>
                 </div>
               </div>
@@ -466,11 +464,10 @@ export default function GuestHomePage() {
                   </li>
                 </ul>
               </div>
-              <Link
-                href={APP_ROUTES.COURSES}
-                className="w-full py-3 px-4 bg-white hover:bg-slate-50 border border-blue-200 text-blue-700 font-bold rounded-xl text-center text-[13.5px] transition shadow-2xs"
-              >
-                Khám phá Cổng Học viên →
+              <Link href={APP_ROUTES.COURSES} className="w-full">
+                <SakugaButton variant="secondary" className="w-full text-center">
+                  Khám phá Cổng Học viên
+                </SakugaButton>
               </Link>
             </div>
 
@@ -499,11 +496,10 @@ export default function GuestHomePage() {
                   </li>
                 </ul>
               </div>
-              <Link
-                href={APP_ROUTES.CLIENT_DASHBOARD}
-                className="w-full py-3 px-4 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl text-center text-[13.5px] transition shadow-xs"
-              >
-                Khám phá Cổng Quản lý →
+              <Link href={APP_ROUTES.CLIENT_DASHBOARD} className="w-full">
+                <SakugaButton variant="primary" className="w-full text-center">
+                  Khám phá Cổng Quản lý
+                </SakugaButton>
               </Link>
             </div>
           </div>
@@ -519,18 +515,16 @@ export default function GuestHomePage() {
           <p className="text-blue-100 text-[15px] sm:text-base max-w-2xl mx-auto mb-8 leading-relaxed">
             Bắt đầu trải nghiệm ngay hôm nay để tạo ra đội ngũ nhân sự tự tin, phản xạ sắc bén và am hiểu sâu sắc quy chuẩn phục vụ.
           </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5">
-            <Link
-              href={APP_ROUTES.REGISTER}
-              className="w-full sm:w-auto min-h-[48px] px-7 py-3 bg-white text-blue-600 hover:bg-blue-50 font-bold rounded-xl text-[14px] shadow-md transition"
-            >
-              Đăng ký tài khoản miễn phí
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <Link href={APP_ROUTES.REGISTER}>
+              <SakugaButton variant="secondary">
+                Đăng ký tài khoản miễn phí
+              </SakugaButton>
             </Link>
-            <Link
-              href={APP_ROUTES.COURSES}
-              className="w-full sm:w-auto min-h-[48px] px-7 py-3 bg-blue-700 hover:bg-blue-800 text-white font-bold rounded-xl text-[14px] border border-blue-500 transition"
-            >
-              Xem danh mục bài giảng
+            <Link href={APP_ROUTES.COURSES}>
+              <SakugaButton variant="primary">
+                Xem danh mục bài giảng
+              </SakugaButton>
             </Link>
           </div>
         </div>

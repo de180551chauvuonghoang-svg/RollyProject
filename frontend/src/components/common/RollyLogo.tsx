@@ -51,12 +51,8 @@ export function RollyLogo({
         <defs>
           <linearGradient id="compLogoBg" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stopColor="#3B82F6" />
-            <stop offset="60%" stopColor="#2563EB" />
+            <stop offset="45%" stopColor="#2563EB" />
             <stop offset="100%" stopColor="#1D4ED8" />
-          </linearGradient>
-          <linearGradient id="compLogoGloss" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="#FFFFFF" />
-            <stop offset="100%" stopColor="#EFF6FF" />
           </linearGradient>
         </defs>
 
@@ -69,34 +65,38 @@ export function RollyLogo({
           rx="17"
           fill="url(#compLogoBg)"
           stroke="#93C5FD"
-          strokeWidth="1.5"
-          strokeOpacity="0.5"
+          strokeWidth="1.2"
+          strokeOpacity="0.4"
         />
 
         {/* Specular Inner Ring */}
         <rect
-          x="5"
-          y="5"
-          width="54"
-          height="54"
-          rx="14"
+          x="4"
+          y="4"
+          width="56"
+          height="56"
+          rx="15"
           fill="none"
           stroke="#FFFFFF"
           strokeWidth="1"
-          strokeOpacity="0.25"
+          strokeOpacity="0.2"
         />
 
-        {/* Distinct R Monogram */}
-        <path
-          d="M21 15C20.4477 15 20 15.4477 20 16V46.5C20 47.0523 20.4477 47.5 21 47.5H24C24.5523 47.5 25 47.0523 25 46.5V34H28.8L35.6 46.7C35.8 47.2 36.3 47.5 36.8 47.5H41.5C42.1 47.5 42.5 46.7 42.2 46.2L34.8 32.8C39.2 32.2 42.5 28.5 42.5 24C42.5 18.8 38.5 15 33 15H21ZM25 20H33C35.8 20 37.8 21.8 37.8 24.2C37.8 26.6 35.8 28.4 33 28.4H25V20Z"
-          fill="url(#compLogoGloss)"
-        />
-
-        {/* Star Accent */}
-        <path
-          d="M46 10L47.2 13L50.2 14.2L47.2 15.4L46 18.4L44.8 15.4L41.8 14.2L44.8 13L46 10Z"
-          fill="#BAE6FD"
-        />
+        {/* LMS Graduation Cap */}
+        <g stroke="#FFFFFF" strokeLinecap="round" strokeLinejoin="round">
+          <path
+            d="M32 18.5L49.5 27.5L32 36.5L14.5 27.5Z"
+            strokeWidth="4.5"
+            fill="none"
+          />
+          <path
+            d="M21.5 33.5C23 41.5 41 41.5 42.5 33.5"
+            strokeWidth="4.5"
+            fill="none"
+          />
+          <path d="M47 28.5V39.5" strokeWidth="3.5" />
+          <circle cx="47" cy="40" r="1.5" fill="#FFFFFF" stroke="none" />
+        </g>
       </svg>
     </div>
   );

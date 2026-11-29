@@ -4,6 +4,22 @@
   :root {
     --background: #f8fafc;
     --foreground: #0f172a;
+
+    /* Sakuga VFX anime kinetic controls theme */
+    --sk-card: #ffffff;
+    --sk-ink: #0f172a;
+    --sk-dim: #64748b;
+    --sk-soft: #dbeafe;
+    --sk-pri: #2563eb;
+    --sk-pri-ink: #ffffff;
+    --sk-acc: #2563eb;
+    --sk-track: #e2e8f0;
+    --sk-r: 14px;
+    --sk-bw: 2.2px;
+    --sk-btn-sh: 0 4px 14px rgba(37, 99, 235, 0.22);
+    --sk-btn-line: #2563eb;
+    --sk-alt-sh: 0 2px 8px rgba(15, 23, 42, 0.08);
+    --sk-alt-line: #cbd5e1;
   }
 }
 

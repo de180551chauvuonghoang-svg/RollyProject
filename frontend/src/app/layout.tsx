@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Playfair_Display } from "next/font/google";
 import "./globals.css";
+import { SakugaProvider } from "@/components/sakuga/SakugaProvider";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-sans",
@@ -19,10 +20,12 @@ export const metadata: Metadata = {
   description: "Nền tảng đào tạo LMS nhập vai thời gian thực bằng AI Voice và chuẩn hóa quy trình SOP",
   icons: {
     icon: [
-      { url: "/brand-icon.svg?v=2", type: "image/svg+xml" }
+      { url: "/favicon.ico?v=3" },
+      { url: "/icon.png?v=3", sizes: "32x32", type: "image/png" },
+      { url: "/brand-icon.svg?v=3", type: "image/svg+xml" },
     ],
-    shortcut: "/brand-icon.svg?v=2",
-    apple: "/brand-icon.svg?v=2",
+    shortcut: "/favicon.ico?v=3",
+    apple: "/brand-icon.png?v=3",
   },
 };
 
@@ -34,12 +37,16 @@ export default function RootLayout({
   return (
     <html lang="vi" className={`${plusJakartaSans.variable} ${playfairDisplay.variable} h-full antialiased`}>
       <head>
-        <link rel="icon" href="/brand-icon.svg?v=2" type="image/svg+xml" />
-        <link rel="shortcut icon" href="/brand-icon.svg?v=2" type="image/svg+xml" />
-        <link rel="apple-touch-icon" href="/brand-icon.svg?v=2" />
+        <link rel="icon" href="/favicon.ico?v=3" sizes="any" />
+        <link rel="icon" href="/icon.png?v=3" type="image/png" />
+        <link rel="icon" href="/brand-icon.svg?v=3" type="image/svg+xml" />
+        <link rel="shortcut icon" href="/favicon.ico?v=3" />
+        <link rel="apple-touch-icon" href="/brand-icon.png?v=3" />
       </head>
       <body className="min-h-full font-sans bg-slate-50 text-slate-900 flex flex-col justify-between">
-        {children}
+        <SakugaProvider>
+          {children}
+        </SakugaProvider>
       </body>
     </html>
   );
