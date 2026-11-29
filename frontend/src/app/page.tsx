@@ -114,7 +114,7 @@ export default function GuestHomePage() {
             <div className="hidden sm:flex items-center gap-2 sm:gap-3">
               <Link
                 href={APP_ROUTES.LOGIN}
-                className="min-h-[40px] px-4 py-2 bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-bold rounded-xl text-[13px] flex items-center justify-center shadow-xs transition"
+                className="min-h-[40px] px-5 py-2 rounded-xl text-[13px] font-bold tracking-wide flex items-center justify-center transition-all duration-200 active:scale-[0.98] bg-gradient-to-r from-amber-500 via-amber-600 to-amber-700 hover:from-amber-600 hover:to-amber-800 text-white shadow-sm shadow-amber-600/15 border border-amber-600/30 dark:from-amber-400 dark:via-amber-500 dark:to-amber-600 dark:hover:from-amber-300 dark:hover:to-amber-500 dark:text-slate-950 dark:border-amber-300/40 dark:shadow-md dark:shadow-amber-500/25"
               >
                 Đăng nhập
               </Link>
@@ -170,7 +170,7 @@ export default function GuestHomePage() {
               <Link
                 href={APP_ROUTES.LOGIN}
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full min-h-[44px] py-2.5 px-4 bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white rounded-xl text-[14px] font-bold flex items-center justify-center transition shadow-xs"
+                className="w-full min-h-[44px] py-2.5 px-4 rounded-xl text-[14px] font-bold tracking-wide flex items-center justify-center transition-all duration-200 active:scale-[0.98] bg-gradient-to-r from-amber-500 via-amber-600 to-amber-700 hover:from-amber-600 hover:to-amber-800 text-white shadow-sm shadow-amber-600/15 border border-amber-600/30 dark:from-amber-400 dark:via-amber-500 dark:to-amber-600 dark:hover:from-amber-300 dark:hover:to-amber-500 dark:text-slate-950 dark:border-amber-300/40 dark:shadow-md dark:shadow-amber-500/25"
               >
                 Đăng nhập
               </Link>

@@ -83,7 +83,7 @@ export function RegisterForm() {
                 value={formData.fullName}
                 onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
                 placeholder="Nguyễn Hoàng Long"
-                className="w-full min-h-[44px] pl-10 pr-4 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-[13.5px] text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:bg-white dark:focus:bg-slate-800 focus:ring-4 focus:ring-blue-500/15 transition"
+                className="w-full min-h-[44px] pl-10 pr-4 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-[13.5px] text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-amber-500 dark:focus:border-amber-400 focus:bg-white dark:focus:bg-slate-800 focus:ring-4 focus:ring-amber-500/15 transition"
               />
             </div>
           </div>
@@ -103,7 +103,7 @@ export function RegisterForm() {
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                 placeholder="hoanglong.sommelier@thelandmark.com"
-                className="w-full min-h-[44px] pl-10 pr-4 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-[13.5px] text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:bg-white dark:focus:bg-slate-800 focus:ring-4 focus:ring-blue-500/15 transition"
+                className="w-full min-h-[44px] pl-10 pr-4 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-[13.5px] text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-amber-500 dark:focus:border-amber-400 focus:bg-white dark:focus:bg-slate-800 focus:ring-4 focus:ring-amber-500/15 transition"
               />
             </div>
           </div>
@@ -118,7 +118,7 @@ export function RegisterForm() {
                 <select
                   value={formData.branch}
                   onChange={(e) => setFormData({ ...formData, branch: e.target.value })}
-                  className="w-full min-h-[44px] appearance-none pl-3 pr-8 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-[12.5px] text-slate-900 dark:text-slate-100 focus:outline-none focus:border-blue-500 focus:bg-white dark:focus:bg-slate-800 focus:ring-4 focus:ring-blue-500/15 transition truncate cursor-pointer"
+                  className="w-full min-h-[44px] appearance-none pl-3 pr-8 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-[12.5px] text-slate-900 dark:text-slate-100 focus:outline-none focus:border-amber-500 dark:focus:border-amber-400 focus:bg-white dark:focus:bg-slate-800 focus:ring-4 focus:ring-amber-500/15 transition truncate cursor-pointer"
                 >
                   <option className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">The Landmark Dining</option>
                   <option className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">Bistro Trung tâm</option>
@@ -139,7 +139,7 @@ export function RegisterForm() {
                 <select
                   value={formData.position}
                   onChange={(e) => setFormData({ ...formData, position: e.target.value })}
-                  className="w-full min-h-[44px] appearance-none pl-3 pr-8 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-[12.5px] text-slate-900 dark:text-slate-100 focus:outline-none focus:border-blue-500 focus:bg-white dark:focus:bg-slate-800 focus:ring-4 focus:ring-blue-500/15 transition truncate cursor-pointer"
+                  className="w-full min-h-[44px] appearance-none pl-3 pr-8 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-[12.5px] text-slate-900 dark:text-slate-100 focus:outline-none focus:border-amber-500 dark:focus:border-amber-400 focus:bg-white dark:focus:bg-slate-800 focus:ring-4 focus:ring-amber-500/15 transition truncate cursor-pointer"
                 >
                   <option className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">Sommelier (Chuyên gia Rượu)</option>
                   <option className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">Captain (Trưởng ca)</option>
@@ -174,7 +174,7 @@ export function RegisterForm() {
                 value={formData.password}
                 onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                 placeholder="••••••••••••"
-                className="w-full min-h-[44px] pl-10 pr-11 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-[13.5px] text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:bg-white dark:focus:bg-slate-800 focus:ring-4 focus:ring-blue-500/15 transition"
+                className="w-full min-h-[44px] pl-10 pr-11 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-[13.5px] text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-amber-500 dark:focus:border-amber-400 focus:bg-white dark:focus:bg-slate-800 focus:ring-4 focus:ring-amber-500/15 transition"
               />
               <button
                 type="button"
@@ -194,7 +194,7 @@ export function RegisterForm() {
                 onClick={() => setAgreed(!agreed)}
                 className={`w-4.5 h-4.5 rounded-md mt-0.5 flex items-center justify-center transition border shrink-0 ${
                   agreed 
-                    ? "bg-blue-600 border-blue-600 text-white" 
+                    ? "bg-gradient-to-r from-amber-500 to-amber-600 dark:from-amber-400 dark:to-amber-500 border-amber-600 dark:border-amber-400 text-slate-950" 
                     : "bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700"
                 }`}
               >
@@ -210,7 +210,7 @@ export function RegisterForm() {
           <div className="pt-1">
             <button
               type="submit"
-              className="w-full min-h-[46px] py-3 px-4 bg-gradient-to-r from-blue-600 via-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 active:scale-[0.99] text-white font-bold rounded-xl text-center tracking-wider text-[13px] uppercase transition shadow-md shadow-blue-500/25 cursor-pointer flex items-center justify-center gap-2 group"
+              className="w-full min-h-[48px] py-3.5 px-5 bg-gradient-to-r from-amber-500 via-amber-600 to-amber-700 hover:from-amber-600 hover:to-amber-800 text-white dark:from-amber-400 dark:via-amber-500 dark:to-amber-600 dark:hover:from-amber-300 dark:hover:to-amber-500 dark:text-slate-950 font-extrabold rounded-xl text-center tracking-wider text-[13px] uppercase transition shadow-lg shadow-amber-600/20 dark:shadow-amber-500/25 border border-amber-600/30 dark:border-amber-300/40 cursor-pointer flex items-center justify-center gap-2 group active:scale-[0.99]"
             >
               <span>HOÀN TẤT ĐĂNG KÝ HỌC VIÊN</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
@@ -222,7 +222,7 @@ export function RegisterForm() {
       {/* Bottom Form Footer Link */}
       <div className="pt-5 mt-4 border-t border-slate-100 dark:border-slate-800 text-center text-[12.5px] text-slate-500 dark:text-slate-400">
         Đã có tài khoản học viên?{" "}
-        <Link href={APP_ROUTES.LOGIN} className="font-bold text-blue-600 dark:text-blue-400 hover:underline inline-flex items-center gap-1">
+        <Link href={APP_ROUTES.LOGIN} className="font-bold text-amber-600 dark:text-amber-400 hover:text-amber-700 dark:hover:text-amber-300 hover:underline inline-flex items-center gap-1">
           <span>Đăng nhập ngay</span>
           <ArrowRight className="w-3.5 h-3.5" />
         </Link>
