@@ -1,0 +1,37 @@
+name: "Alibaba Open Code Review"
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+jobs:
+  open-code-review:
+    name: AI Code Review (Alibaba OCR)
+    runs-on: ubuntu-latest
+    # Chạy khi có PR mới/cập nhật hoặc khi comment trên PR chứa "/ocr" hoặc "/open-code-review"
+    if: >
+      github.event_name == 'pull_request_target' ||
+      (github.event_name == 'issue_comment' &&
+       github.event.issue.pull_request &&
+       (contains(github.event.comment.body, '/open-code-review') ||
+        contains(github.event.comment.body, '/ocr')))
+
+    steps:
+      - name: Run Alibaba Open Code Review
+        uses: alibaba/open-code-review@main
+        with:
+          # Cấu hình trong GitHub Repo: Settings -> Secrets and variables -> Actions
+          llm_url: ${{ secrets.OCR_LLM_URL }}
+          llm_auth_token: ${{ secrets.OCR_LLM_AUTH_TOKEN }}
+          llm_model: ${{ vars.OCR_LLM_MODEL || 'qwen-plus' }}
+          llm_use_anthropic: ${{ vars.OCR_LLM_USE_ANTHROPIC || 'false' }}
+          language: ${{ vars.OCR_LANGUAGE || 'Vietnamese' }}
+          effort: 'medium'
+          github_token: ${{ secrets.GITHUB_TOKEN }}
