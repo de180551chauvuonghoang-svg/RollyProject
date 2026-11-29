@@ -19,10 +19,10 @@ export const metadata: Metadata = {
   description: "Nền tảng đào tạo LMS nhập vai thời gian thực bằng AI Voice và chuẩn hóa quy trình SOP",
   icons: {
     icon: [
-      { url: "/icon.svg", type: "image/svg+xml" }
+      { url: "/brand-icon.svg?v=2", type: "image/svg+xml" }
     ],
-    shortcut: "/icon.svg",
-    apple: "/icon.svg",
+    shortcut: "/brand-icon.svg?v=2",
+    apple: "/brand-icon.svg?v=2",
   },
 };
 
@@ -33,6 +33,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang="vi" className={`${plusJakartaSans.variable} ${playfairDisplay.variable} h-full antialiased`}>
+      <head>
+        <link rel="icon" href="/brand-icon.svg?v=2" type="image/svg+xml" />
+        <link rel="shortcut icon" href="/brand-icon.svg?v=2" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="/brand-icon.svg?v=2" />
+      </head>
       <body className="min-h-full font-sans bg-slate-50 text-slate-900 flex flex-col justify-between">
         {children}
       </body>
