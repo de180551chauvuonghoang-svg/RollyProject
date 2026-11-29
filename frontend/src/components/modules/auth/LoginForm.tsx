@@ -33,16 +33,20 @@ export function LoginForm() {
       <div>
         {/* Form Header with Web Logo & Web Name */}
         <div className="mb-6 flex flex-col items-center text-center">
-          <div className="mb-3 transform transition-transform duration-300 hover:scale-105">
+          <div className="mb-3.5 transform transition-transform duration-300 hover:scale-105">
             <RollyLogo variant="icon" size="xl" />
           </div>
 
           <div className="flex items-center justify-center gap-2 mb-1.5">
             <h1 className="text-2xl sm:text-[28px] font-black tracking-tight text-slate-900 dark:text-white">
-              Rolly <span className="text-blue-600 dark:text-blue-400">LMS</span>
+              Rolly
             </h1>
-            <span className="font-bold text-[10px] uppercase tracking-wider text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/80 border border-blue-200 dark:border-blue-900 px-2 py-0.5 rounded-full shadow-2xs">
-              F&amp;B 5★
+            <span className="font-sans font-bold text-[11px] sm:text-xs text-amber-700 dark:text-amber-200 bg-amber-500/10 dark:bg-amber-400/10 px-2 py-0.5 rounded-md border border-amber-500/20 dark:border-amber-400/25 tracking-wider uppercase shadow-2xs">
+              LMS
+            </span>
+            <span className="text-slate-300 dark:text-slate-700 font-light">•</span>
+            <span className="text-[11px] font-bold tracking-widest uppercase text-slate-500 dark:text-slate-400">
+              5★ AI
             </span>
           </div>
 

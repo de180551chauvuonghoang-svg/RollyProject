@@ -38,7 +38,7 @@ export function RollyLogo({
   const LogoIcon = (
     <div
       className={cn(
-        "relative flex items-center justify-center shrink-0 shadow-md shadow-slate-950/30 transition-transform duration-300 group-hover:scale-105 overflow-hidden bg-slate-950 border border-slate-700/60 ring-1 ring-white/15",
+        "relative flex items-center justify-center shrink-0 shadow-md shadow-slate-950/40 transition-transform duration-300 group-hover:scale-105 overflow-hidden bg-slate-950 border border-slate-700/60 ring-1 ring-white/15",
         iconSizes[size]
       )}
     >
@@ -52,7 +52,7 @@ export function RollyLogo({
 
   const LogoText = (
     <div className="flex flex-col min-w-0">
-      <div className="flex items-center gap-1.5">
+      <div className="flex items-center gap-1.5 sm:gap-2">
         <span
           className={cn(
             "font-sans font-extrabold tracking-tight leading-tight text-slate-900 dark:text-white",
@@ -61,12 +61,12 @@ export function RollyLogo({
         >
           Rolly
         </span>
-        <span className="font-sans font-bold text-[11px] sm:text-xs text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/80 px-1.5 py-0.5 rounded-md border border-blue-100 dark:border-blue-900/60 shadow-2xs">
+        <span className="font-sans font-bold text-[10px] sm:text-[11px] text-amber-700 dark:text-amber-200 bg-amber-500/10 dark:bg-amber-400/10 px-1.5 py-0.5 rounded-md border border-amber-500/20 dark:border-amber-400/25 tracking-wider uppercase shadow-2xs">
           LMS
         </span>
       </div>
       {subtitle && (
-        <span className="text-[10px] font-semibold tracking-wider uppercase mt-0.5 truncate text-slate-500 dark:text-slate-400 hidden sm:block">
+        <span className="text-[10px] font-semibold tracking-widest uppercase mt-0.5 truncate text-slate-400 dark:text-slate-500 hidden sm:block">
           {subtitle}
         </span>
       )}
