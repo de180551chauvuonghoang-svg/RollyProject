@@ -47,7 +47,7 @@ export function EmployeeSidebar({ isOpen, onClose }: EmployeeSidebarProps) {
       {isOpen && (
         <div 
           onClick={onClose}
-          className="fixed inset-0 bg-black/40 backdrop-blur-xs z-40 md:hidden transition-opacity"
+          className="fixed inset-0 bg-black/50 backdrop-blur-xs z-40 md:hidden transition-opacity"
           aria-hidden="true"
         />
       )}
@@ -55,7 +55,7 @@ export function EmployeeSidebar({ isOpen, onClose }: EmployeeSidebarProps) {
       {/* Sidebar Container */}
       <aside 
         className={cn(
-          "w-64 bg-white border-r border-slate-200 flex flex-col justify-between p-4 shrink-0 transition-transform duration-300 z-50",
+          "w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col justify-between p-4 shrink-0 transition-all duration-300 z-50",
           "fixed inset-y-0 left-0 h-full overflow-y-auto md:static md:translate-x-0 md:min-h-screen",
           isOpen ? "translate-x-0 shadow-2xl" : "-translate-x-full md:translate-x-0"
         )}
@@ -70,7 +70,7 @@ export function EmployeeSidebar({ isOpen, onClose }: EmployeeSidebarProps) {
             <button
               type="button"
               onClick={onClose}
-              className="md:hidden p-2 text-slate-500 hover:text-slate-800 rounded-lg hover:bg-slate-100 transition min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer"
+              className="md:hidden p-2 text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer"
               aria-label="Đóng thanh điều hướng"
             >
               <X className="w-5 h-5" />
@@ -78,13 +78,13 @@ export function EmployeeSidebar({ isOpen, onClose }: EmployeeSidebarProps) {
           </div>
 
           {/* Branch / Store Badge */}
-          <div className="mb-5 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl flex items-center gap-2 text-[12px] text-slate-700 font-medium">
-            <Store className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+          <div className="mb-5 px-3 py-2 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-xl flex items-center gap-2 text-[12px] text-slate-700 dark:text-slate-300 font-medium">
+            <Store className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400 shrink-0" />
             <span className="truncate">The Landmark Dining</span>
           </div>
 
           {/* Nav Header */}
-          <p className="px-3 text-[10px] font-bold tracking-[0.16em] uppercase text-slate-400 mb-2">
+          <p className="px-3 text-[10px] font-bold tracking-[0.16em] uppercase text-slate-400 dark:text-slate-500 mb-2">
             KHÓA HỌC & ĐÀO TẠO
           </p>
 
@@ -101,16 +101,16 @@ export function EmployeeSidebar({ isOpen, onClose }: EmployeeSidebarProps) {
                   className={cn(
                     "flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[13.5px] font-medium transition min-h-[44px]",
                     isActive
-                      ? "bg-blue-50 text-blue-700 font-semibold border border-blue-200 shadow-2xs"
-                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                      ? "bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 font-semibold border border-blue-200 dark:border-blue-900/60 shadow-2xs"
+                      : "text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/60 hover:text-slate-900 dark:hover:text-white"
                   )}
                 >
                   <div className="flex items-center gap-3">
-                    <Icon className={cn("w-4 h-4 shrink-0", isActive ? "text-blue-600" : "text-slate-400")} />
+                    <Icon className={cn("w-4 h-4 shrink-0", isActive ? "text-blue-600 dark:text-blue-400" : "text-slate-400 dark:text-slate-500")} />
                     <span>{item.label}</span>
                   </div>
                   {item.badge && (
-                    <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-blue-100 text-blue-700">
+                    <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300">
                       {item.badge}
                     </span>
                   )}
@@ -122,27 +122,27 @@ export function EmployeeSidebar({ isOpen, onClose }: EmployeeSidebarProps) {
 
         {/* Bottom Section: Curriculum Level + Switch to Client Portal shortcut */}
         <div className="space-y-3 mt-6">
-          <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 shadow-2xs">
+          <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 shadow-2xs">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-[10px] font-bold tracking-wider uppercase text-blue-700">
+              <span className="text-[10px] font-bold tracking-wider uppercase text-blue-700 dark:text-blue-400">
                 TIẾN ĐỘ LỘ TRÌNH
               </span>
-              <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-blue-100 text-blue-700">
+              <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-blue-100 dark:bg-blue-950/80 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-900/50">
                 Level 2
               </span>
             </div>
-            <h4 className="font-bold text-[14px] text-slate-900 leading-tight">
+            <h4 className="font-bold text-[14px] text-slate-900 dark:text-white leading-tight">
               Sommelier Level 2
             </h4>
-            <p className="text-[11.5px] text-slate-500 mb-3">
+            <p className="text-[11.5px] text-slate-500 dark:text-slate-400 mb-3">
               Chuyên viên Rượu vang & Bàn tiệc
             </p>
-            <div className="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden mb-1.5">
+            <div className="w-full bg-slate-200 dark:bg-slate-700 h-1.5 rounded-full overflow-hidden mb-1.5">
               <div className="bg-blue-600 h-full rounded-full transition-all duration-300" style={{ width: "68%" }}></div>
             </div>
-            <div className="flex items-center justify-between text-[11px] font-semibold text-slate-500">
+            <div className="flex items-center justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400">
               <span>Đã hoàn thành</span>
-              <span className="text-blue-700 font-bold">68%</span>
+              <span className="text-blue-700 dark:text-blue-400 font-bold">68%</span>
             </div>
           </div>
 

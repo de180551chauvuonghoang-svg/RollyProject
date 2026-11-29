@@ -106,18 +106,18 @@ export function RollyLogo({
       <div className="flex items-center gap-1.5">
         <span
           className={cn(
-            "font-sans font-extrabold tracking-tight leading-tight text-slate-900",
+            "font-sans font-extrabold tracking-tight leading-tight text-slate-900 dark:text-white",
             textSizes[size]
           )}
         >
           Rolly
         </span>
-        <span className="font-sans font-bold text-[11px] sm:text-xs text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded-md border border-blue-100 shadow-2xs">
+        <span className="font-sans font-bold text-[11px] sm:text-xs text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/80 px-1.5 py-0.5 rounded-md border border-blue-100 dark:border-blue-900/60 shadow-2xs">
           LMS
         </span>
       </div>
       {subtitle && (
-        <span className="text-[10px] font-semibold tracking-wider uppercase mt-0.5 truncate text-slate-500">
+        <span className="text-[10px] font-semibold tracking-wider uppercase mt-0.5 truncate text-slate-500 dark:text-slate-400">
           {subtitle}
         </span>
       )}

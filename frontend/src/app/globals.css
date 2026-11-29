@@ -1,11 +1,13 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @layer base {
   :root {
     --background: #f8fafc;
     --foreground: #0f172a;
 
-    /* Sakuga VFX anime kinetic controls theme */
+    /* Sakuga VFX theme - Light */
     --sk-card: #ffffff;
     --sk-ink: #0f172a;
     --sk-dim: #64748b;
@@ -20,6 +22,27 @@
     --sk-btn-line: #2563eb;
     --sk-alt-sh: 0 2px 8px rgba(15, 23, 42, 0.08);
     --sk-alt-line: #cbd5e1;
+  }
+
+  .dark {
+    --background: #0b1120;
+    --foreground: #f1f5f9;
+
+    /* Sakuga VFX theme - Dark */
+    --sk-card: #0f172a;
+    --sk-ink: #f8fafc;
+    --sk-dim: #94a3b8;
+    --sk-soft: #1e293b;
+    --sk-pri: #3b82f6;
+    --sk-pri-ink: #ffffff;
+    --sk-acc: #3b82f6;
+    --sk-track: #1e293b;
+    --sk-r: 14px;
+    --sk-bw: 2.2px;
+    --sk-btn-sh: 0 4px 14px rgba(59, 130, 246, 0.35);
+    --sk-btn-line: #3b82f6;
+    --sk-alt-sh: 0 2px 8px rgba(0, 0, 0, 0.5);
+    --sk-alt-line: #334155;
   }
 }
 

@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { useTheme } from "next-themes";
 import { 
   Mic, 
   BookOpen, 
@@ -18,12 +19,13 @@ import {
   Volume2, 
   ChevronRight, 
   Play, 
-  Star,
-  Check,
-  Building2,
-  GraduationCap
+  Star, 
+  Check, 
+  Building2, 
+  GraduationCap 
 } from "lucide-react";
 import { RollyLogo } from "@/components/common/RollyLogo";
+import { ThemeToggle } from "@/components/common/ThemeToggle";
 import { SakugaButton, SakugaRating, SakugaToggle } from "@/components/sakuga";
 import { LiquidVoice, LiquidTabs } from "@/components/pinui";
 import { APP_ROUTES } from "@/constants/routes";
@@ -31,29 +33,39 @@ import { APP_ROUTES } from "@/constants/routes";
 export default function GuestHomePage() {
   const [toggleChecked, setToggleChecked] = useState(true);
   const [currentRating, setCurrentRating] = useState(5);
+  const { resolvedTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const isDark = mounted && resolvedTheme === "dark";
 
   return (
-    <div className="min-h-screen bg-white text-slate-900 flex flex-col justify-between selection:bg-blue-100 selection:text-blue-700">
+    <div className="min-h-screen bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col justify-between selection:bg-blue-100 dark:selection:bg-blue-900 selection:text-blue-700 dark:selection:text-blue-200 transition-colors duration-200">
       
       {/* 1. TOP NAVBAR */}
-      <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200">
+      <header className="sticky top-0 z-50 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between">
           {/* Logo */}
           <RollyLogo href="/" size="md" subtitle="Nền tảng Đào tạo F&B bằng AI" />
 
           {/* Navigation Links (Desktop) */}
-          <nav className="hidden md:flex items-center gap-7 text-[13.5px] font-semibold text-slate-600">
-            <a href="#about" className="hover:text-blue-600 transition">Rolly là gì?</a>
-            <a href="#features" className="hover:text-blue-600 transition">Tính năng cốt lõi</a>
-            <a href="#workflow" className="hover:text-blue-600 transition">Quy trình đào tạo</a>
-            <a href="#dual-portal" className="hover:text-blue-600 transition">Hai cổng hệ thống</a>
+          <nav className="hidden md:flex items-center gap-7 text-[13.5px] font-semibold text-slate-600 dark:text-slate-300">
+            <a href="#about" className="hover:text-blue-600 dark:hover:text-blue-400 transition">Rolly là gì?</a>
+            <a href="#features" className="hover:text-blue-600 dark:hover:text-blue-400 transition">Tính năng cốt lõi</a>
+            <a href="#workflow" className="hover:text-blue-600 dark:hover:text-blue-400 transition">Quy trình đào tạo</a>
+            <a href="#dual-portal" className="hover:text-blue-600 dark:hover:text-blue-400 transition">Hai cổng hệ thống</a>
           </nav>
 
-          {/* Action Buttons */}
-          <div className="flex items-center gap-3">
+          {/* Action Buttons + Theme Toggle */}
+          <div className="flex items-center gap-2.5 sm:gap-3">
+            <ThemeToggle />
+
             <Link
               href={APP_ROUTES.LOGIN}
-              className="text-[13px] font-bold text-slate-700 hover:text-blue-600 px-3.5 py-2 rounded-xl hover:bg-slate-50 transition"
+              className="text-[13px] font-bold text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 px-3.5 py-2 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 transition"
             >
               Đăng nhập
             </Link>
@@ -67,25 +79,25 @@ export default function GuestHomePage() {
       </header>
 
       {/* 2. HERO SECTION */}
-      <section className="relative pt-12 pb-20 lg:pt-20 lg:pb-28 overflow-hidden bg-gradient-to-b from-blue-50/50 via-white to-white">
+      <section className="relative pt-12 pb-20 lg:pt-20 lg:pb-28 overflow-hidden bg-gradient-to-b from-blue-50/50 via-white to-white dark:from-slate-900/60 dark:via-slate-950 dark:to-slate-950 transition-colors">
         {/* Subtle Background Glow */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 bg-gradient-to-b from-blue-100/40 via-blue-50/20 to-transparent blur-3xl pointer-events-none -z-10" />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 bg-gradient-to-b from-blue-100/40 via-blue-50/20 to-transparent dark:from-blue-600/10 dark:via-blue-900/5 dark:to-transparent blur-3xl pointer-events-none -z-10" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
             {/* Pill Tag */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-[12px] font-bold mb-6 shadow-2xs">
-              <Sparkles className="w-3.5 h-3.5 text-blue-600" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/80 border border-blue-200 dark:border-blue-900/80 text-blue-700 dark:text-blue-300 text-[12px] font-bold mb-6 shadow-2xs">
+              <Sparkles className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
               <span>NỀN TẢNG ĐÀO TẠO F&amp;B BẰNG AI VOICE ĐẦU TIÊN TẠI VIỆT NAM</span>
             </div>
 
             {/* Main Headline */}
-            <h1 className="font-sans text-3xl sm:text-5xl lg:text-[54px] font-extrabold text-slate-900 tracking-tight leading-[1.15] mb-6">
-              Chuẩn hóa phong thái phục vụ 5 sao cùng <span className="text-blue-600">AI Voice Realtime</span>
+            <h1 className="font-sans text-3xl sm:text-5xl lg:text-[54px] font-extrabold text-slate-900 dark:text-white tracking-tight leading-[1.15] mb-6">
+              Chuẩn hóa phong thái phục vụ 5 sao cùng <span className="text-blue-600 dark:text-blue-400">AI Voice Realtime</span>
             </h1>
 
             {/* Subtitle */}
-            <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-8 max-w-2xl mx-auto">
+            <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed mb-8 max-w-2xl mx-auto">
               Rolly giúp các nhà hàng, khách sạn và chuỗi F&amp;B huấn luyện nhân viên đối thoại trực tiếp bằng giọng nói với khách hàng ảo, chấm điểm phản xạ chuẩn SOP và cắt giảm 70% thời gian đào tạo thủ công.
             </p>
 
@@ -104,31 +116,31 @@ export default function GuestHomePage() {
             </div>
 
             {/* Quick Proof Badges */}
-            <div className="flex flex-wrap items-center justify-center gap-6 mt-8 text-[12.5px] font-medium text-slate-500">
+            <div className="flex flex-wrap items-center justify-center gap-6 mt-8 text-[12.5px] font-medium text-slate-500 dark:text-slate-400">
               <div className="flex items-center gap-1.5">
-                <Check className="w-4 h-4 text-emerald-600 stroke-[3]" />
+                <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400 stroke-[3]" />
                 <span>Không cần cài đặt ứng dụng</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <Check className="w-4 h-4 text-emerald-600 stroke-[3]" />
+                <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400 stroke-[3]" />
                 <span>Phân tích giọng nói tiếng Việt &amp; Anh</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <Check className="w-4 h-4 text-emerald-600 stroke-[3]" />
+                <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400 stroke-[3]" />
                 <span>Bảo mật dữ liệu Multi-tenant</span>
               </div>
             </div>
           </div>
 
           {/* Interactive Hero Mockup Card */}
-          <div className="max-w-4xl mx-auto rounded-2xl sm:rounded-3xl border border-slate-200 bg-white shadow-xl overflow-hidden">
+          <div className="max-w-4xl mx-auto rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xl dark:shadow-slate-950/50 overflow-hidden transition-colors">
             {/* Window bar */}
-            <div className="bg-slate-50 px-4 py-3 border-b border-slate-200 flex items-center justify-between">
+            <div className="bg-slate-50 dark:bg-slate-800/80 px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <div className="w-3 h-3 rounded-full bg-red-400" />
                 <div className="w-3 h-3 rounded-full bg-amber-400" />
                 <div className="w-3 h-3 rounded-full bg-emerald-400" />
-                <span className="text-[12px] font-semibold text-slate-500 ml-2">Phòng thực hành AI Voice • Kịch bản Sommelier VVIP</span>
+                <span className="text-[12px] font-semibold text-slate-500 dark:text-slate-400 ml-2">Phòng thực hành AI Voice • Kịch bản Sommelier VVIP</span>
               </div>
               <div className="flex items-center gap-3">
                 <SakugaToggle 
@@ -142,26 +154,26 @@ export default function GuestHomePage() {
             {/* Mockup content */}
             <div className="p-5 sm:p-8 space-y-6">
               {/* Simulation Header */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100 dark:border-slate-800">
                 <div className="flex items-center gap-3.5">
-                  <div className="w-12 h-12 rounded-2xl bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600 shrink-0 font-bold text-lg">
+                  <div className="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-950/80 border border-blue-200 dark:border-blue-900 flex items-center justify-center text-blue-600 dark:text-blue-400 shrink-0 font-bold text-lg">
                     VIP
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <h4 className="font-bold text-base text-slate-900">Mr. Arthur Vance</h4>
-                      <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-800">Khách sành rượu • Khắt khe</span>
+                      <h4 className="font-bold text-base text-slate-900 dark:text-white">Mr. Arthur Vance</h4>
+                      <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-blue-100 dark:bg-blue-900/60 text-blue-800 dark:text-blue-300">Khách sành rượu • Khắt khe</span>
                     </div>
-                    <p className="text-[12.5px] text-slate-500 mt-0.5">Tình huống: Khiếu nại nhiệt độ chiết vang Burgundy Grand Cru</p>
+                    <p className="text-[12.5px] text-slate-500 dark:text-slate-400 mt-0.5">Tình huống: Khiếu nại nhiệt độ chiết vang Burgundy Grand Cru</p>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-4">
                   <div className="text-right">
-                    <div className="text-[10px] font-bold text-slate-400 uppercase">ĐÁNH GIÁ PHẢN XẠ</div>
+                    <div className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase">ĐÁNH GIÁ PHẢN XẠ</div>
                     <SakugaRating value={currentRating} onChange={(val) => setCurrentRating(val)} />
                   </div>
-                  <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600 font-bold">
+                  <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-slate-800 border border-blue-200 dark:border-slate-700 flex items-center justify-center text-blue-600 dark:text-blue-400 font-bold">
                     92
                   </div>
                 </div>
@@ -171,10 +183,10 @@ export default function GuestHomePage() {
               <div className="space-y-3.5">
                 {/* AI Guest Bubble */}
                 <div className="flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-full bg-slate-900 text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
+                  <div className="w-8 h-8 rounded-full bg-slate-900 dark:bg-blue-600 text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
                     AI
                   </div>
-                  <div className="bg-slate-100 rounded-2xl rounded-tl-sm p-4 max-w-xl text-[13.5px] text-slate-800 leading-relaxed shadow-2xs">
+                  <div className="bg-slate-100 dark:bg-slate-800 rounded-2xl rounded-tl-sm p-4 max-w-xl text-[13.5px] text-slate-800 dark:text-slate-200 leading-relaxed shadow-2xs">
                     <p className="font-medium">
                       "Chai Burgundy này phục vụ hơi ấm so với tiêu chuẩn 16°C. Vị cồn bốc lên át mất hương quả đỏ. Sommelier giải thích thế nào về việc này?"
                     </p>
@@ -188,33 +200,33 @@ export default function GuestHomePage() {
                       "Dạ em xin chân thành cáo lỗi cùng ngài Vance. Em xin phép mang ngay đĩa ướp lạnh chuyên dụng để hạ nhiệt độ rượu về đúng chuẩn 15°C trong vòng 3 phút, hoặc em sẵn sàng đổi một chai mới bảo quản tủ chuẩn nhiệt độ để ngài thẩm định lại ạ."
                     </p>
                   </div>
-                  <div className="w-8 h-8 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
+                  <div className="w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
                     Học viên
                   </div>
                 </div>
 
                 {/* Live Real-time Evaluation Tag */}
-                <div className="ml-11 p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between text-[12px] text-emerald-800 font-semibold">
+                <div className="ml-11 p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-900/60 flex items-center justify-between text-[12px] text-emerald-800 dark:text-emerald-300 font-semibold">
                   <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                     <span>Đánh giá tự động: Đúng chuẩn SOP xử lý khiếu nại • Phản xạ 1.8s (Dưới ngưỡng 3s) • Kính ngữ 100%</span>
                   </div>
-                  <span className="font-bold text-emerald-700">+10 Điểm</span>
+                  <span className="font-bold text-emerald-700 dark:text-emerald-400">+10 Điểm</span>
                 </div>
 
                 {/* Pin UI Liquid Voice Interactive Demo */}
-                <div className="pt-4 border-t border-slate-100">
+                <div className="pt-4 border-t border-slate-100 dark:border-slate-800">
                   <div className="flex items-center justify-between mb-3">
-                    <span className="text-[12px] font-bold text-slate-600 flex items-center gap-1.5">
-                      <Mic className="w-3.5 h-3.5 text-blue-600" />
+                    <span className="text-[12px] font-bold text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
+                      <Mic className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
                       Thử chạm Micro để mô phỏng thu âm AI Voice (WebGL Liquid Glass)
                     </span>
-                    <span className="text-[11px] font-semibold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full">
+                    <span className="text-[11px] font-semibold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/80 px-2 py-0.5 rounded-full border border-blue-200 dark:border-blue-900/60">
                       Pin UI • Interactive
                     </span>
                   </div>
-                  <div className="relative h-32 w-full rounded-2xl overflow-hidden border border-blue-200/70 shadow-sm">
-                    <LiquidVoice fill theme="light" />
+                  <div className="relative h-32 w-full rounded-2xl overflow-hidden border border-blue-200/70 dark:border-blue-900/60 shadow-sm">
+                    <LiquidVoice fill theme={isDark ? "dark" : "light"} />
                   </div>
                 </div>
               </div>
@@ -224,52 +236,52 @@ export default function GuestHomePage() {
       </section>
 
       {/* 3. SECTION: ROLLY LÀ GÌ? */}
-      <section id="about" className="py-16 sm:py-24 bg-slate-50 border-y border-slate-200">
+      <section id="about" className="py-16 sm:py-24 bg-slate-50 dark:bg-slate-900/40 border-y border-slate-200 dark:border-slate-800 transition-colors">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-[11px] font-bold mb-3.5">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 dark:bg-blue-950/80 border border-blue-200 dark:border-blue-900/80 text-blue-800 dark:text-blue-300 text-[11px] font-bold mb-3.5">
                 VỀ NỀN TẢNG ROLLY
               </div>
-              <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mb-5">
+              <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight mb-5">
                 Rolly là gì? Giải pháp đột phá cho bài toán nhân sự F&amp;B
               </h2>
-              <p className="text-slate-600 text-[14.5px] sm:text-[15px] leading-relaxed mb-4">
+              <p className="text-slate-600 dark:text-slate-300 text-[14.5px] sm:text-[15px] leading-relaxed mb-4">
                 <strong>Rolly</strong> là hệ thống quản lý học tập (LMS) kết hợp <strong>Mô phỏng nhập vai AI Voice thời gian thực</strong>, được thiết kế chuyên biệt cho ngành Nhà hàng, Khách sạn và Dịch vụ Ẩm thực cao cấp.
               </p>
-              <p className="text-slate-600 text-[14.5px] sm:text-[15px] leading-relaxed mb-6">
+              <p className="text-slate-600 dark:text-slate-300 text-[14.5px] sm:text-[15px] leading-relaxed mb-6">
                 Thay vì chỉ đọc tài liệu giấy hoặc video thụ động, nhân sự được trò chuyện trực tiếp với AI đóng vai các kiểu khách hàng khác nhau: từ khách sành sỏi nếm rượu vang, khách dị ứng đổi món đột xuất đến khách khiếu nại bàn tiệc.
               </p>
 
               {/* 3 Pain points resolved */}
               <div className="space-y-3">
-                <div className="flex items-start gap-3 bg-white p-3.5 rounded-xl border border-slate-200">
-                  <div className="w-6 h-6 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs">
+                <div className="flex items-start gap-3 bg-white dark:bg-slate-900 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xs">
+                  <div className="w-6 h-6 rounded-full bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300 flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs">
                     ✓
                   </div>
                   <div>
-                    <h5 className="font-bold text-[13.5px] text-slate-900">Giải quyết tỷ lệ nhảy việc 30% - 40%/năm</h5>
-                    <p className="text-[12.5px] text-slate-500">Giúp nhân viên mới thành thạo nghiệp vụ chỉ sau 3–5 ngày thay vì 3–4 tuần kèm cặp.</p>
+                    <h5 className="font-bold text-[13.5px] text-slate-900 dark:text-white">Giải quyết tỷ lệ nhảy việc 30% - 40%/năm</h5>
+                    <p className="text-[12.5px] text-slate-500 dark:text-slate-400">Giúp nhân viên mới thành thạo nghiệp vụ chỉ sau 3–5 ngày thay vì 3–4 tuần kèm cặp.</p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 bg-white p-3.5 rounded-xl border border-slate-200">
-                  <div className="w-6 h-6 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs">
+                <div className="flex items-start gap-3 bg-white dark:bg-slate-900 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xs">
+                  <div className="w-6 h-6 rounded-full bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300 flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs">
                     ✓
                   </div>
                   <div>
-                    <h5 className="font-bold text-[13.5px] text-slate-900">Giải phóng 70% thời gian của Quản lý</h5>
-                    <p className="text-[12.5px] text-slate-500">Quản lý không phải đứng diễn kịch thủ công hàng chục giờ mỗi tuần để test nhân sự.</p>
+                    <h5 className="font-bold text-[13.5px] text-slate-900 dark:text-white">Giải phóng 70% thời gian của Quản lý</h5>
+                    <p className="text-[12.5px] text-slate-500 dark:text-slate-400">Quản lý không phải đứng diễn kịch thủ công hàng chục giờ mỗi tuần để test nhân sự.</p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 bg-white p-3.5 rounded-xl border border-slate-200">
-                  <div className="w-6 h-6 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs">
+                <div className="flex items-start gap-3 bg-white dark:bg-slate-900 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xs">
+                  <div className="w-6 h-6 rounded-full bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300 flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs">
                     ✓
                   </div>
                   <div>
-                    <h5 className="font-bold text-[13.5px] text-slate-900">Đồng bộ chất lượng dịch vụ mọi chi nhánh</h5>
-                    <p className="text-[12.5px] text-slate-500">Đảm bảo mọi nhân viên ở mọi ca trực đều tuân thủ 100% quy chuẩn SOP thương hiệu.</p>
+                    <h5 className="font-bold text-[13.5px] text-slate-900 dark:text-white">Đồng bộ chất lượng dịch vụ mọi chi nhánh</h5>
+                    <p className="text-[12.5px] text-slate-500 dark:text-slate-400">Đảm bảo mọi nhân viên ở mọi ca trực đều tuân thủ 100% quy chuẩn SOP thương hiệu.</p>
                   </div>
                 </div>
               </div>
@@ -277,43 +289,43 @@ export default function GuestHomePage() {
 
             {/* Right illustration cards */}
             <div className="grid grid-cols-2 gap-4">
-              <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs flex flex-col justify-between">
-                <div className="w-12 h-12 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600 mb-4">
+              <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between">
+                <div className="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-950/80 border border-blue-200 dark:border-blue-900 flex items-center justify-center text-blue-600 dark:text-blue-400 mb-4">
                   <Mic className="w-6 h-6" />
                 </div>
                 <div>
-                  <h4 className="font-bold text-lg text-slate-900 mb-1">AI Voice Persona</h4>
-                  <p className="text-[13px] text-slate-500">16+ kịch bản mô phỏng khách thật bằng giọng nói thời gian thực.</p>
+                  <h4 className="font-bold text-lg text-slate-900 dark:text-white mb-1">AI Voice Persona</h4>
+                  <p className="text-[13px] text-slate-500 dark:text-slate-400">16+ kịch bản mô phỏng khách thật bằng giọng nói thời gian thực.</p>
                 </div>
               </div>
 
-              <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs flex flex-col justify-between">
-                <div className="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 mb-4">
+              <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between">
+                <div className="w-12 h-12 rounded-xl bg-emerald-50 dark:bg-emerald-950/80 border border-emerald-200 dark:border-emerald-900 flex items-center justify-center text-emerald-600 dark:text-emerald-400 mb-4">
                   <Award className="w-6 h-6" />
                 </div>
                 <div>
-                  <h4 className="font-bold text-lg text-slate-900 mb-1">Chấm điểm Rubric</h4>
-                  <p className="text-[13px] text-slate-500">Đo lường thời gian phản xạ dưới 3s, ngữ điệu và từ khóa SOP.</p>
+                  <h4 className="font-bold text-lg text-slate-900 dark:text-white mb-1">Chấm điểm Rubric</h4>
+                  <p className="text-[13px] text-slate-500 dark:text-slate-400">Đo lường thời gian phản xạ dưới 3s, ngữ điệu và từ khóa SOP.</p>
                 </div>
               </div>
 
-              <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs flex flex-col justify-between">
-                <div className="w-12 h-12 rounded-xl bg-indigo-50 border border-indigo-200 flex items-center justify-center text-indigo-600 mb-4">
+              <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between">
+                <div className="w-12 h-12 rounded-xl bg-indigo-50 dark:bg-indigo-950/80 border border-indigo-200 dark:border-indigo-900 flex items-center justify-center text-indigo-600 dark:text-indigo-400 mb-4">
                   <BookOpen className="w-6 h-6" />
                 </div>
                 <div>
-                  <h4 className="font-bold text-lg text-slate-900 mb-1">Thư viện SOP 5★</h4>
-                  <p className="text-[13px] text-slate-500">Giáo trình chuẩn hóa Sommelier, Tasting Menu và nghi thức bàn tiệc.</p>
+                  <h4 className="font-bold text-lg text-slate-900 dark:text-white mb-1">Thư viện SOP 5★</h4>
+                  <p className="text-[13px] text-slate-500 dark:text-slate-400">Giáo trình chuẩn hóa Sommelier, Tasting Menu và nghi thức bàn tiệc.</p>
                 </div>
               </div>
 
-              <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs flex flex-col justify-between">
-                <div className="w-12 h-12 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600 mb-4">
+              <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between">
+                <div className="w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-950/80 border border-amber-200 dark:border-amber-900 flex items-center justify-center text-amber-600 dark:text-amber-400 mb-4">
                   <BarChart3 className="w-6 h-6" />
                 </div>
                 <div>
-                  <h4 className="font-bold text-lg text-slate-900 mb-1">Báo cáo ROI</h4>
-                  <p className="text-[13px] text-slate-500">Thống kê tỷ lệ tuân thủ, tăng doanh thu bán kèm rượu +26.4%.</p>
+                  <h4 className="font-bold text-lg text-slate-900 dark:text-white mb-1">Báo cáo ROI</h4>
+                  <p className="text-[13px] text-slate-500 dark:text-slate-400">Thống kê tỷ lệ tuân thủ, tăng doanh thu bán kèm rượu +26.4%.</p>
                 </div>
               </div>
             </div>
@@ -322,61 +334,61 @@ export default function GuestHomePage() {
       </section>
 
       {/* 4. SECTION: TÍNH NĂNG CỐT LÕI (WHAT ROLLY DOES) */}
-      <section id="features" className="py-16 sm:py-24 bg-white">
+      <section id="features" className="py-16 sm:py-24 bg-white dark:bg-slate-950 transition-colors">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-14">
-            <span className="text-[11px] font-bold tracking-wider uppercase text-blue-600 bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
+            <span className="text-[11px] font-bold tracking-wider uppercase text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/80 px-3 py-1 rounded-full border border-blue-200 dark:border-blue-900/60">
               TÍNH NĂNG ĐỘT PHÁ
             </span>
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mt-3 mb-4">
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mt-3 mb-4">
               Rolly làm được gì cho doanh nghiệp của bạn?
             </h2>
-            <p className="text-slate-600 text-[14px] sm:text-[15px]">
+            <p className="text-slate-600 dark:text-slate-400 text-[14px] sm:text-[15px]">
               Tất cả công cụ bạn cần để đào tạo, kiểm định và nâng tầm đội ngũ phục vụ bàn tiệc đạt chuẩn Michelin.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
             {/* Feature 1 */}
-            <div className="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200 shadow-xs hover:border-blue-300 hover:shadow-md transition">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-xs hover:border-blue-300 dark:hover:border-blue-700 hover:shadow-md transition">
               <div className="w-12 h-12 rounded-xl bg-blue-600 text-white flex items-center justify-center mb-5 shadow-xs">
                 <Mic className="w-6 h-6" />
               </div>
-              <h3 className="font-bold text-lg text-slate-900 mb-2">1. Luyện đối thoại AI Voice trực tiếp</h3>
-              <p className="text-slate-600 text-[13.5px] leading-relaxed mb-4">
+              <h3 className="font-bold text-lg text-slate-900 dark:text-white mb-2">1. Luyện đối thoại AI Voice trực tiếp</h3>
+              <p className="text-slate-600 dark:text-slate-400 text-[13.5px] leading-relaxed mb-4">
                 Học viên chỉ cần đeo tai nghe và nói. AI Voice phản hồi tức thì với ngữ điệu tự nhiên, ngắt lời nếu nhân viên nói ấp úng hoặc sai quy trình.
               </p>
-              <ul className="space-y-2 text-[12.5px] text-slate-700 font-medium">
+              <ul className="space-y-2 text-[12.5px] text-slate-700 dark:text-slate-300 font-medium">
                 <li className="flex items-center gap-2">✓ Giả lập khách khó tính, sành rượu, say xỉn</li>
                 <li className="flex items-center gap-2">✓ Tùy chỉnh mức độ khó từ Basic đến VVIP Master</li>
               </ul>
             </div>
 
             {/* Feature 2 */}
-            <div className="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200 shadow-xs hover:border-blue-300 hover:shadow-md transition">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-xs hover:border-blue-300 dark:hover:border-blue-700 hover:shadow-md transition">
               <div className="w-12 h-12 rounded-xl bg-blue-600 text-white flex items-center justify-center mb-5 shadow-xs">
                 <Award className="w-6 h-6" />
               </div>
-              <h3 className="font-bold text-lg text-slate-900 mb-2">2. Chấm điểm Rubric &amp; Phản xạ tự động</h3>
-              <p className="text-slate-600 text-[13.5px] leading-relaxed mb-4">
+              <h3 className="font-bold text-lg text-slate-900 dark:text-white mb-2">2. Chấm điểm Rubric &amp; Phản xạ tự động</h3>
+              <p className="text-slate-600 dark:text-slate-400 text-[13.5px] leading-relaxed mb-4">
                 Hệ thống AI phân tích 3 chỉ số cốt lõi: Ngữ điệu giọng nói (Tone of Voice), Độ chuẩn xác từ ngữ SOP và Thời gian phản xạ dưới 3 giây.
               </p>
-              <ul className="space-y-2 text-[12.5px] text-slate-700 font-medium">
+              <ul className="space-y-2 text-[12.5px] text-slate-700 dark:text-slate-300 font-medium">
                 <li className="flex items-center gap-2">✓ Bảng điểm chi tiết từng câu thoại</li>
                 <li className="flex items-center gap-2">✓ Gợi ý câu trả lời chuẩn xác để học viên rút kinh nghiệm</li>
               </ul>
             </div>
 
             {/* Feature 3 */}
-            <div className="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200 shadow-xs hover:border-blue-300 hover:shadow-md transition">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-xs hover:border-blue-300 dark:hover:border-blue-700 hover:shadow-md transition">
               <div className="w-12 h-12 rounded-xl bg-blue-600 text-white flex items-center justify-center mb-5 shadow-xs">
                 <Building2 className="w-6 h-6" />
               </div>
-              <h3 className="font-bold text-lg text-slate-900 mb-2">3. Quản lý chi nhánh &amp; Bảo mật SOP</h3>
-              <p className="text-slate-600 text-[13.5px] leading-relaxed mb-4">
+              <h3 className="font-bold text-lg text-slate-900 dark:text-white mb-2">3. Quản lý chi nhánh &amp; Bảo mật SOP</h3>
+              <p className="text-slate-600 dark:text-slate-400 text-[13.5px] leading-relaxed mb-4">
                 Chủ nhà hàng có toàn quyền tải lên tài liệu thực đơn riêng, cách ly bảo mật theo từng thương hiệu thông qua Row-Level Security (RLS).
               </p>
-              <ul className="space-y-2 text-[12.5px] text-slate-700 font-medium">
+              <ul className="space-y-2 text-[12.5px] text-slate-700 dark:text-slate-300 font-medium">
                 <li className="flex items-center gap-2">✓ Theo dõi tiến độ học viên theo thời gian thực</li>
                 <li className="flex items-center gap-2">✓ Báo cáo cảnh báo điểm yếu cần củng cố</li>
               </ul>
@@ -386,53 +398,53 @@ export default function GuestHomePage() {
       </section>
 
       {/* 5. SECTION: QUY TRÌNH 3 BƯỚC HOẠT ĐỘNG */}
-      <section id="workflow" className="py-16 sm:py-24 bg-slate-50 border-t border-slate-200">
+      <section id="workflow" className="py-16 sm:py-24 bg-slate-50 dark:bg-slate-900/40 border-t border-slate-200 dark:border-slate-800 transition-colors">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-14">
-            <span className="text-[11px] font-bold tracking-wider uppercase text-blue-600 bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
+            <span className="text-[11px] font-bold tracking-wider uppercase text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/80 px-3 py-1 rounded-full border border-blue-200 dark:border-blue-900/60">
               LỘ TRÌNH ĐÀO TẠO
             </span>
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mt-3 mb-4">
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mt-3 mb-4">
               Quy trình học tập 3 bước tinh gọn
             </h2>
-            <p className="text-slate-600 text-[14px] sm:text-[15px]">
+            <p className="text-slate-600 dark:text-slate-400 text-[14px] sm:text-[15px]">
               Dễ dàng áp dụng ngay cho nhân viên mới mà không cần đào tạo sử dụng phức tạp.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
             {/* Step 1 */}
-            <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs relative">
-              <span className="text-5xl font-black text-blue-100 absolute top-4 right-4">01</span>
-              <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 font-bold flex items-center justify-center mb-4">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-xs relative">
+              <span className="text-5xl font-black text-blue-100 dark:text-slate-800 absolute top-4 right-4 select-none">01</span>
+              <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/80 text-blue-600 dark:text-blue-400 font-bold flex items-center justify-center mb-4">
                 1
               </div>
-              <h4 className="font-bold text-base text-slate-900 mb-2">Học lý thuyết &amp; SOP</h4>
-              <p className="text-[13px] text-slate-600 leading-relaxed">
+              <h4 className="font-bold text-base text-slate-900 dark:text-white mb-2">Học lý thuyết &amp; SOP</h4>
+              <p className="text-[13px] text-slate-600 dark:text-slate-400 leading-relaxed">
                 Học viên xem tài liệu video hoặc PDF về quy chuẩn chiết vang, nghi thức tiếp đón VIP và quy trình xử lý dị ứng.
               </p>
             </div>
 
             {/* Step 2 */}
-            <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs relative">
-              <span className="text-5xl font-black text-blue-100 absolute top-4 right-4">02</span>
-              <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 font-bold flex items-center justify-center mb-4">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-xs relative">
+              <span className="text-5xl font-black text-blue-100 dark:text-slate-800 absolute top-4 right-4 select-none">02</span>
+              <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/80 text-blue-600 dark:text-blue-400 font-bold flex items-center justify-center mb-4">
                 2
               </div>
-              <h4 className="font-bold text-base text-slate-900 mb-2">Thực chiến với AI Voice</h4>
-              <p className="text-[13px] text-slate-600 leading-relaxed">
+              <h4 className="font-bold text-base text-slate-900 dark:text-white mb-2">Thực chiến với AI Voice</h4>
+              <p className="text-[13px] text-slate-600 dark:text-slate-400 leading-relaxed">
                 Vào phòng nhập vai, nói chuyện trực tiếp với AI để giải quyết tình huống bàn tiệc trong vòng 5–10 phút.
               </p>
             </div>
 
             {/* Step 3 */}
-            <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs relative">
-              <span className="text-5xl font-black text-blue-100 absolute top-4 right-4">03</span>
-              <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 font-bold flex items-center justify-center mb-4">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-xs relative">
+              <span className="text-5xl font-black text-blue-100 dark:text-slate-800 absolute top-4 right-4 select-none">03</span>
+              <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/80 text-blue-600 dark:text-blue-400 font-bold flex items-center justify-center mb-4">
                 3
               </div>
-              <h4 className="font-bold text-base text-slate-900 mb-2">Nhận điểm &amp; Thăng cấp</h4>
-              <p className="text-[13px] text-slate-600 leading-relaxed">
+              <h4 className="font-bold text-base text-slate-900 dark:text-white mb-2">Nhận điểm &amp; Thăng cấp</h4>
+              <p className="text-[13px] text-slate-600 dark:text-slate-400 leading-relaxed">
                 Hệ thống tự động chấm điểm, lưu lại lịch sử, nâng hạng từ nhân viên Junior lên Sommelier Level 2 chuyên nghiệp.
               </p>
             </div>
@@ -441,42 +453,42 @@ export default function GuestHomePage() {
       </section>
 
       {/* 6. SECTION: HAI CỔNG RIÊNG BIỆT (DUAL-PORTAL) */}
-      <section id="dual-portal" className="py-16 sm:py-24 bg-white border-t border-slate-200">
+      <section id="dual-portal" className="py-16 sm:py-24 bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 transition-colors">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-14">
-            <span className="text-[11px] font-bold tracking-wider uppercase text-blue-600 bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
+            <span className="text-[11px] font-bold tracking-wider uppercase text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/80 px-3 py-1 rounded-full border border-blue-200 dark:border-blue-900/60">
               HỆ SINH THÁI 2 CỔNG
             </span>
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mt-3 mb-4">
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mt-3 mb-4">
               Giao diện tối ưu cho từng vai trò
             </h2>
-            <p className="text-slate-600 text-[14px] sm:text-[15px]">
+            <p className="text-slate-600 dark:text-slate-400 text-[14px] sm:text-[15px]">
               Tách biệt hoàn toàn trải nghiệm giữa nhân sự học tập và ban quản trị nhà hàng.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {/* Employee Portal Card */}
-            <div className="bg-blue-50/50 rounded-3xl p-6 sm:p-8 border border-blue-100 flex flex-col justify-between">
+            <div className="bg-blue-50/50 dark:bg-blue-950/30 rounded-3xl p-6 sm:p-8 border border-blue-100 dark:border-blue-900/50 flex flex-col justify-between transition-colors">
               <div>
                 <div className="w-12 h-12 rounded-2xl bg-blue-600 text-white flex items-center justify-center mb-5 shadow-xs">
                   <GraduationCap className="w-6 h-6" />
                 </div>
-                <h3 className="text-2xl font-bold text-slate-900 mb-2">Cổng Học Viên / Nhân Sự</h3>
-                <p className="text-slate-600 text-[14px] mb-6 leading-relaxed">
+                <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">Cổng Học Viên / Nhân Sự</h3>
+                <p className="text-slate-600 dark:text-slate-400 text-[14px] mb-6 leading-relaxed">
                   Dành cho Sommelier, Bartender, Trưởng ca và Phục vụ bàn tiệc rèn luyện hàng ngày trên điện thoại hoặc máy tính.
                 </p>
-                <ul className="space-y-3 text-[13px] text-slate-700 font-medium mb-8">
+                <ul className="space-y-3 text-[13px] text-slate-700 dark:text-slate-300 font-medium mb-8">
                   <li className="flex items-center gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-blue-600" />
+                    <CheckCircle2 className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                     <span>Kho 18 bài học SOP đa phương tiện trực quan</span>
                   </li>
                   <li className="flex items-center gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-blue-600" />
+                    <CheckCircle2 className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                     <span>Phòng luyện AI Voice 16 kịch bản phân cấp độ</span>
                   </li>
                   <li className="flex items-center gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-blue-600" />
+                    <CheckCircle2 className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                     <span>Lộ trình thăng tiến cấp bậc &amp; Kỷ lục điểm cá nhân</span>
                   </li>
                 </ul>
@@ -489,26 +501,26 @@ export default function GuestHomePage() {
             </div>
 
             {/* Client Portal Card */}
-            <div className="bg-slate-50 rounded-3xl p-6 sm:p-8 border border-slate-200 flex flex-col justify-between">
+            <div className="bg-slate-50 dark:bg-slate-900/50 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 flex flex-col justify-between transition-colors">
               <div>
-                <div className="w-12 h-12 rounded-2xl bg-slate-900 text-white flex items-center justify-center mb-5 shadow-xs">
-                  <Building2 className="w-6 h-6" />
+                <div className="w-12 h-12 rounded-2xl bg-slate-900 dark:bg-slate-800 text-white flex items-center justify-center mb-5 shadow-xs">
+                  <Building2 className="w-6 h-6 text-blue-400" />
                 </div>
-                <h3 className="text-2xl font-bold text-slate-900 mb-2">Cổng Quản Trị / Doanh Nghiệp</h3>
-                <p className="text-slate-600 text-[14px] mb-6 leading-relaxed">
+                <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">Cổng Quản Trị / Doanh Nghiệp</h3>
+                <p className="text-slate-600 dark:text-slate-400 text-[14px] mb-6 leading-relaxed">
                   Dành cho Giám đốc F&amp;B, Quản lý nhà hàng và Trưởng bộ phận đào tạo giám sát chất lượng toàn diện.
                 </p>
-                <ul className="space-y-3 text-[13px] text-slate-700 font-medium mb-8">
+                <ul className="space-y-3 text-[13px] text-slate-700 dark:text-slate-300 font-medium mb-8">
                   <li className="flex items-center gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-slate-900" />
+                    <CheckCircle2 className="w-4 h-4 text-slate-900 dark:text-blue-400" />
                     <span>Bảng điều hành đo lường tỷ lệ tuân thủ SOP (94.6%)</span>
                   </li>
                   <li className="flex items-center gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-slate-900" />
+                    <CheckCircle2 className="w-4 h-4 text-slate-900 dark:text-blue-400" />
                     <span>Quản lý hồ sơ, cấp bậc của 24+ nhân sự</span>
                   </li>
                   <li className="flex items-center gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-slate-900" />
+                    <CheckCircle2 className="w-4 h-4 text-slate-900 dark:text-blue-400" />
                     <span>Tải lên SOP độc quyền &amp; Tùy chỉnh prompt kịch bản AI</span>
                   </li>
                 </ul>
@@ -522,22 +534,22 @@ export default function GuestHomePage() {
           </div>
 
           {/* Interactive Activity Feed Showcase with Pin UI LiquidTabs */}
-          <div className="mt-14 bg-slate-50 rounded-3xl p-6 sm:p-10 border border-slate-200">
+          <div className="mt-14 bg-slate-50 dark:bg-slate-900/50 rounded-3xl p-6 sm:p-10 border border-slate-200 dark:border-slate-800 transition-colors">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-5 space-y-4">
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wider uppercase text-blue-600 bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wider uppercase text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/80 px-3 py-1 rounded-full border border-blue-200 dark:border-blue-900/60">
                   CẬP NHẬT THỜI GIAN THỰC
                 </span>
-                <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
                   Theo dõi mọi tiến độ &amp; đánh giá tức thì
                 </h3>
-                <p className="text-slate-600 text-[14px] leading-relaxed">
+                <p className="text-slate-600 dark:text-slate-400 text-[14px] leading-relaxed">
                   Mọi kết quả luyện tập AI Voice, nhận xét của Quản lý và cập nhật SOP mới đều được đồng bộ tức thì qua trung tâm thông báo trực quan.
                 </p>
               </div>
               <div className="lg:col-span-7 flex justify-center">
                 <div className="w-full max-w-md">
-                  <LiquidTabs rows={4} corner={24} theme="light" />
+                  <LiquidTabs rows={4} corner={24} theme={isDark ? "dark" : "light"} />
                 </div>
               </div>
             </div>
@@ -546,7 +558,7 @@ export default function GuestHomePage() {
       </section>
 
       {/* 7. BOTTOM CTA SECTION */}
-      <section className="py-16 sm:py-20 bg-blue-600 text-white relative overflow-hidden">
+      <section className="py-16 sm:py-20 bg-blue-600 dark:bg-blue-700 text-white relative overflow-hidden transition-colors">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">
             Sẵn sàng nâng tầm dịch vụ nhà hàng chuẩn 5 sao?
@@ -570,7 +582,7 @@ export default function GuestHomePage() {
       </section>
 
       {/* 8. FOOTER */}
-      <footer className="bg-slate-900 text-slate-400 py-12 border-t border-slate-800">
+      <footer className="bg-slate-900 dark:bg-slate-950 text-slate-400 py-12 border-t border-slate-800 transition-colors">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
             {/* Col 1: Brand */}
