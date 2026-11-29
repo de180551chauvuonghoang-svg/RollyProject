@@ -21,10 +21,12 @@ export const metadata: Metadata = {
   description: "Nền tảng đào tạo LMS nhập vai thời gian thực bằng AI Voice và chuẩn hóa quy trình SOP",
   icons: {
     icon: [
-      { url: "/brand-icon.svg?v=2", type: "image/svg+xml" }
+      { url: "/favicon.ico?v=4" },
+      { url: "/icon.png?v=4", sizes: "32x32", type: "image/png" },
+      { url: "/brand-icon.svg?v=4", type: "image/svg+xml" }
     ],
-    shortcut: "/brand-icon.svg?v=2",
-    apple: "/brand-icon.svg?v=2",
+    shortcut: "/favicon.ico?v=4",
+    apple: "/brand-icon.png?v=4",
   },
 };
 
@@ -40,9 +42,11 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        <link rel="icon" href="/brand-icon.svg?v=2" type="image/svg+xml" />
-        <link rel="shortcut icon" href="/brand-icon.svg?v=2" type="image/svg+xml" />
-        <link rel="apple-touch-icon" href="/brand-icon.svg?v=2" />
+        <link rel="icon" href="/favicon.ico?v=4" sizes="any" />
+        <link rel="icon" href="/icon.png?v=4" type="image/png" />
+        <link rel="icon" href="/brand-icon.svg?v=4" type="image/svg+xml" />
+        <link rel="shortcut icon" href="/favicon.ico?v=4" />
+        <link rel="apple-touch-icon" href="/brand-icon.png?v=4" />
       </head>
       <body className="min-h-full font-sans bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col justify-between transition-colors duration-200">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange={false}>
