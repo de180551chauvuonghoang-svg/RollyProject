@@ -30,7 +30,7 @@ jobs:
           # Cấu hình trong GitHub Repo: Settings -> Secrets and variables -> Actions
           llm_url: ${{ secrets.OCR_LLM_URL }}
           llm_auth_token: ${{ secrets.OCR_LLM_AUTH_TOKEN }}
-          llm_model: ${{ vars.OCR_LLM_MODEL || 'llama-3.3-70b-versatile' }}
+          llm_model: ${{ vars.OCR_LLM_MODEL || 'qwen/qwen3.8-27b' }}
           llm_use_anthropic: ${{ vars.OCR_LLM_USE_ANTHROPIC || 'false' }}
           llm_extra_body: ${{ vars.OCR_LLM_EXTRA_BODY || '{}' }}
           language: ${{ vars.OCR_LANGUAGE || 'Vietnamese' }}
