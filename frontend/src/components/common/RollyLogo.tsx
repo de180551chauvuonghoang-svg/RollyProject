@@ -50,12 +50,25 @@ export function RollyLogo({
     </div>
   );
 
+  const textColors = {
+    blue: "text-slate-900 dark:text-white",
+    light: "text-slate-900",
+    dark: "text-white",
+  };
+
+  const subtitleColors = {
+    blue: "text-slate-400 dark:text-slate-500",
+    light: "text-slate-500",
+    dark: "text-slate-400",
+  };
+
   const LogoText = (
     <div className="flex flex-col min-w-0">
       <div className="flex items-center gap-1.5 sm:gap-2">
         <span
           className={cn(
-            "font-sans font-extrabold tracking-tight leading-tight text-slate-900 dark:text-white",
+            "font-sans font-extrabold tracking-tight leading-tight",
+            textColors[theme],
             textSizes[size]
           )}
         >
@@ -66,7 +79,7 @@ export function RollyLogo({
         </span>
       </div>
       {subtitle && (
-        <span className="text-[10px] font-semibold tracking-widest uppercase mt-0.5 truncate text-slate-400 dark:text-slate-500 hidden sm:block">
+        <span className={cn("text-[10px] font-semibold tracking-widest uppercase mt-0.5 truncate hidden sm:block", subtitleColors[theme])}>
           {subtitle}
         </span>
       )}

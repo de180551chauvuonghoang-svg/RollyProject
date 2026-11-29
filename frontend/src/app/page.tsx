@@ -28,6 +28,7 @@ import {
 } from "lucide-react";
 import { RollyLogo } from "@/components/common/RollyLogo";
 import { ThemeToggle } from "@/components/common/ThemeToggle";
+import { LandingFooter } from "@/components/common/LandingFooter";
 import { SakugaButton, SakugaRating, SakugaToggle } from "@/components/sakuga";
 import { LiquidVoice, LiquidTabs } from "@/components/pinui";
 import { APP_ROUTES } from "@/constants/routes";
@@ -684,58 +685,7 @@ export default function GuestHomePage() {
       </section>
 
       {/* 8. FOOTER */}
-      <footer className="bg-slate-900 dark:bg-slate-950 text-slate-400 py-12 border-t border-slate-800 transition-colors">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
-            {/* Col 1: Brand */}
-            <div className="md:col-span-2">
-              <div className="flex items-center gap-2 mb-3">
-                <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-white font-black text-sm">
-                  R
-                </div>
-                <span className="text-xl font-extrabold text-white">Rolly LMS</span>
-              </div>
-              <p className="text-[13px] text-slate-400 max-w-sm leading-relaxed mb-4">
-                Hệ thống đào tạo &amp; đánh giá nhân sự F&amp;B bằng AI Voice thời gian thực. Giải pháp chuyển đổi số đào tạo chuẩn mực Michelin cho nhà hàng và khách sạn.
-              </p>
-              <div className="text-[12px] text-slate-500">
-                Chi nhánh The Landmark • Trụ sở chính TP. Hồ Chí Minh
-              </div>
-            </div>
-
-            {/* Col 2: Navigation */}
-            <div>
-              <h5 className="text-[12px] font-bold text-white uppercase tracking-wider mb-3">Học Viên</h5>
-              <ul className="space-y-2 text-[13px]">
-                <li><Link href={APP_ROUTES.COURSES} className="hover:text-white transition">Kho khóa học SOP</Link></li>
-                <li><Link href={APP_ROUTES.ROLEPLAY} className="hover:text-white transition">Kịch bản Role-play AI</Link></li>
-                <li><Link href={APP_ROUTES.LOGIN} className="hover:text-white transition">Đăng nhập tài khoản</Link></li>
-                <li><Link href={APP_ROUTES.REGISTER} className="hover:text-white transition">Đăng ký mới</Link></li>
-              </ul>
-            </div>
-
-            {/* Col 3: Enterprise */}
-            <div>
-              <h5 className="text-[12px] font-bold text-white uppercase tracking-wider mb-3">Doanh Nghiệp</h5>
-              <ul className="space-y-2 text-[13px]">
-                <li><Link href={APP_ROUTES.CLIENT_DASHBOARD} className="hover:text-white transition">Bảng điều hành chi nhánh</Link></li>
-                <li><Link href={APP_ROUTES.CLIENT_EMPLOYEES} className="hover:text-white transition">Quản lý 24 nhân sự</Link></li>
-                <li><Link href={APP_ROUTES.CLIENT_SOP} className="hover:text-white transition">Kho tài liệu SOP nội bộ</Link></li>
-                <li><Link href={APP_ROUTES.CLIENT_REPORTS} className="hover:text-white transition">Báo cáo phân tích hiệu suất</Link></li>
-              </ul>
-            </div>
-          </div>
-
-          <div className="pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between text-[12px] text-slate-500 gap-3">
-            <p>© 2026 Rolly LMS Platform • Bản quyền thuộc về Đội ngũ Rolly Project</p>
-            <div className="flex items-center gap-4">
-              <a href="#" className="hover:text-slate-400 transition">Điều khoản sử dụng</a>
-              <a href="#" className="hover:text-slate-400 transition">Chính sách bảo mật</a>
-              <a href="#" className="hover:text-slate-400 transition">Hỗ trợ kỹ thuật</a>
-            </div>
-          </div>
-        </div>
-      </footer>
+      <LandingFooter />
     </div>
   );
 }
