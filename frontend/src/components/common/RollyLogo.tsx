@@ -22,10 +22,10 @@ export function RollyLogo({
   subtitle,
 }: RollyLogoProps) {
   const iconSizes = {
-    sm: "w-7 h-7",
-    md: "w-9 h-9",
-    lg: "w-11 h-11",
-    xl: "w-14 h-14",
+    sm: "w-7 h-7 rounded-lg",
+    md: "w-9 h-9 rounded-xl",
+    lg: "w-11 h-11 rounded-xl",
+    xl: "w-16 h-16 rounded-2xl",
   };
 
   const textSizes = {
@@ -38,92 +38,15 @@ export function RollyLogo({
   const LogoIcon = (
     <div
       className={cn(
-        "relative rounded-xl flex items-center justify-center shrink-0 shadow-xs transition-transform duration-300 group-hover:scale-105 overflow-hidden",
+        "relative flex items-center justify-center shrink-0 shadow-md shadow-slate-950/30 transition-transform duration-300 group-hover:scale-105 overflow-hidden bg-slate-950 border border-slate-700/60 ring-1 ring-white/15",
         iconSizes[size]
       )}
     >
-      <svg
-        viewBox="0 0 64 64"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        className="w-full h-full"
-      >
-        <defs>
-          <linearGradient id="compLogoBg" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#3B82F6" />
-            <stop offset="50%" stopColor="#2563EB" />
-            <stop offset="100%" stopColor="#1D4ED8" />
-          </linearGradient>
-          <linearGradient id="goldSparkleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#FDE047" />
-            <stop offset="100%" stopColor="#F59E0B" />
-          </linearGradient>
-        </defs>
-
-        {/* Squircle Badge */}
-        <rect
-          x="2"
-          y="2"
-          width="60"
-          height="60"
-          rx="17"
-          fill="url(#compLogoBg)"
-          stroke="#93C5FD"
-          strokeWidth="1.2"
-          strokeOpacity="0.4"
-        />
-
-        {/* Specular Inner Ring */}
-        <rect
-          x="4"
-          y="4"
-          width="56"
-          height="56"
-          rx="15"
-          fill="none"
-          stroke="#FFFFFF"
-          strokeWidth="1"
-          strokeOpacity="0.25"
-        />
-
-        {/* F&B 5★ Serving Cloche + AI Voice Waves */}
-        <g stroke="#FFFFFF" strokeLinecap="round" strokeLinejoin="round">
-          {/* Cloche Top Ring Handle */}
-          <circle cx="32" cy="18" r="3.2" strokeWidth="2.5" fill="none" />
-          <path d="M32 21.2V23.5" strokeWidth="2.5" />
-
-          {/* Cloche Dome Arch */}
-          <path
-            d="M15.5 43.5C15.5 28.5 22.5 23.5 32 23.5C41.5 23.5 48.5 28.5 48.5 43.5"
-            strokeWidth="3.2"
-            fill="none"
-          />
-
-          {/* Serving Platter Base Tray */}
-          <path
-            d="M11 46H53"
-            strokeWidth="3.2"
-          />
-          <path
-            d="M19 49.5H45"
-            strokeWidth="2"
-            strokeOpacity="0.75"
-          />
-
-          {/* AI Voice Soundwave Equalizer inside the Cloche */}
-          <path d="M23 36.5V41.5" strokeWidth="2.4" />
-          <path d="M27.5 32V41.5" strokeWidth="2.6" />
-          <path d="M32 27.5V41.5" strokeWidth="3.2" />
-          <path d="M36.5 32V41.5" strokeWidth="2.6" />
-          <path d="M41 36.5V41.5" strokeWidth="2.4" />
-        </g>
-
-        {/* AI 5★ Sparkle Star */}
-        <path
-          d="M49 10C49 13.5 51.5 15 54.5 15C51.5 15 49 16.5 49 20C49 16.5 46.5 15 43.5 15C46.5 15 49 13.5 49 10Z"
-          fill="url(#goldSparkleGrad)"
-        />
-      </svg>
+      <img
+        src="/logos/rolly-brand-logo.jpg"
+        alt="Rolly Brand Logo"
+        className="w-full h-full object-cover select-none pointer-events-none"
+      />
     </div>
   );
 
