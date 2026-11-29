@@ -31,6 +31,11 @@ import { ThemeToggle } from "@/components/common/ThemeToggle";
 import { SakugaButton, SakugaRating, SakugaToggle } from "@/components/sakuga";
 import { LiquidVoice, LiquidTabs } from "@/components/pinui";
 import { APP_ROUTES } from "@/constants/routes";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
+import { SpotlightCard } from "@/components/reactbits/SpotlightCard";
+import { ShinyText } from "@/components/reactbits/ShinyText";
+import { DecryptedText } from "@/components/reactbits/DecryptedText";
 
 export default function GuestHomePage() {
   const [toggleChecked, setToggleChecked] = useState(true);
@@ -41,6 +46,44 @@ export default function GuestHomePage() {
 
   useEffect(() => {
     setMounted(true);
+  }, []);
+
+  useGSAP(() => {
+    gsap.from(".gsap-hero-badge", {
+      y: -20,
+      opacity: 0,
+      duration: 0.8,
+      ease: "power3.out",
+    });
+    gsap.from(".gsap-hero-title", {
+      y: 35,
+      opacity: 0,
+      duration: 0.9,
+      delay: 0.1,
+      ease: "power3.out",
+    });
+    gsap.from(".gsap-hero-subtitle", {
+      y: 25,
+      opacity: 0,
+      duration: 0.8,
+      delay: 0.25,
+      ease: "power3.out",
+    });
+    gsap.from(".gsap-hero-cta", {
+      y: 20,
+      opacity: 0,
+      duration: 0.7,
+      delay: 0.4,
+      ease: "power2.out",
+    });
+    gsap.from(".gsap-hero-mockup", {
+      y: 40,
+      scale: 0.97,
+      opacity: 0,
+      duration: 1.1,
+      delay: 0.45,
+      ease: "power3.out",
+    });
   }, []);
 
   const isDark = mounted && resolvedTheme === "dark";
@@ -142,24 +185,24 @@ export default function GuestHomePage() {
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-            {/* Pill Tag */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/80 border border-blue-200 dark:border-blue-900/80 text-blue-700 dark:text-blue-300 text-[12px] font-bold mb-6 shadow-2xs">
+            {/* Pill Tag with React Bits ShinyText */}
+            <div className="gsap-hero-badge inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/80 border border-blue-200 dark:border-blue-900/80 text-blue-700 dark:text-blue-300 text-[12px] font-bold mb-6 shadow-2xs">
               <Sparkles className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
-              <span>NỀN TẢNG ĐÀO TẠO F&amp;B BẰNG AI VOICE ĐẦU TIÊN TẠI VIỆT NAM</span>
+              <ShinyText text="NỀN TẢNG ĐÀO TẠO F&B BẰNG AI VOICE ĐẦU TIÊN TẠI VIỆT NAM" speed={3.5} />
             </div>
 
             {/* Main Headline */}
-            <h1 className="font-sans text-2xl sm:text-4xl lg:text-[54px] font-extrabold text-slate-900 dark:text-white tracking-tight leading-[1.2] mb-5 sm:mb-6">
+            <h1 className="gsap-hero-title font-sans text-2xl sm:text-4xl lg:text-[54px] font-extrabold text-slate-900 dark:text-white tracking-tight leading-[1.2] mb-5 sm:mb-6">
               Chuẩn hóa phong thái phục vụ 5 sao cùng <span className="text-blue-600 dark:text-blue-400">AI Voice Realtime</span>
             </h1>
 
             {/* Subtitle */}
-            <p className="text-[14px] sm:text-base lg:text-lg text-slate-600 dark:text-slate-300 leading-relaxed mb-6 sm:mb-8 max-w-2xl mx-auto">
+            <p className="gsap-hero-subtitle text-[14px] sm:text-base lg:text-lg text-slate-600 dark:text-slate-300 leading-relaxed mb-6 sm:mb-8 max-w-2xl mx-auto">
               Rolly giúp các nhà hàng, khách sạn và chuỗi F&amp;B huấn luyện nhân viên đối thoại trực tiếp bằng giọng nói với khách hàng ảo, chấm điểm phản xạ chuẩn SOP và cắt giảm 70% thời gian đào tạo thủ công.
             </p>
 
             {/* Dual Call To Action with Sakuga VFX Buttons */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 w-full max-w-xs sm:max-w-none mx-auto">
+            <div className="gsap-hero-cta flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 w-full max-w-xs sm:max-w-none mx-auto">
               <Link href={APP_ROUTES.ROLEPLAY} className="w-full sm:w-auto">
                 <SakugaButton variant="primary" className="w-full justify-center text-center">
                   Luyện tập AI Voice ngay
@@ -189,8 +232,8 @@ export default function GuestHomePage() {
             </div>
           </div>
 
-          {/* Interactive Hero Mockup Card */}
-          <div className="max-w-4xl mx-auto rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xl dark:shadow-slate-950/50 overflow-hidden transition-colors">
+          {/* Interactive Hero Mockup Card with GSAP */}
+          <div className="gsap-hero-mockup max-w-4xl mx-auto rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xl dark:shadow-slate-950/50 overflow-hidden transition-colors">
             {/* Window bar */}
             <div className="bg-slate-50 dark:bg-slate-800/80 px-3.5 sm:px-4 py-2.5 sm:py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
               <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
@@ -346,9 +389,9 @@ export default function GuestHomePage() {
               </div>
             </div>
 
-            {/* Right illustration cards */}
+            {/* Right illustration cards with React Bits SpotlightCard */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mt-6 lg:mt-0">
-              <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between">
+              <SpotlightCard className="p-5 sm:p-6 shadow-xs flex flex-col justify-between" spotlightColor="rgba(59, 130, 246, 0.16)">
                 <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-blue-50 dark:bg-blue-950/80 border border-blue-200 dark:border-blue-900 flex items-center justify-center text-blue-600 dark:text-blue-400 mb-3.5 sm:mb-4">
                   <Mic className="w-5 h-5 sm:w-6 sm:h-6" />
                 </div>
@@ -356,9 +399,9 @@ export default function GuestHomePage() {
                   <h4 className="font-bold text-base sm:text-lg text-slate-900 dark:text-white mb-1">AI Voice Persona</h4>
                   <p className="text-[12.5px] sm:text-[13px] text-slate-500 dark:text-slate-400">16+ kịch bản mô phỏng khách thật bằng giọng nói thời gian thực.</p>
                 </div>
-              </div>
+              </SpotlightCard>
 
-              <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between">
+              <SpotlightCard className="p-5 sm:p-6 shadow-xs flex flex-col justify-between" spotlightColor="rgba(16, 185, 129, 0.16)">
                 <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-emerald-50 dark:bg-emerald-950/80 border border-emerald-200 dark:border-emerald-900 flex items-center justify-center text-emerald-600 dark:text-emerald-400 mb-3.5 sm:mb-4">
                   <Award className="w-5 h-5 sm:w-6 sm:h-6" />
                 </div>
@@ -366,9 +409,9 @@ export default function GuestHomePage() {
                   <h4 className="font-bold text-base sm:text-lg text-slate-900 dark:text-white mb-1">Chấm điểm Rubric</h4>
                   <p className="text-[12.5px] sm:text-[13px] text-slate-500 dark:text-slate-400">Đo lường thời gian phản xạ dưới 3s, ngữ điệu và từ khóa SOP.</p>
                 </div>
-              </div>
+              </SpotlightCard>
 
-              <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between">
+              <SpotlightCard className="p-5 sm:p-6 shadow-xs flex flex-col justify-between" spotlightColor="rgba(99, 102, 241, 0.16)">
                 <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-indigo-50 dark:bg-indigo-950/80 border border-indigo-200 dark:border-indigo-900 flex items-center justify-center text-indigo-600 dark:text-indigo-400 mb-3.5 sm:mb-4">
                   <BookOpen className="w-5 h-5 sm:w-6 sm:h-6" />
                 </div>
@@ -376,9 +419,9 @@ export default function GuestHomePage() {
                   <h4 className="font-bold text-base sm:text-lg text-slate-900 dark:text-white mb-1">Thư viện SOP 5★</h4>
                   <p className="text-[12.5px] sm:text-[13px] text-slate-500 dark:text-slate-400">Giáo trình chuẩn hóa Sommelier, Tasting Menu và nghi thức bàn tiệc.</p>
                 </div>
-              </div>
+              </SpotlightCard>
 
-              <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between">
+              <SpotlightCard className="p-5 sm:p-6 shadow-xs flex flex-col justify-between" spotlightColor="rgba(245, 158, 11, 0.16)">
                 <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-amber-50 dark:bg-amber-950/80 border border-amber-200 dark:border-amber-900 flex items-center justify-center text-amber-600 dark:text-amber-400 mb-3.5 sm:mb-4">
                   <BarChart3 className="w-5 h-5 sm:w-6 sm:h-6" />
                 </div>
@@ -386,7 +429,7 @@ export default function GuestHomePage() {
                   <h4 className="font-bold text-base sm:text-lg text-slate-900 dark:text-white mb-1">Báo cáo ROI</h4>
                   <p className="text-[12.5px] sm:text-[13px] text-slate-500 dark:text-slate-400">Thống kê tỷ lệ tuân thủ, tăng doanh thu bán kèm rượu +26.4%.</p>
                 </div>
-              </div>
+              </SpotlightCard>
             </div>
           </div>
         </div>
@@ -408,8 +451,8 @@ export default function GuestHomePage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-            {/* Feature 1 */}
-            <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-xs hover:border-blue-300 dark:hover:border-blue-700 hover:shadow-md transition">
+            {/* Feature 1 with React Bits SpotlightCard */}
+            <SpotlightCard spotlightColor="rgba(59, 130, 246, 0.18)" className="p-6 sm:p-7 shadow-xs hover:border-blue-300 dark:hover:border-blue-700 hover:shadow-md transition">
               <div className="w-12 h-12 rounded-xl bg-blue-600 text-white flex items-center justify-center mb-5 shadow-xs">
                 <Mic className="w-6 h-6" />
               </div>
@@ -421,10 +464,10 @@ export default function GuestHomePage() {
                 <li className="flex items-center gap-2">✓ Giả lập khách khó tính, sành rượu, say xỉn</li>
                 <li className="flex items-center gap-2">✓ Tùy chỉnh mức độ khó từ Basic đến VVIP Master</li>
               </ul>
-            </div>
+            </SpotlightCard>
 
-            {/* Feature 2 */}
-            <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-xs hover:border-blue-300 dark:hover:border-blue-700 hover:shadow-md transition">
+            {/* Feature 2 with React Bits SpotlightCard */}
+            <SpotlightCard spotlightColor="rgba(16, 185, 129, 0.18)" className="p-6 sm:p-7 shadow-xs hover:border-emerald-300 dark:hover:border-emerald-700 hover:shadow-md transition">
               <div className="w-12 h-12 rounded-xl bg-blue-600 text-white flex items-center justify-center mb-5 shadow-xs">
                 <Award className="w-6 h-6" />
               </div>
@@ -436,10 +479,10 @@ export default function GuestHomePage() {
                 <li className="flex items-center gap-2">✓ Bảng điểm chi tiết từng câu thoại</li>
                 <li className="flex items-center gap-2">✓ Gợi ý câu trả lời chuẩn xác để học viên rút kinh nghiệm</li>
               </ul>
-            </div>
+            </SpotlightCard>
 
-            {/* Feature 3 */}
-            <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-xs hover:border-blue-300 dark:hover:border-blue-700 hover:shadow-md transition">
+            {/* Feature 3 with React Bits SpotlightCard */}
+            <SpotlightCard spotlightColor="rgba(99, 102, 241, 0.18)" className="p-6 sm:p-7 shadow-xs hover:border-indigo-300 dark:hover:border-indigo-700 hover:shadow-md transition">
               <div className="w-12 h-12 rounded-xl bg-blue-600 text-white flex items-center justify-center mb-5 shadow-xs">
                 <Building2 className="w-6 h-6" />
               </div>
@@ -451,7 +494,7 @@ export default function GuestHomePage() {
                 <li className="flex items-center gap-2">✓ Theo dõi tiến độ học viên theo thời gian thực</li>
                 <li className="flex items-center gap-2">✓ Báo cáo cảnh báo điểm yếu cần củng cố</li>
               </ul>
-            </div>
+            </SpotlightCard>
           </div>
         </div>
       </section>

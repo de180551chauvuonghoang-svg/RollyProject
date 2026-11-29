@@ -13,6 +13,7 @@ import {
   Filter
 } from "lucide-react";
 import { EmployeeHeader } from "@/components/layout/employee/EmployeeHeader";
+import { SpotlightCard } from "@/components/reactbits/SpotlightCard";
 
 interface CourseItem {
   id: string;
@@ -203,9 +204,10 @@ export function CoursesPage() {
       {/* 3. Grid of Course Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
         {filteredCourses.map((course) => (
-          <div 
+          <SpotlightCard 
             key={course.id}
-            className="bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between hover:shadow-md hover:border-blue-300 dark:hover:border-blue-700 transition group"
+            spotlightColor="rgba(59, 130, 246, 0.16)"
+            className="rounded-2xl overflow-hidden shadow-xs flex flex-col justify-between hover:shadow-lg hover:border-blue-300 dark:hover:border-blue-700 transition duration-300 group"
           >
             <div>
               {/* Image & Badges Header */}
@@ -276,7 +278,7 @@ export function CoursesPage() {
                 <span>Kiểm tra</span>
               </button>
             </div>
-          </div>
+          </SpotlightCard>
         ))}
       </div>
 

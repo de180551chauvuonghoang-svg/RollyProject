@@ -3,6 +3,7 @@ import { Plus_Jakarta_Sans, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { SakugaProvider } from "@/components/sakuga/SakugaProvider";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
+import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-sans",
@@ -50,9 +51,11 @@ export default function RootLayout({
       </head>
       <body className="min-h-full font-sans bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col justify-between transition-colors duration-200">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange={false}>
-          <SakugaProvider>
-            {children}
-          </SakugaProvider>
+          <SmoothScrollProvider>
+            <SakugaProvider>
+              {children}
+            </SakugaProvider>
+          </SmoothScrollProvider>
         </ThemeProvider>
       </body>
     </html>
