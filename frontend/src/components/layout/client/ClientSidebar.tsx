@@ -3,13 +3,13 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { 
-  LayoutDashboard, 
-  Users, 
-  FileText, 
-  Bot, 
-  BarChart3, 
-  Settings, 
+import {
+  LayoutDashboard,
+  Users,
+  FileText,
+  Bot,
+  BarChart3,
+  Settings,
   Store,
   X,
   ExternalLink
@@ -46,7 +46,7 @@ export function ClientSidebar({ isOpen, onClose }: ClientSidebarProps) {
     <>
       {/* Mobile Backdrop */}
       {isOpen && (
-        <div 
+        <div
           onClick={onClose}
           className="fixed inset-0 bg-black/50 backdrop-blur-xs z-40 md:hidden transition-opacity"
           aria-hidden="true"
@@ -54,7 +54,7 @@ export function ClientSidebar({ isOpen, onClose }: ClientSidebarProps) {
       )}
 
       {/* Sidebar Container */}
-      <aside 
+      <aside
         className={cn(
           "w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col justify-between p-4 shrink-0 transition-all duration-300 z-50",
           "fixed inset-y-0 left-0 h-full overflow-y-auto md:sticky md:top-0 md:h-screen md:translate-x-0 md:self-start md:z-30",
