@@ -70,14 +70,9 @@ export default function GuestHomePage() {
             <div className="hidden sm:flex items-center gap-2 sm:gap-3">
               <Link
                 href={APP_ROUTES.LOGIN}
-                className="text-[13px] font-bold text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 px-3.5 py-2 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 transition"
+                className="min-h-[40px] px-4 py-2 bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-bold rounded-xl text-[13px] flex items-center justify-center shadow-xs transition"
               >
                 Đăng nhập
-              </Link>
-              <Link href={APP_ROUTES.REGISTER}>
-                <SakugaButton variant="primary" size="sm">
-                  Dùng thử miễn phí
-                </SakugaButton>
               </Link>
             </div>
 
@@ -131,18 +126,9 @@ export default function GuestHomePage() {
               <Link
                 href={APP_ROUTES.LOGIN}
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full min-h-[44px] py-2.5 px-4 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-xl text-[14px] font-bold text-slate-800 dark:text-slate-100 flex items-center justify-center transition"
+                className="w-full min-h-[44px] py-2.5 px-4 bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white rounded-xl text-[14px] font-bold flex items-center justify-center transition shadow-xs"
               >
                 Đăng nhập
-              </Link>
-              <Link
-                href={APP_ROUTES.REGISTER}
-                onClick={() => setMobileMenuOpen(false)}
-                className="w-full"
-              >
-                <SakugaButton variant="primary" className="w-full justify-center">
-                  Dùng thử miễn phí
-                </SakugaButton>
               </Link>
             </div>
           </div>
