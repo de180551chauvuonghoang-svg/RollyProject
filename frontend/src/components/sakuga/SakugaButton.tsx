@@ -12,6 +12,7 @@ export interface SakugaButtonRef {
 interface SakugaButtonProps {
   children?: React.ReactNode;
   variant?: "primary" | "secondary";
+  size?: "sm" | "md";
   disabled?: boolean;
   type?: "button" | "submit" | "reset";
   className?: string;
@@ -19,7 +20,7 @@ interface SakugaButtonProps {
 }
 
 export const SakugaButton = forwardRef<SakugaButtonRef, SakugaButtonProps>(
-  ({ children, variant = "primary", disabled, type = "button", className, onClick }, ref) => {
+  ({ children, variant = "primary", size = "md", disabled, type = "button", className, onClick }, ref) => {
     const elementRef = useRef<HTMLElement>(null);
 
     useImperativeHandle(ref, () => ({
@@ -38,6 +39,7 @@ export const SakugaButton = forwardRef<SakugaButtonRef, SakugaButtonProps>(
       <sakuga-button
         ref={elementRef as any}
         variant={variant}
+        size={size}
         disabled={disabled}
         type={type}
         className={cn("inline-block", className)}

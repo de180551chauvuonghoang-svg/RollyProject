@@ -14,6 +14,7 @@ class SakugaButton extends fx.Base {
   static observedAttributes = ['disabled'];
   static css = `
     .btn { position: relative; padding: 14px 30px; border: var(--sk-bw) solid var(--sk-btn-line); border-radius: var(--sk-r); background: var(--sk-card); color: var(--sk-ink); font: italic 800 19px/1.1 "Avenir Next", "Nunito", -apple-system, "Segoe UI", system-ui, sans-serif; letter-spacing: -.01em; box-shadow: var(--sk-btn-sh); cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: manipulation; will-change: transform; }
+    :host([size="sm"]) .btn { padding: 8px 18px; border-width: 2px; border-radius: 10px; font: 700 13.5px/1.2 "Plus Jakarta Sans", -apple-system, "Segoe UI", system-ui, sans-serif; box-shadow: 3px 3px 0 var(--sk-soft); }
     .btn.alt { border-color: var(--sk-alt-line); box-shadow: var(--sk-alt-sh); }
     .btn.inv { background: var(--sk-ink); color: var(--sk-card); box-shadow: none; }   /* the impact frame */
     .btn:disabled { opacity: .45; cursor: not-allowed; }

@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import { RollyLogo } from "@/components/common/RollyLogo";
 import { SakugaButton, SakugaRating, SakugaToggle } from "@/components/sakuga";
+import { LiquidVoice, LiquidTabs } from "@/components/pinui";
 import { APP_ROUTES } from "@/constants/routes";
 
 export default function GuestHomePage() {
@@ -57,7 +58,7 @@ export default function GuestHomePage() {
               Đăng nhập
             </Link>
             <Link href={APP_ROUTES.REGISTER}>
-              <SakugaButton variant="primary">
+              <SakugaButton variant="primary" size="sm">
                 Dùng thử miễn phí
               </SakugaButton>
             </Link>
@@ -199,6 +200,22 @@ export default function GuestHomePage() {
                     <span>Đánh giá tự động: Đúng chuẩn SOP xử lý khiếu nại • Phản xạ 1.8s (Dưới ngưỡng 3s) • Kính ngữ 100%</span>
                   </div>
                   <span className="font-bold text-emerald-700">+10 Điểm</span>
+                </div>
+
+                {/* Pin UI Liquid Voice Interactive Demo */}
+                <div className="pt-4 border-t border-slate-100">
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="text-[12px] font-bold text-slate-600 flex items-center gap-1.5">
+                      <Mic className="w-3.5 h-3.5 text-blue-600" />
+                      Thử chạm Micro để mô phỏng thu âm AI Voice (WebGL Liquid Glass)
+                    </span>
+                    <span className="text-[11px] font-semibold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full">
+                      Pin UI • Interactive
+                    </span>
+                  </div>
+                  <div className="relative h-32 w-full rounded-2xl overflow-hidden border border-blue-200/70 shadow-sm">
+                    <LiquidVoice fill theme="light" />
+                  </div>
                 </div>
               </div>
             </div>
@@ -501,6 +518,28 @@ export default function GuestHomePage() {
                   Khám phá Cổng Quản lý
                 </SakugaButton>
               </Link>
+            </div>
+          </div>
+
+          {/* Interactive Activity Feed Showcase with Pin UI LiquidTabs */}
+          <div className="mt-14 bg-slate-50 rounded-3xl p-6 sm:p-10 border border-slate-200">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div className="lg:col-span-5 space-y-4">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wider uppercase text-blue-600 bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
+                  CẬP NHẬT THỜI GIAN THỰC
+                </span>
+                <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                  Theo dõi mọi tiến độ &amp; đánh giá tức thì
+                </h3>
+                <p className="text-slate-600 text-[14px] leading-relaxed">
+                  Mọi kết quả luyện tập AI Voice, nhận xét của Quản lý và cập nhật SOP mới đều được đồng bộ tức thì qua trung tâm thông báo trực quan.
+                </p>
+              </div>
+              <div className="lg:col-span-7 flex justify-center">
+                <div className="w-full max-w-md">
+                  <LiquidTabs rows={4} corner={24} theme="light" />
+                </div>
+              </div>
             </div>
           </div>
         </div>

@@ -6,6 +6,7 @@ declare module "react" {
       "sakuga-button": React.DetailedHTMLProps<
         React.HTMLAttributes<HTMLElement> & {
           variant?: "primary" | "secondary";
+          size?: "sm" | "md";
           disabled?: boolean;
           type?: "button" | "submit" | "reset";
         },
@@ -51,6 +52,7 @@ declare global {
       "sakuga-button": React.DetailedHTMLProps<
         React.HTMLAttributes<HTMLElement> & {
           variant?: "primary" | "secondary";
+          size?: "sm" | "md";
           disabled?: boolean;
           type?: "button" | "submit" | "reset";
         },
