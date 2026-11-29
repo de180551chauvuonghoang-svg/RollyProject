@@ -34,5 +34,6 @@ jobs:
           llm_use_anthropic: ${{ vars.OCR_LLM_USE_ANTHROPIC || 'false' }}
           llm_extra_body: ${{ vars.OCR_LLM_EXTRA_BODY || '{}' }}
           language: ${{ vars.OCR_LANGUAGE || 'Vietnamese' }}
-          effort: 'medium'
+          effort: 'low'
+          review_concurrency: '1'
           github_token: ${{ secrets.GITHUB_TOKEN }}
