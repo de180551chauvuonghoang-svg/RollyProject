@@ -2,27 +2,42 @@
   <defs>
     <linearGradient id="rollyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#3B82F6"/>
-      <stop offset="45%" stop-color="#2563EB"/>
+      <stop offset="50%" stop-color="#2563EB"/>
       <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="goldSparkleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
     </linearGradient>
   </defs>
 
   <!-- Blue Squircle Shape -->
-  <rect x="2" y="2" width="60" height="60" rx="18" fill="url(#rollyGrad)"/>
+  <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#rollyGrad)" stroke="#93C5FD" stroke-width="1.2" stroke-opacity="0.4"/>
 
   <!-- Subtle Rim Light -->
-  <rect x="3" y="3" width="58" height="58" rx="17" fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-opacity="0.2"/>
+  <rect x="4" y="4" width="56" height="56" rx="15" fill="none" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.25"/>
 
-  <!-- Clean LMS Graduation Cap -->
+  <!-- F&B 5★ Serving Cloche + AI Voice Waves -->
   <g stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
-    <!-- Mortarboard Top -->
-    <path d="M32 18.5L49.5 27.5L32 36.5L14.5 27.5Z" stroke-width="4.5" fill="none"/>
-    
-    <!-- Skullcap Base Curve -->
-    <path d="M21.5 33.5C23 41.5 41 41.5 42.5 33.5" stroke-width="4.5" fill="none"/>
-    
-    <!-- Tassel on the right -->
-    <path d="M47 28.5V39.5" stroke-width="3.5"/>
-    <circle cx="47" cy="40" r="1.5" fill="#FFFFFF" stroke="none"/>
+    <!-- Cloche Top Ring Handle -->
+    <circle cx="32" cy="18" r="3.2" stroke-width="2.5" fill="none"/>
+    <path d="M32 21.2V23.5" stroke-width="2.5"/>
+
+    <!-- Cloche Dome Arch -->
+    <path d="M15.5 43.5C15.5 28.5 22.5 23.5 32 23.5C41.5 23.5 48.5 28.5 48.5 43.5" stroke-width="3.2" fill="none"/>
+
+    <!-- Serving Platter Base Tray -->
+    <path d="M11 46H53" stroke-width="3.2"/>
+    <path d="M19 49.5H45" stroke-width="2" stroke-opacity="0.75"/>
+
+    <!-- AI Voice Soundwave Equalizer inside the Cloche -->
+    <path d="M23 36.5V41.5" stroke-width="2.4"/>
+    <path d="M27.5 32V41.5" stroke-width="2.6"/>
+    <path d="M32 27.5V41.5" stroke-width="3.2"/>
+    <path d="M36.5 32V41.5" stroke-width="2.6"/>
+    <path d="M41 36.5V41.5" stroke-width="2.4"/>
   </g>
+
+  <!-- AI 5★ Sparkle Star -->
+  <path d="M49 10C49 13.5 51.5 15 54.5 15C51.5 15 49 16.5 49 20C49 16.5 46.5 15 43.5 15C46.5 15 49 13.5 49 10Z" fill="url(#goldSparkleGrad)"/>
 </svg>

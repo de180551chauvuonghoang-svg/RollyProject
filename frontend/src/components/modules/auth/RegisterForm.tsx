@@ -3,8 +3,9 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { User, Mail, Lock, Eye, EyeOff, ChevronDown, Check, Sparkles, ArrowRight, ShieldCheck } from "lucide-react";
+import { User, Mail, Lock, Eye, EyeOff, ChevronDown, Check, ArrowRight } from "lucide-react";
 import { APP_ROUTES } from "@/constants/routes";
+import { RollyLogo } from "@/components/common/RollyLogo";
 
 export function RegisterForm() {
   const router = useRouter();
@@ -28,24 +29,29 @@ export function RegisterForm() {
     setSubmitted(true);
     setTimeout(() => {
       router.push("/courses");
-    }, 800);
+    }, 700);
   };
 
   return (
     <section className="p-6 sm:p-8 md:p-9 flex flex-col justify-between w-full transition-colors">
       <div>
-        {/* Form Header */}
-        <div className="mb-5 sm:mb-6">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/80 border border-blue-200 dark:border-blue-900 text-blue-700 dark:text-blue-300 text-[11px] font-bold mb-3 shadow-2xs">
-            <Sparkles className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
-            <span>KHỞI TẠO LỘ TRÌNH ĐÀO TẠO</span>
+        {/* Form Header with Web Logo & Web Name */}
+        <div className="mb-6 flex flex-col items-center text-center">
+          <div className="mb-3 transform transition-transform duration-300 hover:scale-105">
+            <RollyLogo variant="icon" size="xl" />
           </div>
 
-          <h2 className="text-2xl sm:text-[26px] font-extrabold text-slate-900 dark:text-white tracking-tight mb-1.5">
-            Tạo tài khoản Học viên ✨
-          </h2>
-          <p className="text-[13px] text-slate-500 dark:text-slate-400 leading-relaxed">
-            Đăng ký để truy cập phòng luyện tập AI Voice và giáo trình SOP chuẩn 5 sao.
+          <div className="flex items-center justify-center gap-2 mb-1.5">
+            <h1 className="text-2xl sm:text-[28px] font-black tracking-tight text-slate-900 dark:text-white">
+              Rolly <span className="text-blue-600 dark:text-blue-400">LMS</span>
+            </h1>
+            <span className="font-bold text-[10px] uppercase tracking-wider text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/80 border border-blue-200 dark:border-blue-900 px-2 py-0.5 rounded-full shadow-2xs">
+              Đăng Ký
+            </span>
+          </div>
+
+          <p className="text-[13px] text-slate-500 dark:text-slate-400 font-medium max-w-[340px] leading-relaxed">
+            Khởi tạo tài khoản Học viên &amp; Lộ trình Đào tạo SOP
           </p>
         </div>
 

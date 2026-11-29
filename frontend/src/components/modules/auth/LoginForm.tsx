@@ -3,40 +3,9 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Mail, Lock, Eye, EyeOff, Check, Sparkles, ArrowRight, Zap } from "lucide-react";
+import { Mail, Lock, Eye, EyeOff, Check, ArrowRight } from "lucide-react";
 import { APP_ROUTES } from "@/constants/routes";
-
-interface QuickRole {
-  id: string;
-  label: string;
-  role: string;
-  email: string;
-  target: string;
-}
-
-const quickRoles: QuickRole[] = [
-  {
-    id: "sommelier",
-    label: "🍷 Sommelier Long",
-    role: "Học viên",
-    email: "hoanglong.sommelier@thelandmark.com",
-    target: "/courses",
-  },
-  {
-    id: "manager",
-    label: "👔 Quản lý F&B",
-    role: "Quản trị",
-    email: "manager@thelandmark.com",
-    target: "/client/dashboard",
-  },
-  {
-    id: "captain",
-    label: "🍽️ Trưởng ca Mai Anh",
-    role: "Học viên",
-    email: "maianh.captain@thelandmark.com",
-    target: "/courses",
-  },
-];
+import { RollyLogo } from "@/components/common/RollyLogo";
 
 export function LoginForm() {
   const router = useRouter();
@@ -44,77 +13,42 @@ export function LoginForm() {
   const [rememberMe, setRememberMe] = useState(true);
   const [email, setEmail] = useState("hoanglong.sommelier@thelandmark.com");
   const [password, setPassword] = useState("password123");
-  const [selectedRole, setSelectedRole] = useState("sommelier");
-  const [targetRoute, setTargetRoute] = useState("/courses");
   const [submitted, setSubmitted] = useState(false);
-
-  const handleSelectRole = (role: QuickRole) => {
-    setSelectedRole(role.id);
-    setEmail(role.email);
-    setPassword("password123");
-    setTargetRoute(role.target);
-  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitted(true);
+    const target = email.toLowerCase().includes("manager") ? "/client/dashboard" : "/courses";
     setTimeout(() => {
-      router.push(targetRoute);
-    }, 700);
+      router.push(target);
+    }, 600);
   };
 
   const handleGoogleLogin = () => {
-    router.push(targetRoute);
+    router.push("/courses");
   };
 
   return (
     <section className="p-6 sm:p-8 md:p-9 flex flex-col justify-between w-full transition-colors">
       <div>
-        {/* Form Header */}
-        <div className="mb-6">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/80 border border-blue-200 dark:border-blue-900 text-blue-700 dark:text-blue-300 text-[11px] font-bold mb-3 shadow-2xs">
-            <Sparkles className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
-            <span>HỌC VIỆN ĐÀO TẠO F&amp;B 5★</span>
+        {/* Form Header with Web Logo & Web Name */}
+        <div className="mb-6 flex flex-col items-center text-center">
+          <div className="mb-3 transform transition-transform duration-300 hover:scale-105">
+            <RollyLogo variant="icon" size="xl" />
           </div>
 
-          <h2 className="text-2xl sm:text-[26px] font-extrabold text-slate-900 dark:text-white tracking-tight mb-1.5">
-            Chào mừng bạn trở lại! 👋
-          </h2>
-          <p className="text-[13px] text-slate-500 dark:text-slate-400 leading-relaxed">
-            Đăng nhập để vào phòng luyện tập AI Voice và giáo trình SOP.
-          </p>
-        </div>
-
-        {/* Quick Demo Role Selector */}
-        <div className="mb-5 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 transition-colors">
-          <div className="flex items-center justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-2">
-            <span className="flex items-center gap-1 text-slate-700 dark:text-slate-300 font-bold">
-              <Zap className="w-3.5 h-3.5 text-amber-500" />
-              Đăng nhập nhanh một chạm:
+          <div className="flex items-center justify-center gap-2 mb-1.5">
+            <h1 className="text-2xl sm:text-[28px] font-black tracking-tight text-slate-900 dark:text-white">
+              Rolly <span className="text-blue-600 dark:text-blue-400">LMS</span>
+            </h1>
+            <span className="font-bold text-[10px] uppercase tracking-wider text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/80 border border-blue-200 dark:border-blue-900 px-2 py-0.5 rounded-full shadow-2xs">
+              F&amp;B 5★
             </span>
-            <span className="text-[10px] text-blue-600 dark:text-blue-400 font-medium">Bấm để tự điền</span>
           </div>
 
-          <div className="grid grid-cols-3 gap-1.5">
-            {quickRoles.map((r) => {
-              const active = selectedRole === r.id;
-              return (
-                <button
-                  key={r.id}
-                  type="button"
-                  onClick={() => handleSelectRole(r)}
-                  className={`px-2 py-1.5 rounded-xl text-[11px] font-bold text-center transition cursor-pointer truncate border ${
-                    active
-                      ? "bg-blue-600 text-white border-blue-600 shadow-xs"
-                      : "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-blue-300 dark:hover:border-blue-700"
-                  }`}
-                  title={`${r.label} (${r.role})`}
-                >
-                  {r.label}
-                </button>
-              );
-            })}
-          </div>
+          <p className="text-[13px] text-slate-500 dark:text-slate-400 font-medium max-w-[340px] leading-relaxed">
+            Nền tảng Đào tạo F&amp;B bằng AI Voice Realtime
+          </p>
         </div>
 
         {submitted && (
