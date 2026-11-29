@@ -1,36 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
-    <linearGradient id="iconBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFFBF2"/>
-      <stop offset="50%" stop-color="#F8ECCB"/>
-      <stop offset="100%" stop-color="#E9CE8B"/>
+    <linearGradient id="rollyBlueBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="60%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
     </linearGradient>
-    <linearGradient id="iconGold" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#E2BD63"/>
-      <stop offset="50%" stop-color="#C69214"/>
-      <stop offset="100%" stop-color="#8C6005"/>
-    </linearGradient>
-    <linearGradient id="iconStar" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="rollyRGloss" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="100%" stop-color="#DFC88A"/>
+      <stop offset="100%" stop-color="#EFF6FF"/>
     </linearGradient>
     <filter id="iconShadow" x="-10%" y="-10%" width="120%" height="120%" filterUnits="userSpaceOnUse">
-      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0F172A" flood-opacity="0.12"/>
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#1E3A8A" flood-opacity="0.25"/>
     </filter>
   </defs>
 
-  <!-- Luxury Squircle Badge -->
-  <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#iconBg)" stroke="#DFC88A" stroke-width="2" filter="url(#iconShadow)"/>
+  <!-- Modern Blue Squircle Badge -->
+  <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#rollyBlueBg)" stroke="#93C5FD" stroke-width="1.5" stroke-opacity="0.5" filter="url(#iconShadow)"/>
 
-  <!-- Inner Subtle Accent Ring -->
-  <rect x="7" y="7" width="50" height="50" rx="13" fill="none" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.7"/>
+  <!-- Subtle Inner Specular Light -->
+  <rect x="6" y="6" width="52" height="52" rx="14" fill="none" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.25"/>
 
-  <!-- Distinct Rolly Monogram R -->
-  <path d="M21 16C21 15.4477 21.4477 15 22 15H32C36.9706 15 41 19.0294 41 24C41 28.1561 38.1882 31.6562 34.3444 32.6738L41.77 44.5553C42.1265 45.1257 41.7166 45.8571 41.0478 45.8571H36.2155C35.6981 45.8571 35.2198 45.5784 34.9684 45.1257L27.9 33H25.5V45C25.5 45.5523 25.0523 46 24.5 46H22C21.4477 46 21 45.5523 21 45V16Z" fill="url(#iconGold)"/>
-  
-  <!-- Counter of R -->
-  <path d="M25.5 19.5V28.5H32C34.4853 28.5 36.5 26.4853 36.5 24C36.5 21.5147 34.4853 19.5 32 19.5H25.5Z" fill="#FFFDF8"/>
+  <!-- Iconic Rolly "R" Monogram -->
+  <path d="M21 15C20.4477 15 20 15.4477 20 16V46.5C20 47.0523 20.4477 47.5 21 47.5H24C24.5523 47.5 25 47.0523 25 46.5V34H28.8L35.6 46.7C35.8 47.2 36.3 47.5 36.8 47.5H41.5C42.1 47.5 42.5 46.7 42.2 46.2L34.8 32.8C39.2 32.2 42.5 28.5 42.5 24C42.5 18.8 38.5 15 33 15H21ZM25 20H33C35.8 20 37.8 21.8 37.8 24.2C37.8 26.6 35.8 28.4 33 28.4H25V20Z" fill="url(#rollyRGloss)"/>
 
-  <!-- Michelin Sparkle Star -->
-  <path d="M44 12L45.2 14.7L47.9 15.9L45.2 17.1L44 19.8L42.8 17.1L40.1 15.9L42.8 14.7L44 12Z" fill="url(#iconStar)"/>
+  <!-- Dynamic AI Voice / Learning Star Accent -->
+  <path d="M46 10L47.2 13L50.2 14.2L47.2 15.4L46 18.4L44.8 15.4L41.8 14.2L44.8 13L46 10Z" fill="#BAE6FD"/>
 </svg>

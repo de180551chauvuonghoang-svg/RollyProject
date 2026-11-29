@@ -1,39 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 60" fill="none">
   <defs>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFFBF2"/>
-      <stop offset="50%" stop-color="#F8ECCB"/>
-      <stop offset="100%" stop-color="#E9CE8B"/>
+    <linearGradient id="logoBlueBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="60%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
     </linearGradient>
-    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#E2BD63"/>
-      <stop offset="50%" stop-color="#C69214"/>
-      <stop offset="100%" stop-color="#8C6005"/>
+    <linearGradient id="logoRGloss" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EFF6FF"/>
     </linearGradient>
-    <linearGradient id="starGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFF6D9"/>
-      <stop offset="100%" stop-color="#DFC88A"/>
-    </linearGradient>
-    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%" filterUnits="userSpaceOnUse">
-      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0F172A" flood-opacity="0.08"/>
+    <filter id="logoShadow" x="-10%" y="-10%" width="120%" height="120%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#1E3A8A" flood-opacity="0.2"/>
     </filter>
   </defs>
 
   <!-- Icon Squircle -->
-  <rect x="6" y="6" width="48" height="48" rx="14" fill="url(#bgGrad)" stroke="#DFC88A" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="6" y="6" width="48" height="48" rx="14" fill="url(#logoBlueBg)" stroke="#93C5FD" stroke-width="1.2" stroke-opacity="0.5" filter="url(#logoShadow)"/>
 
-  <!-- Distinct Rolly Monogram R -->
-  <path d="M22 17C22 16.4477 22.4477 16 23 16H31C34.866 16 38 19.134 38 23C38 26.2323 35.808 28.9525 32.8122 29.7458L38.6 39.026C38.878 39.4708 38.5584 40 38.0366 40H34.2678C33.8643 40 33.4913 39.7826 33.2952 39.4334L27.75 30H25.5V39C25.5 39.5523 25.0523 40 24.5 40H23C22.4477 40 22 39.5523 22 39V17Z" fill="url(#goldGrad)"/>
-  
-  <!-- Counter of R -->
-  <path d="M25.5 19.5V26.5H31C32.933 26.5 34.5 24.933 34.5 23C34.5 21.067 32.933 19.5 31 19.5H25.5Z" fill="#FFFDF8"/>
+  <!-- Iconic R Monogram -->
+  <path d="M21 16C20.4477 16 20 16.4477 20 17V43C20 43.5523 20.4477 44 21 44H23.5C24.0523 44 24.5 43.5523 24.5 43V32.5H27.5L33.3 43.3C33.5 43.7 33.9 44 34.4 44H38.2C38.7 44 39.1 43.3 38.8 42.9L32.6 31.5C36.2 30.9 39 27.8 39 24C39 19.6 35.6 16 31 16H21ZM24.5 20.2H31C33.2 20.2 34.8 21.8 34.8 23.8C34.8 25.8 33.2 27.4 31 27.4H24.5V20.2Z" fill="url(#logoRGloss)"/>
 
-  <!-- Michelin Sparkle Star -->
-  <path d="M40 14L40.8 15.8L42.6 16.6L40.8 17.4L40 19.2L39.2 17.4L37.4 16.6L39.2 15.8L40 14Z" fill="url(#starGrad)"/>
+  <!-- Star Accent -->
+  <path d="M41 12L41.9 14.2L44.1 15.1L41.9 16L41 18.2L40.1 16L37.9 15.1L40.1 14.2L41 12Z" fill="#BAE6FD"/>
 
   <!-- Wordmark Text -->
-  <text x="66" y="34" font-family="'Playfair Display', serif, Georgia" font-size="24" font-weight="700" fill="#0F172A" letter-spacing="-0.5">Rolly</text>
-  <text x="130" y="34" font-family="'Playfair Display', serif, Georgia" font-size="20" font-weight="300" fill="#A67C1E" letter-spacing="0.5">Academy</text>
-  <text x="67" y="46" font-family="'Plus Jakarta Sans', sans-serif" font-size="7.5" font-weight="700" fill="#8C6005" letter-spacing="2.2">HOSPITALITY EXCELLENCE SUITE</text>
+  <text x="64" y="34" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="24" font-weight="800" fill="#0F172A" letter-spacing="-0.5">Rolly</text>
+  <rect x="134" y="18" width="46" height="20" rx="6" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="145" y="32.5" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="12" font-weight="700" fill="#2563EB">LMS</text>
+  <text x="65" y="47" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="8.5" font-weight="700" fill="#64748B" letter-spacing="1.5">F&amp;B TRAINING PLATFORM</text>
 </svg>
-
