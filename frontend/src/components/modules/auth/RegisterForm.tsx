@@ -28,7 +28,7 @@ export function RegisterForm() {
   };
 
   return (
-    <section className="bg-white dark:bg-slate-900 p-5 sm:p-8 md:p-10 lg:p-12 flex flex-col justify-between order-1 lg:order-2 w-full transition-colors">
+    <section className="bg-white dark:bg-slate-900 p-6 sm:p-8 md:p-10 flex flex-col justify-between w-full transition-colors">
       <div>
         {/* Form Header */}
         <div className="mb-5 sm:mb-6">
