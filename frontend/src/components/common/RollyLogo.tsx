@@ -117,7 +117,7 @@ export function RollyLogo({
         </span>
       </div>
       {subtitle && (
-        <span className="text-[10px] font-semibold tracking-wider uppercase mt-0.5 truncate text-slate-500 dark:text-slate-400">
+        <span className="text-[10px] font-semibold tracking-wider uppercase mt-0.5 truncate text-slate-500 dark:text-slate-400 hidden sm:block">
           {subtitle}
         </span>
       )}

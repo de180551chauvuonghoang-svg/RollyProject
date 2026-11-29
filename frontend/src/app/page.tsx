@@ -22,7 +22,9 @@ import {
   Star, 
   Check, 
   Building2, 
-  GraduationCap 
+  GraduationCap,
+  Menu,
+  X
 } from "lucide-react";
 import { RollyLogo } from "@/components/common/RollyLogo";
 import { ThemeToggle } from "@/components/common/ThemeToggle";
@@ -33,6 +35,7 @@ import { APP_ROUTES } from "@/constants/routes";
 export default function GuestHomePage() {
   const [toggleChecked, setToggleChecked] = useState(true);
   const [currentRating, setCurrentRating] = useState(5);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { resolvedTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
@@ -47,12 +50,12 @@ export default function GuestHomePage() {
       
       {/* 1. TOP NAVBAR */}
       <header className="sticky top-0 z-50 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-2">
           {/* Logo */}
           <RollyLogo href="/" size="md" subtitle="Nền tảng Đào tạo F&B bằng AI" />
 
           {/* Navigation Links (Desktop) */}
-          <nav className="hidden md:flex items-center gap-7 text-[13.5px] font-semibold text-slate-600 dark:text-slate-300">
+          <nav className="hidden lg:flex items-center gap-7 text-[13.5px] font-semibold text-slate-600 dark:text-slate-300">
             <a href="#about" className="hover:text-blue-600 dark:hover:text-blue-400 transition">Rolly là gì?</a>
             <a href="#features" className="hover:text-blue-600 dark:hover:text-blue-400 transition">Tính năng cốt lõi</a>
             <a href="#workflow" className="hover:text-blue-600 dark:hover:text-blue-400 transition">Quy trình đào tạo</a>
@@ -60,22 +63,90 @@ export default function GuestHomePage() {
           </nav>
 
           {/* Action Buttons + Theme Toggle */}
-          <div className="flex items-center gap-2.5 sm:gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <ThemeToggle />
 
-            <Link
-              href={APP_ROUTES.LOGIN}
-              className="text-[13px] font-bold text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 px-3.5 py-2 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 transition"
+            {/* Desktop Action Buttons */}
+            <div className="hidden sm:flex items-center gap-2 sm:gap-3">
+              <Link
+                href={APP_ROUTES.LOGIN}
+                className="text-[13px] font-bold text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 px-3.5 py-2 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 transition"
+              >
+                Đăng nhập
+              </Link>
+              <Link href={APP_ROUTES.REGISTER}>
+                <SakugaButton variant="primary" size="sm">
+                  Dùng thử miễn phí
+                </SakugaButton>
+              </Link>
+            </div>
+
+            {/* Mobile Hamburger Button */}
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="sm:hidden p-2 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition min-h-[40px] min-w-[40px] flex items-center justify-center cursor-pointer"
+              aria-label={mobileMenuOpen ? "Đóng menu" : "Mở menu"}
             >
-              Đăng nhập
-            </Link>
-            <Link href={APP_ROUTES.REGISTER}>
-              <SakugaButton variant="primary" size="sm">
-                Dùng thử miễn phí
-              </SakugaButton>
-            </Link>
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
           </div>
         </div>
+
+        {/* Mobile Navigation Drawer */}
+        {mobileMenuOpen && (
+          <div className="sm:hidden bg-white/98 dark:bg-slate-900/98 backdrop-blur-xl border-b border-slate-200 dark:border-slate-800 px-4 py-5 shadow-xl space-y-4">
+            <nav className="flex flex-col space-y-1">
+              <a
+                href="#about"
+                onClick={() => setMobileMenuOpen(false)}
+                className="px-3.5 py-2.5 rounded-xl text-[14px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-slate-800 hover:text-blue-600 dark:hover:text-blue-400 transition"
+              >
+                Rolly là gì?
+              </a>
+              <a
+                href="#features"
+                onClick={() => setMobileMenuOpen(false)}
+                className="px-3.5 py-2.5 rounded-xl text-[14px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-slate-800 hover:text-blue-600 dark:hover:text-blue-400 transition"
+              >
+                Tính năng cốt lõi
+              </a>
+              <a
+                href="#workflow"
+                onClick={() => setMobileMenuOpen(false)}
+                className="px-3.5 py-2.5 rounded-xl text-[14px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-slate-800 hover:text-blue-600 dark:hover:text-blue-400 transition"
+              >
+                Quy trình đào tạo
+              </a>
+              <a
+                href="#dual-portal"
+                onClick={() => setMobileMenuOpen(false)}
+                className="px-3.5 py-2.5 rounded-xl text-[14px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-slate-800 hover:text-blue-600 dark:hover:text-blue-400 transition"
+              >
+                Hai cổng hệ thống
+              </a>
+            </nav>
+
+            <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-col gap-2.5">
+              <Link
+                href={APP_ROUTES.LOGIN}
+                onClick={() => setMobileMenuOpen(false)}
+                className="w-full min-h-[44px] py-2.5 px-4 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-xl text-[14px] font-bold text-slate-800 dark:text-slate-100 flex items-center justify-center transition"
+              >
+                Đăng nhập
+              </Link>
+              <Link
+                href={APP_ROUTES.REGISTER}
+                onClick={() => setMobileMenuOpen(false)}
+                className="w-full"
+              >
+                <SakugaButton variant="primary" className="w-full justify-center">
+                  Dùng thử miễn phí
+                </SakugaButton>
+              </Link>
+            </div>
+          </div>
+        )}
       </header>
 
       {/* 2. HERO SECTION */}
@@ -92,31 +163,31 @@ export default function GuestHomePage() {
             </div>
 
             {/* Main Headline */}
-            <h1 className="font-sans text-3xl sm:text-5xl lg:text-[54px] font-extrabold text-slate-900 dark:text-white tracking-tight leading-[1.15] mb-6">
+            <h1 className="font-sans text-2xl sm:text-4xl lg:text-[54px] font-extrabold text-slate-900 dark:text-white tracking-tight leading-[1.2] mb-5 sm:mb-6">
               Chuẩn hóa phong thái phục vụ 5 sao cùng <span className="text-blue-600 dark:text-blue-400">AI Voice Realtime</span>
             </h1>
 
             {/* Subtitle */}
-            <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed mb-8 max-w-2xl mx-auto">
+            <p className="text-[14px] sm:text-base lg:text-lg text-slate-600 dark:text-slate-300 leading-relaxed mb-6 sm:mb-8 max-w-2xl mx-auto">
               Rolly giúp các nhà hàng, khách sạn và chuỗi F&amp;B huấn luyện nhân viên đối thoại trực tiếp bằng giọng nói với khách hàng ảo, chấm điểm phản xạ chuẩn SOP và cắt giảm 70% thời gian đào tạo thủ công.
             </p>
 
             {/* Dual Call To Action with Sakuga VFX Buttons */}
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link href={APP_ROUTES.ROLEPLAY}>
-                <SakugaButton variant="primary">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 w-full max-w-xs sm:max-w-none mx-auto">
+              <Link href={APP_ROUTES.ROLEPLAY} className="w-full sm:w-auto">
+                <SakugaButton variant="primary" className="w-full justify-center text-center">
                   Luyện tập AI Voice ngay
                 </SakugaButton>
               </Link>
-              <Link href={APP_ROUTES.CLIENT_DASHBOARD}>
-                <SakugaButton variant="secondary">
+              <Link href={APP_ROUTES.CLIENT_DASHBOARD} className="w-full sm:w-auto">
+                <SakugaButton variant="secondary" className="w-full justify-center text-center">
                   Cổng Quản lý Nhà hàng
                 </SakugaButton>
               </Link>
             </div>
 
             {/* Quick Proof Badges */}
-            <div className="flex flex-wrap items-center justify-center gap-6 mt-8 text-[12.5px] font-medium text-slate-500 dark:text-slate-400">
+            <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6 mt-6 sm:mt-8 text-[12px] sm:text-[12.5px] font-medium text-slate-500 dark:text-slate-400">
               <div className="flex items-center gap-1.5">
                 <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400 stroke-[3]" />
                 <span>Không cần cài đặt ứng dụng</span>
@@ -135,14 +206,16 @@ export default function GuestHomePage() {
           {/* Interactive Hero Mockup Card */}
           <div className="max-w-4xl mx-auto rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xl dark:shadow-slate-950/50 overflow-hidden transition-colors">
             {/* Window bar */}
-            <div className="bg-slate-50 dark:bg-slate-800/80 px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <div className="w-3 h-3 rounded-full bg-red-400" />
-                <div className="w-3 h-3 rounded-full bg-amber-400" />
-                <div className="w-3 h-3 rounded-full bg-emerald-400" />
-                <span className="text-[12px] font-semibold text-slate-500 dark:text-slate-400 ml-2">Phòng thực hành AI Voice • Kịch bản Sommelier VVIP</span>
+            <div className="bg-slate-50 dark:bg-slate-800/80 px-3.5 sm:px-4 py-2.5 sm:py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+                <div className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-red-400 shrink-0" />
+                <div className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-amber-400 shrink-0" />
+                <div className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-emerald-400 shrink-0" />
+                <span className="text-[11px] sm:text-[12px] font-semibold text-slate-500 dark:text-slate-400 ml-1 truncate">
+                  Phòng thực hành AI Voice <span className="hidden sm:inline">• Kịch bản Sommelier VVIP</span>
+                </span>
               </div>
-              <div className="flex items-center gap-3">
+              <div className="flex items-center shrink-0">
                 <SakugaToggle 
                   label="Trạng thái AI"
                   checked={toggleChecked}
@@ -152,41 +225,41 @@ export default function GuestHomePage() {
             </div>
 
             {/* Mockup content */}
-            <div className="p-5 sm:p-8 space-y-6">
+            <div className="p-4 sm:p-8 space-y-4 sm:space-y-6">
               {/* Simulation Header */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100 dark:border-slate-800">
-                <div className="flex items-center gap-3.5">
-                  <div className="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-950/80 border border-blue-200 dark:border-blue-900 flex items-center justify-center text-blue-600 dark:text-blue-400 shrink-0 font-bold text-lg">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 pb-4 sm:pb-5 border-b border-slate-100 dark:border-slate-800">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-blue-50 dark:bg-blue-950/80 border border-blue-200 dark:border-blue-900 flex items-center justify-center text-blue-600 dark:text-blue-400 shrink-0 font-bold text-sm sm:text-lg">
                     VIP
                   </div>
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <h4 className="font-bold text-base text-slate-900 dark:text-white">Mr. Arthur Vance</h4>
-                      <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-blue-100 dark:bg-blue-900/60 text-blue-800 dark:text-blue-300">Khách sành rượu • Khắt khe</span>
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                      <h4 className="font-bold text-sm sm:text-base text-slate-900 dark:text-white truncate">Mr. Arthur Vance</h4>
+                      <span className="text-[10px] sm:text-[11px] font-bold px-1.5 sm:px-2 py-0.5 rounded bg-blue-100 dark:bg-blue-900/60 text-blue-800 dark:text-blue-300">Khách sành rượu</span>
                     </div>
-                    <p className="text-[12.5px] text-slate-500 dark:text-slate-400 mt-0.5">Tình huống: Khiếu nại nhiệt độ chiết vang Burgundy Grand Cru</p>
+                    <p className="text-[11px] sm:text-[12.5px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">Tình huống: Khiếu nại nhiệt độ chiết vang Burgundy Grand Cru</p>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-4">
-                  <div className="text-right">
-                    <div className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase">ĐÁNH GIÁ PHẢN XẠ</div>
+                <div className="flex items-center justify-between sm:justify-end gap-3 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100 dark:border-slate-800">
+                  <div className="text-left sm:text-right">
+                    <div className="text-[9.5px] sm:text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase">ĐÁNH GIÁ PHẢN XẠ</div>
                     <SakugaRating value={currentRating} onChange={(val) => setCurrentRating(val)} />
                   </div>
-                  <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-slate-800 border border-blue-200 dark:border-slate-700 flex items-center justify-center text-blue-600 dark:text-blue-400 font-bold">
+                  <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-blue-50 dark:bg-slate-800 border border-blue-200 dark:border-slate-700 flex items-center justify-center text-blue-600 dark:text-blue-400 font-bold text-sm sm:text-base shrink-0">
                     92
                   </div>
                 </div>
               </div>
 
               {/* Chat Simulation Area */}
-              <div className="space-y-3.5">
+              <div className="space-y-3 sm:space-y-3.5">
                 {/* AI Guest Bubble */}
-                <div className="flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-full bg-slate-900 dark:bg-blue-600 text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
+                <div className="flex items-start gap-2.5 sm:gap-3">
+                  <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-900 dark:bg-blue-600 text-white flex items-center justify-center text-[11px] sm:text-xs font-bold shrink-0 mt-0.5">
                     AI
                   </div>
-                  <div className="bg-slate-100 dark:bg-slate-800 rounded-2xl rounded-tl-sm p-4 max-w-xl text-[13.5px] text-slate-800 dark:text-slate-200 leading-relaxed shadow-2xs">
+                  <div className="bg-slate-100 dark:bg-slate-800 rounded-2xl rounded-tl-sm p-3.5 sm:p-4 max-w-xl text-[12.5px] sm:text-[13.5px] text-slate-800 dark:text-slate-200 leading-relaxed shadow-2xs">
                     <p className="font-medium">
                       "Chai Burgundy này phục vụ hơi ấm so với tiêu chuẩn 16°C. Vị cồn bốc lên át mất hương quả đỏ. Sommelier giải thích thế nào về việc này?"
                     </p>
@@ -194,38 +267,38 @@ export default function GuestHomePage() {
                 </div>
 
                 {/* Trainee Response Bubble */}
-                <div className="flex items-start gap-3 justify-end">
-                  <div className="bg-blue-600 text-white rounded-2xl rounded-tr-sm p-4 max-w-xl text-[13.5px] leading-relaxed shadow-sm">
+                <div className="flex items-start gap-2.5 sm:gap-3 justify-end">
+                  <div className="bg-blue-600 text-white rounded-2xl rounded-tr-sm p-3.5 sm:p-4 max-w-xl text-[12.5px] sm:text-[13.5px] leading-relaxed shadow-sm">
                     <p className="font-medium">
                       "Dạ em xin chân thành cáo lỗi cùng ngài Vance. Em xin phép mang ngay đĩa ướp lạnh chuyên dụng để hạ nhiệt độ rượu về đúng chuẩn 15°C trong vòng 3 phút, hoặc em sẵn sàng đổi một chai mới bảo quản tủ chuẩn nhiệt độ để ngài thẩm định lại ạ."
                     </p>
                   </div>
-                  <div className="w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
+                  <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 flex items-center justify-center text-[11px] sm:text-xs font-bold shrink-0 mt-0.5">
                     Học viên
                   </div>
                 </div>
 
                 {/* Live Real-time Evaluation Tag */}
-                <div className="ml-11 p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-900/60 flex items-center justify-between text-[12px] text-emerald-800 dark:text-emerald-300 font-semibold">
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                    <span>Đánh giá tự động: Đúng chuẩn SOP xử lý khiếu nại • Phản xạ 1.8s (Dưới ngưỡng 3s) • Kính ngữ 100%</span>
+                <div className="ml-0 sm:ml-11 p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-900/60 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-[11.5px] sm:text-[12px] text-emerald-800 dark:text-emerald-300 font-semibold">
+                  <div className="flex items-start sm:items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5 sm:mt-0" />
+                    <span className="leading-snug">Đúng chuẩn SOP xử lý khiếu nại • Phản xạ 1.8s (Dưới 3s) • Kính ngữ 100%</span>
                   </div>
-                  <span className="font-bold text-emerald-700 dark:text-emerald-400">+10 Điểm</span>
+                  <span className="font-bold text-emerald-700 dark:text-emerald-400 shrink-0 self-end sm:self-auto">+10 Điểm</span>
                 </div>
 
                 {/* Pin UI Liquid Voice Interactive Demo */}
-                <div className="pt-4 border-t border-slate-100 dark:border-slate-800">
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="text-[12px] font-bold text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
-                      <Mic className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
-                      Thử chạm Micro để mô phỏng thu âm AI Voice (WebGL Liquid Glass)
+                <div className="pt-3 sm:pt-4 border-t border-slate-100 dark:border-slate-800">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2.5 sm:mb-3">
+                    <span className="text-[11.5px] sm:text-[12px] font-bold text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
+                      <Mic className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400 shrink-0" />
+                      <span>Mô phỏng thu âm AI Voice (WebGL Liquid Glass)</span>
                     </span>
-                    <span className="text-[11px] font-semibold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/80 px-2 py-0.5 rounded-full border border-blue-200 dark:border-blue-900/60">
+                    <span className="text-[10px] sm:text-[11px] font-semibold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/80 px-2 py-0.5 rounded-full border border-blue-200 dark:border-blue-900/60 self-start sm:self-auto">
                       Pin UI • Interactive
                     </span>
                   </div>
-                  <div className="relative h-32 w-full rounded-2xl overflow-hidden border border-blue-200/70 dark:border-blue-900/60 shadow-sm">
+                  <div className="relative h-28 sm:h-32 w-full rounded-2xl overflow-hidden border border-blue-200/70 dark:border-blue-900/60 shadow-sm">
                     <LiquidVoice fill theme={isDark ? "dark" : "light"} />
                   </div>
                 </div>
@@ -288,44 +361,44 @@ export default function GuestHomePage() {
             </div>
 
             {/* Right illustration cards */}
-            <div className="grid grid-cols-2 gap-4">
-              <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between">
-                <div className="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-950/80 border border-blue-200 dark:border-blue-900 flex items-center justify-center text-blue-600 dark:text-blue-400 mb-4">
-                  <Mic className="w-6 h-6" />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mt-6 lg:mt-0">
+              <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between">
+                <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-blue-50 dark:bg-blue-950/80 border border-blue-200 dark:border-blue-900 flex items-center justify-center text-blue-600 dark:text-blue-400 mb-3.5 sm:mb-4">
+                  <Mic className="w-5 h-5 sm:w-6 sm:h-6" />
                 </div>
                 <div>
-                  <h4 className="font-bold text-lg text-slate-900 dark:text-white mb-1">AI Voice Persona</h4>
-                  <p className="text-[13px] text-slate-500 dark:text-slate-400">16+ kịch bản mô phỏng khách thật bằng giọng nói thời gian thực.</p>
+                  <h4 className="font-bold text-base sm:text-lg text-slate-900 dark:text-white mb-1">AI Voice Persona</h4>
+                  <p className="text-[12.5px] sm:text-[13px] text-slate-500 dark:text-slate-400">16+ kịch bản mô phỏng khách thật bằng giọng nói thời gian thực.</p>
                 </div>
               </div>
 
-              <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between">
-                <div className="w-12 h-12 rounded-xl bg-emerald-50 dark:bg-emerald-950/80 border border-emerald-200 dark:border-emerald-900 flex items-center justify-center text-emerald-600 dark:text-emerald-400 mb-4">
-                  <Award className="w-6 h-6" />
+              <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between">
+                <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-emerald-50 dark:bg-emerald-950/80 border border-emerald-200 dark:border-emerald-900 flex items-center justify-center text-emerald-600 dark:text-emerald-400 mb-3.5 sm:mb-4">
+                  <Award className="w-5 h-5 sm:w-6 sm:h-6" />
                 </div>
                 <div>
-                  <h4 className="font-bold text-lg text-slate-900 dark:text-white mb-1">Chấm điểm Rubric</h4>
-                  <p className="text-[13px] text-slate-500 dark:text-slate-400">Đo lường thời gian phản xạ dưới 3s, ngữ điệu và từ khóa SOP.</p>
+                  <h4 className="font-bold text-base sm:text-lg text-slate-900 dark:text-white mb-1">Chấm điểm Rubric</h4>
+                  <p className="text-[12.5px] sm:text-[13px] text-slate-500 dark:text-slate-400">Đo lường thời gian phản xạ dưới 3s, ngữ điệu và từ khóa SOP.</p>
                 </div>
               </div>
 
-              <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between">
-                <div className="w-12 h-12 rounded-xl bg-indigo-50 dark:bg-indigo-950/80 border border-indigo-200 dark:border-indigo-900 flex items-center justify-center text-indigo-600 dark:text-indigo-400 mb-4">
-                  <BookOpen className="w-6 h-6" />
+              <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between">
+                <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-indigo-50 dark:bg-indigo-950/80 border border-indigo-200 dark:border-indigo-900 flex items-center justify-center text-indigo-600 dark:text-indigo-400 mb-3.5 sm:mb-4">
+                  <BookOpen className="w-5 h-5 sm:w-6 sm:h-6" />
                 </div>
                 <div>
-                  <h4 className="font-bold text-lg text-slate-900 dark:text-white mb-1">Thư viện SOP 5★</h4>
-                  <p className="text-[13px] text-slate-500 dark:text-slate-400">Giáo trình chuẩn hóa Sommelier, Tasting Menu và nghi thức bàn tiệc.</p>
+                  <h4 className="font-bold text-base sm:text-lg text-slate-900 dark:text-white mb-1">Thư viện SOP 5★</h4>
+                  <p className="text-[12.5px] sm:text-[13px] text-slate-500 dark:text-slate-400">Giáo trình chuẩn hóa Sommelier, Tasting Menu và nghi thức bàn tiệc.</p>
                 </div>
               </div>
 
-              <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between">
-                <div className="w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-950/80 border border-amber-200 dark:border-amber-900 flex items-center justify-center text-amber-600 dark:text-amber-400 mb-4">
-                  <BarChart3 className="w-6 h-6" />
+              <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between">
+                <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-amber-50 dark:bg-amber-950/80 border border-amber-200 dark:border-amber-900 flex items-center justify-center text-amber-600 dark:text-amber-400 mb-3.5 sm:mb-4">
+                  <BarChart3 className="w-5 h-5 sm:w-6 sm:h-6" />
                 </div>
                 <div>
-                  <h4 className="font-bold text-lg text-slate-900 dark:text-white mb-1">Báo cáo ROI</h4>
-                  <p className="text-[13px] text-slate-500 dark:text-slate-400">Thống kê tỷ lệ tuân thủ, tăng doanh thu bán kèm rượu +26.4%.</p>
+                  <h4 className="font-bold text-base sm:text-lg text-slate-900 dark:text-white mb-1">Báo cáo ROI</h4>
+                  <p className="text-[12.5px] sm:text-[13px] text-slate-500 dark:text-slate-400">Thống kê tỷ lệ tuân thủ, tăng doanh thu bán kèm rượu +26.4%.</p>
                 </div>
               </div>
             </div>
@@ -547,8 +620,8 @@ export default function GuestHomePage() {
                   Mọi kết quả luyện tập AI Voice, nhận xét của Quản lý và cập nhật SOP mới đều được đồng bộ tức thì qua trung tâm thông báo trực quan.
                 </p>
               </div>
-              <div className="lg:col-span-7 flex justify-center">
-                <div className="w-full max-w-md">
+              <div className="lg:col-span-7 flex justify-center w-full min-w-0 overflow-hidden">
+                <div className="w-full max-w-md min-w-0">
                   <LiquidTabs rows={4} corner={24} theme={isDark ? "dark" : "light"} />
                 </div>
               </div>
@@ -566,14 +639,14 @@ export default function GuestHomePage() {
           <p className="text-blue-100 text-[15px] sm:text-base max-w-2xl mx-auto mb-8 leading-relaxed">
             Bắt đầu trải nghiệm ngay hôm nay để tạo ra đội ngũ nhân sự tự tin, phản xạ sắc bén và am hiểu sâu sắc quy chuẩn phục vụ.
           </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link href={APP_ROUTES.REGISTER}>
-              <SakugaButton variant="secondary">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 w-full max-w-xs sm:max-w-none mx-auto">
+            <Link href={APP_ROUTES.REGISTER} className="w-full sm:w-auto">
+              <SakugaButton variant="secondary" className="w-full justify-center text-center">
                 Đăng ký tài khoản miễn phí
               </SakugaButton>
             </Link>
-            <Link href={APP_ROUTES.COURSES}>
-              <SakugaButton variant="primary">
+            <Link href={APP_ROUTES.COURSES} className="w-full sm:w-auto">
+              <SakugaButton variant="primary" className="w-full justify-center text-center">
                 Xem danh mục bài giảng
               </SakugaButton>
             </Link>
