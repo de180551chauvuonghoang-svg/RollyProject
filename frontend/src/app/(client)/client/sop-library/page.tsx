@@ -12,10 +12,10 @@ export function ClientSopLibraryPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
         <div>
-          <h1 className="font-sans text-xl sm:text-2xl lg:text-[28px] font-bold text-slate-900 tracking-tight mb-1">
+          <h1 className="font-sans text-xl sm:text-2xl lg:text-[28px] font-bold text-slate-900 dark:text-white tracking-tight mb-1">
             Kho Tài Liệu &amp; Tiêu Chuẩn SOP (18)
           </h1>
-          <p className="text-[13px] sm:text-[14px] text-slate-600">
+          <p className="text-[13px] sm:text-[14px] text-slate-600 dark:text-slate-300">
             Quản lý tài liệu nghiệp vụ, thực đơn Tasting Menu, danh mục rượu vang và quy trình xử lý sự cố đặc thù của nhà hàng.
           </p>
         </div>
@@ -32,75 +32,75 @@ export function ClientSopLibraryPage() {
 
       {/* SOP Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs flex flex-col justify-between hover:border-blue-300 hover:shadow-md transition">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between hover:border-blue-300 dark:hover:border-blue-700 hover:shadow-md transition">
           <div>
             <div className="flex items-center justify-between mb-3">
-              <span className="px-2.5 py-1 rounded-md text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-200">
+              <span className="px-2.5 py-1 rounded-md text-[11px] font-bold bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-900">
                 SOP-FNB-04
               </span>
-              <span className="text-[11px] text-emerald-600 font-semibold flex items-center gap-1">
+              <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1">
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 Đang áp dụng
               </span>
             </div>
-            <h3 className="font-sans font-bold text-[16px] text-slate-900 mb-2">
+            <h3 className="font-sans font-bold text-[16px] text-slate-900 dark:text-white mb-2">
               Quy trình Khai mở &amp; Chiết vang Decanter
             </h3>
-            <p className="text-[13px] text-slate-600 line-clamp-2 mb-4">
+            <p className="text-[13px] text-slate-600 dark:text-slate-300 line-clamp-2 mb-4">
               Tiêu chuẩn phục vụ vang đỏ Grand Cru, nhiệt độ decanting và thao tác kiểm tra nút bần tại bàn.
             </p>
           </div>
-          <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-[12px] text-slate-500">
+          <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[12px] text-slate-500 dark:text-slate-400">
             <span>Cập nhật: 12/10/2026</span>
-            <button className="text-blue-600 font-semibold hover:underline cursor-pointer">Chỉnh sửa</button>
+            <button className="text-blue-600 dark:text-blue-400 font-semibold hover:underline cursor-pointer">Chỉnh sửa</button>
           </div>
         </div>
 
-        <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs flex flex-col justify-between hover:border-blue-300 hover:shadow-md transition">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between hover:border-blue-300 dark:hover:border-blue-700 hover:shadow-md transition">
           <div>
             <div className="flex items-center justify-between mb-3">
-              <span className="px-2.5 py-1 rounded-md text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-200">
+              <span className="px-2.5 py-1 rounded-md text-[11px] font-bold bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-900">
                 SOP-FNB-07
               </span>
-              <span className="text-[11px] text-emerald-600 font-semibold flex items-center gap-1">
+              <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1">
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 Đang áp dụng
               </span>
             </div>
-            <h3 className="font-sans font-bold text-[16px] text-slate-900 mb-2">
+            <h3 className="font-sans font-bold text-[16px] text-slate-900 dark:text-white mb-2">
               Quy chuẩn Dị ứng Thực phẩm &amp; Đổi món Đột xuất
             </h3>
-            <p className="text-[13px] text-slate-600 line-clamp-2 mb-4">
+            <p className="text-[13px] text-slate-600 dark:text-slate-300 line-clamp-2 mb-4">
               Quy trình 3 bước khẩn cấp giữa nhân viên phục vụ bàn tiệc và Bếp trưởng khi phát hiện dị ứng.
             </p>
           </div>
-          <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-[12px] text-slate-500">
+          <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[12px] text-slate-500 dark:text-slate-400">
             <span>Cập nhật: 05/10/2026</span>
-            <button className="text-blue-600 font-semibold hover:underline cursor-pointer">Chỉnh sửa</button>
+            <button className="text-blue-600 dark:text-blue-400 font-semibold hover:underline cursor-pointer">Chỉnh sửa</button>
           </div>
         </div>
 
-        <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs flex flex-col justify-between hover:border-blue-300 hover:shadow-md transition">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between hover:border-blue-300 dark:hover:border-blue-700 hover:shadow-md transition">
           <div>
             <div className="flex items-center justify-between mb-3">
-              <span className="px-2.5 py-1 rounded-md text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-200">
+              <span className="px-2.5 py-1 rounded-md text-[11px] font-bold bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-900">
                 SOP-UPSELL-02
               </span>
-              <span className="text-[11px] text-emerald-600 font-semibold flex items-center gap-1">
+              <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1">
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 Đang áp dụng
               </span>
             </div>
-            <h3 className="font-sans font-bold text-[16px] text-slate-900 mb-2">
+            <h3 className="font-sans font-bold text-[16px] text-slate-900 dark:text-white mb-2">
               Nghệ thuật Upsell Tráng miệng &amp; Rượu Digestif
             </h3>
-            <p className="text-[13px] text-slate-600 line-clamp-2 mb-4">
+            <p className="text-[13px] text-slate-600 dark:text-slate-300 line-clamp-2 mb-4">
               Kỹ thuật gợi ý tinh tế rượu tráng miệng Sauternes và Cognac sau bữa chính không tạo cảm giác ép buộc.
             </p>
           </div>
-          <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-[12px] text-slate-500">
+          <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[12px] text-slate-500 dark:text-slate-400">
             <span>Cập nhật: 28/09/2026</span>
-            <button className="text-blue-600 font-semibold hover:underline cursor-pointer">Chỉnh sửa</button>
+            <button className="text-blue-600 dark:text-blue-400 font-semibold hover:underline cursor-pointer">Chỉnh sửa</button>
           </div>
         </div>
       </div>

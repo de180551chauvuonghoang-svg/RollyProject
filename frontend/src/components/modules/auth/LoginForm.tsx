@@ -27,21 +27,21 @@ export function LoginForm() {
   };
 
   return (
-    <section className="bg-white p-5 sm:p-8 md:p-10 lg:p-12 xl:p-14 flex flex-col justify-between order-1 lg:order-2 w-full">
+    <section className="bg-white dark:bg-slate-900 p-5 sm:p-8 md:p-10 lg:p-12 xl:p-14 flex flex-col justify-between order-1 lg:order-2 w-full transition-colors">
       <div>
         {/* Form Header */}
         <div className="mb-6 sm:mb-8">
-          <h2 className="text-2xl sm:text-[28px] font-bold text-slate-900 tracking-tight mb-2">
+          <h2 className="text-2xl sm:text-[28px] font-bold text-slate-900 dark:text-white tracking-tight mb-2">
             Đăng nhập Tài khoản
           </h2>
-          <p className="text-[13px] sm:text-[14px] text-slate-600 leading-relaxed max-w-prose">
+          <p className="text-[13px] sm:text-[14px] text-slate-600 dark:text-slate-300 leading-relaxed max-w-prose">
             Nhập thông tin tài khoản Rolly LMS để bắt đầu phiên học tập và luyện tập kỹ năng.
           </p>
         </div>
 
         {submitted && (
-          <div className="mb-5 p-3.5 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl text-sm flex items-center gap-2">
-            <Check className="w-4 h-4 text-emerald-600 shrink-0" />
+          <div className="mb-5 p-3.5 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-900 text-emerald-800 dark:text-emerald-300 rounded-xl text-sm flex items-center gap-2">
+            <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
             <span className="text-[13px] sm:text-sm">Đăng nhập thành công! Đang chuyển hướng vào hệ thống...</span>
           </div>
         )}
@@ -50,11 +50,11 @@ export function LoginForm() {
         <form onSubmit={handleSubmit} className="space-y-4">
           {/* 1. Email */}
           <div>
-            <label className="block text-[11px] font-bold tracking-wider uppercase text-slate-700 mb-1.5 sm:mb-2">
+            <label className="block text-[11px] font-bold tracking-wider uppercase text-slate-700 dark:text-slate-300 mb-1.5 sm:mb-2">
               EMAIL TÀI KHOẢN <span className="text-red-500">*</span>
             </label>
             <div className="relative">
-              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 dark:text-slate-500">
                 <Mail className="w-4 h-4" />
               </div>
               <input
@@ -63,7 +63,7 @@ export function LoginForm() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="hoanglong.sommelier@thelandmark.com"
-                className="w-full min-h-[46px] pl-10 pr-4 py-2.5 sm:py-3 bg-white border border-slate-200 rounded-xl text-[14px] text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition"
+                className="w-full min-h-[46px] pl-10 pr-4 py-2.5 sm:py-3 bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-[14px] text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/40 transition"
               />
             </div>
           </div>
@@ -71,19 +71,19 @@ export function LoginForm() {
           {/* 2. Mật khẩu & Quên mật khẩu */}
           <div>
             <div className="flex items-center justify-between mb-1.5 sm:mb-2">
-              <label className="text-[11px] font-bold tracking-wider uppercase text-slate-700">
+              <label className="text-[11px] font-bold tracking-wider uppercase text-slate-700 dark:text-slate-300">
                 MẬT KHẨU <span className="text-red-500">*</span>
               </label>
               <a 
                 href="#" 
                 onClick={(e) => { e.preventDefault(); alert("Vui lòng liên hệ Quản trị viên để đặt lại mật khẩu."); }}
-                className="text-[12px] sm:text-[12.5px] font-medium text-blue-600 hover:underline min-h-[32px] flex items-center"
+                className="text-[12px] sm:text-[12.5px] font-medium text-blue-600 dark:text-blue-400 hover:underline min-h-[32px] flex items-center"
               >
                 Quên mật khẩu?
               </a>
             </div>
             <div className="relative">
-              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 dark:text-slate-500">
                 <Lock className="w-4 h-4" />
               </div>
               <input
@@ -92,13 +92,13 @@ export function LoginForm() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••••••"
-                className="w-full min-h-[46px] pl-10 pr-11 py-2.5 sm:py-3 bg-white border border-slate-200 rounded-xl text-[14px] text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition"
+                className="w-full min-h-[46px] pl-10 pr-11 py-2.5 sm:py-3 bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-[14px] text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/40 transition"
               />
               <button
                 type="button"
                 aria-label={showPassword ? "Ẩn mật khẩu" : "Hiện mật khẩu"}
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute inset-y-0 right-0 w-11 flex items-center justify-center text-slate-400 hover:text-slate-600 transition cursor-pointer"
+                className="absolute inset-y-0 right-0 w-11 flex items-center justify-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 transition cursor-pointer"
               >
                 {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
@@ -113,12 +113,12 @@ export function LoginForm() {
                 className={`w-5 h-5 rounded flex items-center justify-center transition border shrink-0 ${
                   rememberMe 
                     ? "bg-blue-600 border-blue-600 text-white" 
-                    : "bg-white border-slate-300"
+                    : "bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700"
                 }`}
               >
                 {rememberMe && <Check className="w-3.5 h-3.5 stroke-[3]" />}
               </div>
-              <span className="text-[13px] text-slate-600">
+              <span className="text-[13px] text-slate-600 dark:text-slate-300">
                 Ghi nhớ đăng nhập trên thiết bị này
               </span>
             </label>
@@ -136,8 +136,8 @@ export function LoginForm() {
 
           {/* 5. Dòng phân cách OR */}
           <div className="relative my-4 sm:my-5 flex items-center justify-center">
-            <div className="border-t border-slate-200 w-full"></div>
-            <span className="bg-white px-3 text-[10.5px] tracking-wider font-semibold text-slate-400 uppercase whitespace-nowrap">
+            <div className="border-t border-slate-200 dark:border-slate-800 w-full"></div>
+            <span className="bg-white dark:bg-slate-900 px-3 text-[10.5px] tracking-wider font-semibold text-slate-400 dark:text-slate-500 uppercase whitespace-nowrap">
               HOẶC ĐĂNG NHẬP VỚI
             </span>
             <div className="border-t border-slate-200 w-full"></div>
@@ -148,7 +148,7 @@ export function LoginForm() {
             <button
               type="button"
               onClick={handleGoogleLogin}
-              className="w-full min-h-[48px] py-2.5 sm:py-3 px-4 bg-white hover:bg-slate-50 border border-slate-200 rounded-xl text-[13.5px] font-semibold text-slate-700 flex items-center justify-center gap-3 transition cursor-pointer shadow-2xs"
+              className="w-full min-h-[48px] py-2.5 sm:py-3 px-4 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/80 border border-slate-200 dark:border-slate-700 rounded-xl text-[13.5px] font-semibold text-slate-700 dark:text-slate-200 flex items-center justify-center gap-3 transition cursor-pointer shadow-2xs"
             >
               <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
                 <path
@@ -175,9 +175,9 @@ export function LoginForm() {
       </div>
 
       {/* Bottom Form Footer Link */}
-      <div className="pt-6 sm:pt-8 text-center text-[13.5px] text-slate-500">
+      <div className="pt-6 sm:pt-8 text-center text-[13.5px] text-slate-500 dark:text-slate-400">
         Chưa có tài khoản học viên?{" "}
-        <Link href={APP_ROUTES.REGISTER} className="font-semibold text-blue-600 hover:underline inline-block min-h-[36px] py-1">
+        <Link href={APP_ROUTES.REGISTER} className="font-semibold text-blue-600 dark:text-blue-400 hover:underline inline-block min-h-[36px] py-1">
           Đăng ký ngay
         </Link>
       </div>

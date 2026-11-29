@@ -12,10 +12,10 @@ export function ClientReportsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
         <div>
-          <h1 className="font-sans text-xl sm:text-2xl lg:text-[28px] font-bold text-slate-900 tracking-tight mb-1">
+          <h1 className="font-sans text-xl sm:text-2xl lg:text-[28px] font-bold text-slate-900 dark:text-white tracking-tight mb-1">
             Báo Cáo Phân Tích Hiệu Suất Đào Tạo
           </h1>
-          <p className="text-[13px] sm:text-[14px] text-slate-600">
+          <p className="text-[13px] sm:text-[14px] text-slate-600 dark:text-slate-300">
             Đo lường thời gian phản xạ giao tiếp, chỉ số tuân thủ SOP và sự tiến bộ của đội ngũ theo từng ca làm việc.
           </p>
         </div>
@@ -32,32 +32,32 @@ export function ClientReportsPage() {
 
       {/* Analytics Highlights */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs hover:border-blue-300 transition">
-          <span className="text-[10.5px] font-bold tracking-wider text-slate-400 uppercase">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-xs hover:border-blue-300 dark:hover:border-blue-700 transition">
+          <span className="text-[10.5px] font-bold tracking-wider text-slate-400 dark:text-slate-500 uppercase">
             THỜI GIAN PHẢN XẠ TRUNG BÌNH
           </span>
-          <div className="text-3xl font-bold text-slate-900 mt-1">2.4 giây</div>
-          <p className="text-[12px] text-emerald-600 font-medium mt-1">
+          <div className="text-3xl font-bold text-slate-900 dark:text-white mt-1">2.4 giây</div>
+          <p className="text-[12px] text-emerald-600 dark:text-emerald-400 font-medium mt-1">
             Đạt chuẩn phản xạ chuẩn (&lt; 3.0 giây)
           </p>
         </div>
 
-        <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs hover:border-blue-300 transition">
-          <span className="text-[10.5px] font-bold tracking-wider text-slate-400 uppercase">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-xs hover:border-blue-300 dark:hover:border-blue-700 transition">
+          <span className="text-[10.5px] font-bold tracking-wider text-slate-400 dark:text-slate-500 uppercase">
             TỶ LỆ UPSELL THÀNH CÔNG
           </span>
-          <div className="text-3xl font-bold text-slate-900 mt-1">+26.4%</div>
-          <p className="text-[12px] text-emerald-600 font-medium mt-1">
+          <div className="text-3xl font-bold text-slate-900 dark:text-white mt-1">+26.4%</div>
+          <p className="text-[12px] text-emerald-600 dark:text-emerald-400 font-medium mt-1">
             Nhờ kỹ năng kết hợp rượu vang &amp; tráng miệng
           </p>
         </div>
 
-        <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs hover:border-blue-300 transition">
-          <span className="text-[10.5px] font-bold tracking-wider text-slate-400 uppercase">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-xs hover:border-blue-300 dark:hover:border-blue-700 transition">
+          <span className="text-[10.5px] font-bold tracking-wider text-slate-400 dark:text-slate-500 uppercase">
             CHỈ SỐ HÀI LÒNG KHÁCH HÀNG
           </span>
-          <div className="text-3xl font-bold text-slate-900 mt-1">4.92 / 5.0</div>
-          <p className="text-[12px] text-emerald-600 font-medium mt-1">
+          <div className="text-3xl font-bold text-slate-900 dark:text-white mt-1">4.92 / 5.0</div>
+          <p className="text-[12px] text-emerald-600 dark:text-emerald-400 font-medium mt-1">
             Dựa trên khảo sát thực tế tại bàn ăn
           </p>
         </div>
