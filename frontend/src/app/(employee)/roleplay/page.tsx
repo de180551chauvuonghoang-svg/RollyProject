@@ -10,7 +10,6 @@ import {
   History, 
   Clock, 
   User, 
-  Lightbulb, 
   RotateCcw
 } from "lucide-react";
 import { EmployeeHeader } from "@/components/layout/employee/EmployeeHeader";
@@ -375,21 +374,6 @@ export function RoleplayPage() {
           <button className="min-h-[36px] min-w-[36px] rounded-lg border border-slate-200 dark:border-slate-800 bg-[#f6f7f9] dark:bg-slate-900 flex items-center justify-center text-[13px] text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition cursor-pointer">
             &gt;
           </button>
-        </div>
-      </div>
-
-      {/* 6. Learning Tip Box */}
-      <div className="bg-amber-50/70 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900 rounded-2xl p-4 sm:p-5 flex items-start gap-3 sm:gap-4 shadow-2xs transition-colors">
-        <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-amber-600 text-white flex items-center justify-center shrink-0 shadow-xs mt-0.5">
-          <Lightbulb className="w-5 h-5" />
-        </div>
-        <div className="text-[13px] leading-relaxed">
-          <h4 className="font-bold text-slate-900 dark:text-white mb-1">
-            Mẹo luyện tập đối thoại cùng AI Voice
-          </h4>
-          <p className="text-slate-600 dark:text-slate-300">
-            Hãy nói to, rõ ràng và sử dụng câu từ chuẩn mực theo SOP. Hệ thống AI Voice sẽ phân tích <strong className="text-slate-800 dark:text-slate-100">Ngữ điệu giọng nói</strong>, <strong className="text-slate-800 dark:text-slate-100">Độ chuẩn từ ngữ nghiệp vụ</strong> và <strong className="text-slate-800 dark:text-slate-100">Thời gian phản xạ dưới 3 giây</strong> để đưa ra đánh giá chi tiết.
-          </p>
         </div>
       </div>
     </div>
