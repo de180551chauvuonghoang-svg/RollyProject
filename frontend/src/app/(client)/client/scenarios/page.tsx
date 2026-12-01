@@ -1,8 +1,10 @@
 "use client";
 
 import React from "react";
-import { Bot, Plus, Sliders, Sparkles, Shield, User } from "lucide-react";
+import Link from "next/link";
+import { Plus, Sliders } from "lucide-react";
 import { ClientHeader } from "@/components/layout/client/ClientHeader";
+import { APP_ROUTES } from "@/constants/routes";
 
 export function ClientScenariosPage() {
   return (
@@ -20,14 +22,22 @@ export function ClientScenariosPage() {
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={() => alert("Tạo kịch bản AI mới từ SOP")}
-          className="min-h-[44px] px-4 py-2.5 bg-gradient-to-r from-amber-500 via-amber-600 to-amber-700 hover:from-amber-600 hover:to-amber-800 text-white dark:from-amber-400 dark:via-amber-500 dark:to-amber-600 dark:hover:from-amber-300 dark:hover:to-amber-500 dark:text-slate-950 shadow-sm shadow-amber-600/15 border border-amber-600/30 dark:border-amber-300/40 font-bold rounded-xl text-[13px] flex items-center gap-2 shadow-xs transition self-start sm:self-auto cursor-pointer"
-        >
-          <Plus className="w-4 h-4" />
-          <span>+ Tạo kịch bản mới</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-2.5 self-start sm:self-auto">
+          <Link
+            href={APP_ROUTES.CLIENT_SCENARIOS_DASHBOARD}
+            className="min-h-[44px] px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-amber-500/50 text-[13px] font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-2 transition"
+          >
+            <span>Scenario Dashboard</span>
+          </Link>
+
+          <Link
+            href={APP_ROUTES.CLIENT_SCENARIOS_EDIT}
+            className="min-h-[44px] px-4 py-2.5 bg-gradient-to-r from-amber-500 via-amber-600 to-amber-700 hover:from-amber-600 hover:to-amber-800 text-white dark:from-amber-400 dark:via-amber-500 dark:to-amber-600 dark:hover:from-amber-300 dark:hover:to-amber-500 dark:text-slate-950 shadow-sm shadow-amber-600/15 border border-amber-600/30 dark:border-amber-300/40 font-bold rounded-xl text-[13px] flex items-center gap-2 shadow-xs transition cursor-pointer"
+          >
+            <Plus className="w-4 h-4" />
+            <span>+ Tạo kịch bản mới</span>
+          </Link>
+        </div>
       </div>
 
       {/* Scenarios Grid */}
@@ -52,10 +62,13 @@ export function ClientScenariosPage() {
           </div>
           <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
             <span className="text-[12px] text-slate-500 dark:text-slate-400">24 lượt thực hành</span>
-            <button className="text-[12px] font-bold text-amber-600 dark:text-amber-400 hover:underline flex items-center gap-1 cursor-pointer">
+            <Link
+              href={APP_ROUTES.CLIENT_SCENARIOS_EDIT}
+              className="text-[12px] font-bold text-amber-600 dark:text-amber-400 hover:underline flex items-center gap-1 cursor-pointer"
+            >
               <Sliders className="w-3.5 h-3.5" />
-              <span>Chỉnh Prompt AI</span>
-            </button>
+              <span>Chỉnh cấu hình</span>
+            </Link>
           </div>
         </div>
 
@@ -79,10 +92,13 @@ export function ClientScenariosPage() {
           </div>
           <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
             <span className="text-[12px] text-slate-500 dark:text-slate-400">18 lượt thực hành</span>
-            <button className="text-[12px] font-bold text-amber-600 dark:text-amber-400 hover:underline flex items-center gap-1 cursor-pointer">
+            <Link
+              href={APP_ROUTES.CLIENT_SCENARIOS_EDIT}
+              className="text-[12px] font-bold text-amber-600 dark:text-amber-400 hover:underline flex items-center gap-1 cursor-pointer"
+            >
               <Sliders className="w-3.5 h-3.5" />
-              <span>Chỉnh Prompt AI</span>
-            </button>
+              <span>Chỉnh cấu hình</span>
+            </Link>
           </div>
         </div>
       </div>

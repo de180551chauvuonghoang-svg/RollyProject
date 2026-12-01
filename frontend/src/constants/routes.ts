@@ -18,8 +18,13 @@ export const APP_ROUTES = {
   // 2. Client Portal (Quản lý / Chủ nhà hàng)
   CLIENT_DASHBOARD: "/client/dashboard",
   CLIENT_EMPLOYEES: "/client/employees",
+  CLIENT_EMPLOYEES_ALL: "/client/employees/all",
+  CLIENT_EMPLOYEES_DETAIL: "/client/employees/detail",
   CLIENT_SOP: "/client/sop-library",
   CLIENT_SCENARIOS: "/client/scenarios",
+  CLIENT_SCENARIOS_DASHBOARD: "/client/scenarios/dashboard",
+  CLIENT_SCENARIOS_VIEW: "/client/scenarios/view",
+  CLIENT_SCENARIOS_EDIT: "/client/scenarios/edit",
   CLIENT_REPORTS: "/client/reports",
   CLIENT_SETTINGS: "/client/settings",
 
