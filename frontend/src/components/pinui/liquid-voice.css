@@ -71,8 +71,8 @@
   left: 0;
   top: 0;
   z-index: 1;
-  width: 46px;
-  height: 46px;
+  width: 44px;
+  height: 44px;
   border-radius: 999px;
   opacity: 0;
   will-change: transform, width, height;
@@ -131,30 +131,30 @@
 }
 
 .plvoice__x {
-  width: 34px;
-  height: 34px;
-  margin-top: -17px;
+  width: 30px;
+  height: 30px;
+  margin-top: -15px;
   background: var(--plvoice-x-bg);
   color: var(--plvoice-x-ink);
 }
 
 .plvoice__mic {
   left: 50%;
-  margin-left: -17px;
+  margin-left: -15px;
   opacity: 0;
 }
 
 .plvoice__cancel {
-  left: 9px;
+  left: 8px;
   opacity: 0;
   pointer-events: none;
 }
 
 .plvoice__act {
-  right: 9px;
-  width: 32px;
-  height: 32px;
-  margin-top: -16px;
+  right: 8px;
+  width: 30px;
+  height: 30px;
+  margin-top: -15px;
   background: var(--plvoice-act-bg);
   color: var(--plvoice-act-ink);
   box-shadow:
@@ -175,10 +175,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 2.5px;
-  width: 100px;
+  gap: 2px;
+  width: 68px;
   height: 24px;
-  margin: -12px 0 0 -50px;
+  margin: -12px 0 0 -34px;
   pointer-events: none;
   contain: strict;
 }

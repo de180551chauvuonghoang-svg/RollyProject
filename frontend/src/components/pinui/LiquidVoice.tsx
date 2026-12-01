@@ -61,7 +61,7 @@ const GLASS = {
   springSizeFactor: 10,
 };
 
-const SIZE = { idle: [46, 46], open: [220, 50] } as const;
+const SIZE = { idle: [44, 44], open: [164, 46] } as const;
 /* the preset was tuned at 104px tall: its pixel ranges scale with the pill */
 const S = SIZE.open[1] / 104;
 const BARS = 15;

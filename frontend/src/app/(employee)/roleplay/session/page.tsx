@@ -354,7 +354,7 @@ export default function RoleplaySessionPage() {
         </form>
 
         <div className="flex flex-col sm:flex-row items-center justify-between md:justify-end gap-3.5">
-          <div className="w-[228px] h-[54px] shrink-0">
+          <div className="w-[172px] h-[48px] shrink-0">
             <LiquidVoice
               theme="light"
               fill
