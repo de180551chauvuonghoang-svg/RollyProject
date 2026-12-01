@@ -5,12 +5,10 @@ import Link from "next/link";
 import { 
   Users, 
   FileText, 
-  Bot, 
   TrendingUp, 
   AlertCircle, 
   CheckCircle2, 
   ArrowUpRight,
-  Shield,
   Download,
   Filter,
   BarChart3
@@ -54,73 +52,53 @@ export function ClientDashboardPage() {
 
       {/* 2. 4 Key Metric Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <div className="bg-[#f6f7f9] dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-2xs flex items-center justify-between transition-colors">
-          <div>
-            <span className="text-[10.5px] font-bold tracking-wider uppercase text-slate-400 dark:text-slate-500">
-              NHÂN SỰ ĐANG ĐÀO TẠO
-            </span>
-            <div className="text-2xl sm:text-[28px] font-bold text-slate-900 dark:text-white mt-1">
-              24 <span className="text-sm font-medium text-slate-400 dark:text-slate-500">thành viên</span>
-            </div>
-            <div className="flex items-center gap-1 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 mt-1">
-              <TrendingUp className="w-3.5 h-3.5" />
-              <span>100% tài khoản kích hoạt</span>
-            </div>
+        <div className="bg-[#f6f7f9] dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-2xs transition-colors">
+          <span className="text-[10.5px] font-bold tracking-wider uppercase text-slate-400 dark:text-slate-500">
+            NHÂN SỰ ĐANG ĐÀO TẠO
+          </span>
+          <div className="text-2xl sm:text-[28px] font-bold text-slate-900 dark:text-white mt-1">
+            24 <span className="text-sm font-medium text-slate-400 dark:text-slate-500">thành viên</span>
           </div>
-          <div className="w-11 h-11 rounded-xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-900 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0">
-            <Users className="w-5 h-5" />
+          <div className="flex items-center gap-1 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 mt-1">
+            <TrendingUp className="w-3.5 h-3.5" />
+            <span>100% tài khoản kích hoạt</span>
           </div>
         </div>
 
-        <div className="bg-[#f6f7f9] dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-2xs flex items-center justify-between transition-colors">
-          <div>
-            <span className="text-[10.5px] font-bold tracking-wider uppercase text-slate-400 dark:text-slate-500">
-              TỶ LỆ TUÂN THỦ SOP
-            </span>
-            <div className="text-2xl sm:text-[28px] font-bold text-slate-900 dark:text-white mt-1">
-              94.6%
-            </div>
-            <div className="flex items-center gap-1 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 mt-1">
-              <CheckCircle2 className="w-3.5 h-3.5" />
-              <span>+3.8% so với tháng trước</span>
-            </div>
+        <div className="bg-[#f6f7f9] dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-2xs transition-colors">
+          <span className="text-[10.5px] font-bold tracking-wider uppercase text-slate-400 dark:text-slate-500">
+            TỶ LỆ TUÂN THỦ SOP
+          </span>
+          <div className="text-2xl sm:text-[28px] font-bold text-slate-900 dark:text-white mt-1">
+            94.6%
           </div>
-          <div className="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-900 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shrink-0">
-            <Shield className="w-5 h-5" />
+          <div className="flex items-center gap-1 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 mt-1">
+            <CheckCircle2 className="w-3.5 h-3.5" />
+            <span>+3.8% so với tháng trước</span>
           </div>
         </div>
 
-        <div className="bg-[#f6f7f9] dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-2xs flex items-center justify-between transition-colors">
-          <div>
-            <span className="text-[10.5px] font-bold tracking-wider uppercase text-slate-400 dark:text-slate-500">
-              TỔNG GIỜ LUYỆN TẬP AI
-            </span>
-            <div className="text-2xl sm:text-[28px] font-bold text-slate-900 dark:text-white mt-1">
-              186.4 <span className="text-sm font-medium text-slate-400 dark:text-slate-500">giờ</span>
-            </div>
-            <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
-              Trung bình 7.7h / nhân viên
-            </div>
+        <div className="bg-[#f6f7f9] dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-2xs transition-colors">
+          <span className="text-[10.5px] font-bold tracking-wider uppercase text-slate-400 dark:text-slate-500">
+            TỔNG GIỜ LUYỆN TẬP
+          </span>
+          <div className="text-2xl sm:text-[28px] font-bold text-slate-900 dark:text-white mt-1">
+            186.4 <span className="text-sm font-medium text-slate-400 dark:text-slate-500">giờ</span>
           </div>
-          <div className="w-11 h-11 rounded-xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-900 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0">
-            <Bot className="w-5 h-5" />
+          <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
+            Trung bình 7.7h / nhân viên
           </div>
         </div>
 
-        <div className="bg-[#f6f7f9] dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-2xs flex items-center justify-between transition-colors">
-          <div>
-            <span className="text-[10.5px] font-bold tracking-wider uppercase text-slate-400 dark:text-slate-500">
-              KHO SOP HIỆN HÀNH
-            </span>
-            <div className="text-2xl sm:text-[28px] font-bold text-slate-900 dark:text-white mt-1">
-              18 <span className="text-sm font-medium text-slate-400 dark:text-slate-500">quy chuẩn</span>
-            </div>
-            <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
-              4 quy trình mới tháng này
-            </div>
+        <div className="bg-[#f6f7f9] dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-2xs transition-colors">
+          <span className="text-[10.5px] font-bold tracking-wider uppercase text-slate-400 dark:text-slate-500">
+            KHO SOP HIỆN HÀNH
+          </span>
+          <div className="text-2xl sm:text-[28px] font-bold text-slate-900 dark:text-white mt-1">
+            18 <span className="text-sm font-medium text-slate-400 dark:text-slate-500">quy chuẩn</span>
           </div>
-          <div className="w-11 h-11 rounded-xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-900 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0">
-            <FileText className="w-5 h-5" />
+          <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
+            4 quy trình mới tháng này
           </div>
         </div>
       </div>

@@ -11,9 +11,6 @@ import {
   Clock, 
   User, 
   Lightbulb, 
-  CheckCircle, 
-  Award,
-  Sparkles,
   RotateCcw
 } from "lucide-react";
 import { EmployeeHeader } from "@/components/layout/employee/EmployeeHeader";
@@ -156,45 +153,30 @@ export function RoleplayPage() {
       {/* 2. Top 3 KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
         {/* Card 1 */}
-        <div className="bg-[#f6f7f9] dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-2xs flex items-center justify-between transition-colors">
-          <div>
-            <span className="text-[10px] sm:text-[10.5px] font-bold tracking-wider uppercase text-slate-400 dark:text-slate-500">
-              TỔNG KỊCH BẢN
-            </span>
-            <div className="text-2xl sm:text-[28px] font-bold text-slate-900 dark:text-white mt-1">16</div>
-          </div>
-          <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-900 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0">
-            <Sparkles className="w-5 h-5" />
-          </div>
+        <div className="bg-[#f6f7f9] dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-2xs transition-colors">
+          <span className="text-[10px] sm:text-[10.5px] font-bold tracking-wider uppercase text-slate-400 dark:text-slate-500">
+            TỔNG KỊCH BẢN
+          </span>
+          <div className="text-2xl sm:text-[28px] font-bold text-slate-900 dark:text-white mt-1">16</div>
         </div>
 
         {/* Card 2 */}
-        <div className="bg-[#f6f7f9] dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-2xs flex items-center justify-between transition-colors">
-          <div>
-            <span className="text-[10px] sm:text-[10.5px] font-bold tracking-wider uppercase text-slate-400 dark:text-slate-500">
-              ĐÃ CHINH PHỤC
-            </span>
-            <div className="text-2xl sm:text-[28px] font-bold text-slate-900 dark:text-white mt-1">
-              9 <span className="text-[15px] sm:text-[16px] font-medium text-slate-400 dark:text-slate-500">/ 16</span>
-            </div>
-          </div>
-          <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-900 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shrink-0">
-            <CheckCircle className="w-5 h-5" />
+        <div className="bg-[#f6f7f9] dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-2xs transition-colors">
+          <span className="text-[10px] sm:text-[10.5px] font-bold tracking-wider uppercase text-slate-400 dark:text-slate-500">
+            ĐÃ CHINH PHỤC
+          </span>
+          <div className="text-2xl sm:text-[28px] font-bold text-slate-900 dark:text-white mt-1">
+            9 <span className="text-[15px] sm:text-[16px] font-medium text-slate-400 dark:text-slate-500">/ 16</span>
           </div>
         </div>
 
         {/* Card 3 */}
-        <div className="bg-[#f6f7f9] dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-2xs flex items-center justify-between transition-colors">
-          <div>
-            <span className="text-[10px] sm:text-[10.5px] font-bold tracking-wider uppercase text-slate-400 dark:text-slate-500">
-              ĐIỂM TRUNG BÌNH
-            </span>
-            <div className="text-2xl sm:text-[28px] font-bold text-slate-900 dark:text-white mt-1">
-              84.2 <span className="text-[15px] sm:text-[16px] font-medium text-slate-400 dark:text-slate-500">/ 100</span>
-            </div>
-          </div>
-          <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-900 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0">
-            <Award className="w-5 h-5" />
+        <div className="bg-[#f6f7f9] dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-2xs transition-colors">
+          <span className="text-[10px] sm:text-[10.5px] font-bold tracking-wider uppercase text-slate-400 dark:text-slate-500">
+            ĐIỂM TRUNG BÌNH
+          </span>
+          <div className="text-2xl sm:text-[28px] font-bold text-slate-900 dark:text-white mt-1">
+            84.2 <span className="text-[15px] sm:text-[16px] font-medium text-slate-400 dark:text-slate-500">/ 100</span>
           </div>
         </div>
       </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { ChevronRight, User, Menu, Bell, Building2 } from "lucide-react";
+import { ChevronRight, User, Menu, Bell } from "lucide-react";
 import { useSidebar } from "@/context/SidebarContext";
 import { ThemeToggle } from "@/components/common/ThemeToggle";
 
@@ -36,8 +36,7 @@ export function ClientHeader({ breadcrumb, onOpenSidebar }: ClientHeaderProps) {
 
       {/* Right: Branch badge + ThemeToggle + Notification + Manager Profile */}
       <div className="flex items-center gap-2.5 sm:gap-3.5 shrink-0">
-        <div className="hidden lg:flex items-center gap-1.5 px-3 py-1 bg-amber-50 dark:bg-amber-950/40 border border-amber-200/80 dark:border-amber-800/50 rounded-lg text-[12px] font-medium text-amber-800 dark:text-amber-300">
-          <Building2 className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
+        <div className="hidden lg:flex items-center px-3 py-1 bg-amber-50 dark:bg-amber-950/40 border border-amber-200/80 dark:border-amber-800/50 rounded-lg text-[12px] font-medium text-amber-800 dark:text-amber-300">
           <span>Chi nhánh: The Landmark (Trụ sở)</span>
         </div>
 
