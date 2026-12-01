@@ -42,12 +42,12 @@ function QuizResultContent() {
 
   return (
     <div ref={containerRef} className="space-y-6">
-      <EmployeeHeader breadcrumb={isPass ? "Kết quả thẩm định (Đạt)" : "Kết quả thẩm định (Cần cải thiện)"} />
+      <EmployeeHeader breadcrumb="Kết quả thẩm định" />
 
-      {/* Preview Switcher between Pass (SCR-EMP-08) & Fail (SCR-EMP-09) */}
+      {/* Preview Switcher between Pass & Fail */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="text-[12.5px] font-semibold text-slate-500 dark:text-slate-400">
-          Mã bài thi: <strong className="text-slate-800 dark:text-slate-200">EXAM-SOP-7782</strong> • Đợt sát hạch SOP-FNB-04
+          Mã bài thi: <strong className="text-slate-800 dark:text-slate-200">EXAM-SOP-7782</strong>
         </div>
         <div className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 border border-slate-200 dark:border-slate-700 self-start sm:self-auto">
           <button
@@ -59,7 +59,7 @@ function QuizResultContent() {
                 : "text-slate-500 dark:text-slate-400"
             }`}
           >
-            Trạng thái Đạt (SCR-EMP-08)
+            Trạng thái Đạt
           </button>
           <button
             type="button"
@@ -70,7 +70,7 @@ function QuizResultContent() {
                 : "text-slate-500 dark:text-slate-400"
             }`}
           >
-            Trạng thái Không đạt (SCR-EMP-09)
+            Trạng thái Không đạt
           </button>
         </div>
       </div>
@@ -99,9 +99,7 @@ function QuizResultContent() {
             </div>
 
             <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
-              {isPass
-                ? "Chúc mừng! Bạn đã hoàn thành thẩm định SOP-FNB-04"
-                : "Chưa đạt ngưỡng chuẩn Michelin (Thiếu 17 điểm)"}
+              {isPass ? "Đạt" : "Không đạt"}
             </h1>
 
             <p className="text-[13.5px] text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">

@@ -233,7 +233,7 @@ export default function EmployeeHistoryPage() {
                 </div>
 
                 <Link
-                  href={APP_ROUTES.EMPLOYEE_ROLEPLAY_FEEDBACK}
+                  href={`${APP_ROUTES.EMPLOYEE_ROLEPLAY_FEEDBACK}?from=history`}
                   className="min-h-[40px] px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#f6f7f9] dark:bg-slate-800 hover:border-amber-500/50 text-[12.5px] font-semibold text-slate-700 dark:text-slate-200 inline-flex items-center gap-1.5 transition"
                 >
                   <FileText className="w-3.5 h-3.5" />

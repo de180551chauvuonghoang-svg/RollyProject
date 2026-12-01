@@ -1,8 +1,8 @@
 "use client";
 
-import React from "react";
+import React, { Suspense } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { 
   X,
   ExternalLink
@@ -25,13 +25,67 @@ const navItems: NavItem[] = [
   { label: "Cài đặt tài khoản", href: "/settings" },
 ];
 
+function EmployeeNavLinks({ onClose }: { onClose?: () => void }) {
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const fromHistory =
+    pathname.startsWith("/roleplay/feedback") && searchParams.get("from") === "history";
+
+  return (
+    <nav className="space-y-1">
+      {navItems.map((item) => {
+        const isActive = fromHistory
+          ? item.href === "/history"
+          : pathname.startsWith(item.href) || (item.href === "/courses" && pathname === "/");
+        return (
+          <Link
+            key={item.href}
+            href={item.href}
+            onClick={onClose}
+            className={cn(
+              "group flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[13.5px] transition-all duration-200 min-h-[42px]",
+              isActive
+                ? "bg-amber-500/[0.11] dark:bg-amber-400/[0.12] text-amber-900 dark:text-amber-200 font-semibold"
+                : "text-slate-600 dark:text-slate-400 font-medium hover:bg-slate-900/[0.04] dark:hover:bg-white/[0.05] hover:text-slate-900 dark:hover:text-white hover:translate-x-0.5"
+            )}
+          >
+            <div className="flex items-center gap-2.5 min-w-0">
+              <span
+                className={cn(
+                  "w-1.5 h-1.5 rounded-full shrink-0 transition-all duration-200",
+                  isActive
+                    ? "bg-amber-600 dark:bg-amber-400 scale-100"
+                    : "bg-slate-300 dark:bg-slate-600 scale-75 group-hover:bg-amber-500/70 group-hover:scale-100"
+                )}
+                aria-hidden="true"
+              />
+              <span className="truncate">{item.label}</span>
+            </div>
+            {item.badge && (
+              <span
+                className={cn(
+                  "px-2 py-0.5 rounded-full text-[11px] font-semibold transition-colors",
+                  isActive
+                    ? "bg-amber-500/20 text-amber-900 dark:text-amber-200"
+                    : "bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300"
+                )}
+              >
+                {item.badge}
+              </span>
+            )}
+          </Link>
+        );
+      })}
+    </nav>
+  );
+}
+
 interface EmployeeSidebarProps {
   isOpen?: boolean;
   onClose?: () => void;
 }
 
 export function EmployeeSidebar({ isOpen, onClose }: EmployeeSidebarProps) {
-  const pathname = usePathname();
 
   return (
     <>
@@ -80,49 +134,9 @@ export function EmployeeSidebar({ isOpen, onClose }: EmployeeSidebarProps) {
           </p>
 
           {/* Nav Items */}
-          <nav className="space-y-1">
-            {navItems.map((item) => {
-              const isActive = pathname.startsWith(item.href) || (item.href === "/courses" && pathname === "/");
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={onClose}
-                  className={cn(
-                    "group flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[13.5px] transition-all duration-200 min-h-[42px]",
-                    isActive
-                      ? "bg-amber-500/[0.11] dark:bg-amber-400/[0.12] text-amber-900 dark:text-amber-200 font-semibold"
-                      : "text-slate-600 dark:text-slate-400 font-medium hover:bg-slate-900/[0.04] dark:hover:bg-white/[0.05] hover:text-slate-900 dark:hover:text-white hover:translate-x-0.5"
-                  )}
-                >
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <span
-                      className={cn(
-                        "w-1.5 h-1.5 rounded-full shrink-0 transition-all duration-200",
-                        isActive
-                          ? "bg-amber-600 dark:bg-amber-400 scale-100"
-                          : "bg-slate-300 dark:bg-slate-600 scale-75 group-hover:bg-amber-500/70 group-hover:scale-100"
-                      )}
-                      aria-hidden="true"
-                    />
-                    <span className="truncate">{item.label}</span>
-                  </div>
-                  {item.badge && (
-                    <span
-                      className={cn(
-                        "px-2 py-0.5 rounded-full text-[11px] font-semibold transition-colors",
-                        isActive
-                          ? "bg-amber-500/20 text-amber-900 dark:text-amber-200"
-                          : "bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300"
-                      )}
-                    >
-                      {item.badge}
-                    </span>
-                  )}
-                </Link>
-              );
-            })}
-          </nav>
+          <Suspense fallback={<div className="h-52" />}>
+            <EmployeeNavLinks onClose={onClose} />
+          </Suspense>
         </div>
 
         {/* Bottom Section: Curriculum Level + Switch to Client Portal shortcut */}

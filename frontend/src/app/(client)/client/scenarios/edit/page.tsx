@@ -3,8 +3,9 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Save, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, Save, CheckCircle2, Sliders, Sparkles } from "lucide-react";
 import { ClientHeader } from "@/components/layout/client/ClientHeader";
+import { SelectDropdown } from "@/components/common/SelectDropdown";
 import { APP_ROUTES } from "@/constants/routes";
 
 export default function ClientEditScenarioPage() {
@@ -18,6 +19,17 @@ export default function ClientEditScenarioPage() {
   const [duration, setDuration] = useState("08:00");
   const [maxTurns, setMaxTurns] = useState(10);
   const [difficulty, setDifficulty] = useState("Hard");
+
+  // Extended AI & SOP Configuration Fields
+  const [linkedSop, setLinkedSop] = useState("SOP-FNB-02");
+  const [passingScore, setPassingScore] = useState(85);
+  const [aiVoice, setAiVoice] = useState("male_deep");
+  const [requiredKeywords, setRequiredKeywords] = useState(
+    "Xin lỗi chân thành, xác nhận dị ứng, liên hệ Bếp trưởng, đổi món thay thế an toàn"
+  );
+  const [weightAttitude, setWeightAttitude] = useState(30);
+  const [weightSop, setWeightSop] = useState(40);
+  const [weightReflex, setWeightReflex] = useState(30);
   const [saved, setSaved] = useState(false);
 
   const handleSave = (e: React.FormEvent) => {
@@ -63,7 +75,7 @@ export default function ClientEditScenarioPage() {
               required
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-full min-h-[44px] px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[13.5px] text-slate-900 dark:text-white focus:outline-none focus:border-amber-500"
+              className="w-full min-h-[44px] px-4 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[13.5px] text-slate-900 dark:text-white focus:outline-none focus:border-amber-500"
             />
           </div>
 
@@ -76,7 +88,7 @@ export default function ClientEditScenarioPage() {
               required
               value={code}
               onChange={(e) => setCode(e.target.value)}
-              className="w-full min-h-[44px] px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[13.5px] text-slate-900 dark:text-white focus:outline-none focus:border-amber-500"
+              className="w-full min-h-[44px] px-4 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[13.5px] text-slate-900 dark:text-white focus:outline-none focus:border-amber-500"
             />
           </div>
         </div>
@@ -93,7 +105,7 @@ export default function ClientEditScenarioPage() {
             required
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            className="w-full p-4 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[13.5px] text-slate-900 dark:text-white focus:outline-none focus:border-amber-500"
+            className="w-full p-4 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[13.5px] text-slate-900 dark:text-white focus:outline-none focus:border-amber-500"
           />
         </div>
 
@@ -115,7 +127,7 @@ export default function ClientEditScenarioPage() {
                 className={`p-4 rounded-xl border text-left transition cursor-pointer ${
                   persona === p.id
                     ? "bg-amber-50 dark:bg-amber-950/30 border-amber-400 dark:border-amber-600"
-                    : "bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700"
+                    : "bg-white dark:bg-slate-800/50 border-slate-200 dark:border-slate-700"
                 }`}
               >
                 <div className="font-bold text-[13px] text-slate-900 dark:text-white">{p.name}</div>
@@ -135,7 +147,7 @@ export default function ClientEditScenarioPage() {
               type="text"
               value={duration}
               onChange={(e) => setDuration(e.target.value)}
-              className="w-full min-h-[44px] px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[13.5px] text-slate-900 dark:text-white focus:outline-none focus:border-amber-500"
+              className="w-full min-h-[44px] px-4 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[13.5px] text-slate-900 dark:text-white focus:outline-none focus:border-amber-500"
             />
           </div>
 
@@ -147,7 +159,7 @@ export default function ClientEditScenarioPage() {
               type="number"
               value={maxTurns}
               onChange={(e) => setMaxTurns(Number(e.target.value))}
-              className="w-full min-h-[44px] px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[13.5px] text-slate-900 dark:text-white focus:outline-none focus:border-amber-500"
+              className="w-full min-h-[44px] px-4 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[13.5px] text-slate-900 dark:text-white focus:outline-none focus:border-amber-500"
             />
           </div>
 
@@ -155,15 +167,128 @@ export default function ClientEditScenarioPage() {
             <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
               ĐỘ KHÓ CỦA SCENARIO
             </label>
-            <select
+            <SelectDropdown
               value={difficulty}
-              onChange={(e) => setDifficulty(e.target.value)}
-              className="w-full min-h-[44px] px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[13.5px] text-slate-900 dark:text-white focus:outline-none focus:border-amber-500 cursor-pointer"
-            >
-              <option value="Easy">Easy (Cơ bản)</option>
-              <option value="Medium">Medium (Trung bình)</option>
-              <option value="Hard">Hard (Chuyên nghiệp / Thử thách)</option>
-            </select>
+              onChange={setDifficulty}
+              ariaLabel="Độ khó của Scenario"
+              options={[
+                { value: "Easy", label: "Easy (Cơ bản)" },
+                { value: "Medium", label: "Medium (Trung bình)" },
+                { value: "Hard", label: "Hard (Chuyên nghiệp / Thử thách)" },
+              ]}
+            />
+          </div>
+        </div>
+
+        {/* Extended AI & SOP Criteria Section */}
+        <div className="pt-5 border-t border-slate-200 dark:border-slate-800 space-y-4">
+          <div className="flex items-center gap-2 text-[12px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+            <Sliders className="w-4 h-4" />
+            <span>Cấu hình Chấm điểm AI &amp; Chuẩn SOP</span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
+                MÃ SOP LIÊN KẾT
+              </label>
+              <SelectDropdown
+                value={linkedSop}
+                onChange={setLinkedSop}
+                ariaLabel="Mã SOP liên kết"
+                options={[
+                  { value: "SOP-FNB-01", label: "SOP-FNB-01 • Đón tiếp VVIP" },
+                  { value: "SOP-FNB-02", label: "SOP-FNB-02 • Dị ứng & Đổi món" },
+                  { value: "SOP-FNB-04", label: "SOP-FNB-04 • Rượu vang & Nút bần" },
+                ]}
+              />
+            </div>
+
+            <div>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
+                ĐIỂM ĐẠT TỐI THIỂU (/ 100)
+              </label>
+              <input
+                type="number"
+                min={50}
+                max={100}
+                value={passingScore}
+                onChange={(e) => setPassingScore(Number(e.target.value))}
+                className="w-full min-h-[44px] px-4 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[13.5px] text-slate-900 dark:text-white focus:outline-none focus:border-amber-500"
+              />
+            </div>
+
+            <div>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
+                GIỌNG NÓI AI PERSONA
+              </label>
+              <SelectDropdown
+                value={aiVoice}
+                onChange={setAiVoice}
+                ariaLabel="Giọng nói AI Persona"
+                options={[
+                  { value: "male_deep", label: "Nam trầm (Anh/Việt chuẩn)" },
+                  { value: "female_warm", label: "Nữ điềm tĩnh (Fine Dining)" },
+                  { value: "male_fast", label: "Nam dồn dập (Khách vội)" },
+                ]}
+              />
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
+              TỪ KHÓA / CỤM TỪ SOP BẮT BUỘC
+            </label>
+            <input
+              type="text"
+              value={requiredKeywords}
+              onChange={(e) => setRequiredKeywords(e.target.value)}
+              placeholder="Nhập các từ khóa cách nhau bởi dấu phẩy..."
+              className="w-full min-h-[44px] px-4 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[13.5px] text-slate-900 dark:text-white focus:outline-none focus:border-amber-500"
+            />
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 rounded-xl bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+            <div>
+              <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">
+                Trọng số Thái độ &amp; Kính ngữ (%)
+              </label>
+              <input
+                type="number"
+                min={0}
+                max={100}
+                value={weightAttitude}
+                onChange={(e) => setWeightAttitude(Number(e.target.value))}
+                className="w-full min-h-[40px] px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[13px] font-bold text-slate-900 dark:text-white"
+              />
+            </div>
+            <div>
+              <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">
+                Trọng số Chuẩn từ khóa SOP (%)
+              </label>
+              <input
+                type="number"
+                min={0}
+                max={100}
+                value={weightSop}
+                onChange={(e) => setWeightSop(Number(e.target.value))}
+                className="w-full min-h-[40px] px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[13px] font-bold text-slate-900 dark:text-white"
+              />
+            </div>
+            <div>
+              <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1 flex items-center gap-1">
+                <Sparkles className="w-3 h-3 text-amber-500" />
+                Trọng số Phản xạ &lt; 3s (%)
+              </label>
+              <input
+                type="number"
+                min={0}
+                max={100}
+                value={weightReflex}
+                onChange={(e) => setWeightReflex(Number(e.target.value))}
+                className="w-full min-h-[40px] px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[13px] font-bold text-slate-900 dark:text-white"
+              />
+            </div>
           </div>
         </div>
 
