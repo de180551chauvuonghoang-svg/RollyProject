@@ -1,19 +1,29 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { Suspense, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowLeft, Save, CheckCircle2, Sliders, Sparkles } from "lucide-react";
 import { ClientHeader } from "@/components/layout/client/ClientHeader";
 import { SelectDropdown } from "@/components/common/SelectDropdown";
 import { APP_ROUTES } from "@/constants/routes";
 
-export default function ClientEditScenarioPage() {
+function EditScenarioContent() {
   const router = useRouter();
-  const [title, setTitle] = useState("Bàn VIP Dị ứng nấm và Đổi món");
-  const [code, setCode] = useState("RP-09");
+  const searchParams = useSearchParams();
+  const isCreateMode = searchParams.get("mode") === "create";
+  const fromView = searchParams.get("from") === "view";
+  const backHref = fromView ? APP_ROUTES.CLIENT_SCENARIOS_VIEW : APP_ROUTES.CLIENT_SCENARIOS;
+  const backLabel = fromView ? "Quay lại Chi tiết kịch bản" : "Quay lại Danh sách Kịch bản";
+
+  const [title, setTitle] = useState(
+    isCreateMode ? "" : "Bàn VIP Dị ứng nấm và Đổi món"
+  );
+  const [code, setCode] = useState(isCreateMode ? "RP-NEW" : "RP-09");
   const [description, setDescription] = useState(
-    "Khách VIP hạng Diamond dùng bữa tối Tasting Menu cùng đối tác quốc tế, phát hiện món sốt có thành phần nấm Truffle dù đã ghi chú dị ứng từ đầu. Học viên cần bình tĩnh nhận trách nhiệm và đổi món an toàn."
+    isCreateMode
+      ? ""
+      : "Khách VIP hạng Diamond dùng bữa tối Tasting Menu cùng đối tác quốc tế, phát hiện món sốt có thành phần nấm Truffle dù đã ghi chú dị ứng từ đầu. Học viên cần bình tĩnh nhận trách nhiệm và đổi món an toàn."
   );
   const [persona, setPersona] = useState("arthur");
   const [duration, setDuration] = useState("08:00");
@@ -25,7 +35,9 @@ export default function ClientEditScenarioPage() {
   const [passingScore, setPassingScore] = useState(85);
   const [aiVoice, setAiVoice] = useState("male_deep");
   const [requiredKeywords, setRequiredKeywords] = useState(
-    "Xin lỗi chân thành, xác nhận dị ứng, liên hệ Bếp trưởng, đổi món thay thế an toàn"
+    isCreateMode
+      ? ""
+      : "Xin lỗi chân thành, xác nhận dị ứng, liên hệ Bếp trưởng, đổi món thay thế an toàn"
   );
   const [weightAttitude, setWeightAttitude] = useState(30);
   const [weightSop, setWeightSop] = useState(40);
@@ -36,21 +48,27 @@ export default function ClientEditScenarioPage() {
     e.preventDefault();
     setSaved(true);
     setTimeout(() => {
-      router.push(APP_ROUTES.CLIENT_SCENARIOS_VIEW);
+      router.push(backHref);
     }, 600);
   };
 
   return (
     <div className="space-y-6">
-      <ClientHeader breadcrumb="Chỉnh sửa Kịch bản" />
+      <ClientHeader
+        breadcrumb={
+          isCreateMode
+            ? "Kịch bản Role-play AI › Tạo kịch bản mới"
+            : "Kịch bản Role-play AI › Chỉnh sửa kịch bản"
+        }
+      />
 
       <div className="flex items-center justify-between">
         <Link
-          href={APP_ROUTES.CLIENT_SCENARIOS_VIEW}
+          href={backHref}
           className="inline-flex items-center gap-2 text-[13px] font-semibold text-slate-600 dark:text-slate-300 hover:text-amber-700 dark:hover:text-amber-400 transition"
         >
           <ArrowLeft className="w-4 h-4" />
-          <span>Hủy &amp; Quay lại Chi tiết kịch bản</span>
+          <span>{backLabel}</span>
         </Link>
       </div>
 
@@ -294,7 +312,7 @@ export default function ClientEditScenarioPage() {
 
         <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end gap-3">
           <Link
-            href={APP_ROUTES.CLIENT_SCENARIOS_VIEW}
+            href={backHref}
             className="min-h-[44px] px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-[13px] font-semibold text-slate-700 dark:text-slate-200 inline-flex items-center"
           >
             Hủy bỏ
@@ -304,10 +322,18 @@ export default function ClientEditScenarioPage() {
             className="min-h-[44px] px-6 py-2.5 rounded-xl text-[13px] font-bold bg-gradient-to-r from-amber-500 via-amber-600 to-amber-700 hover:from-amber-600 hover:to-amber-800 text-white dark:from-amber-400 dark:via-amber-500 dark:to-amber-600 dark:hover:from-amber-300 dark:hover:to-amber-500 dark:text-slate-950 inline-flex items-center gap-2 shadow-sm cursor-pointer"
           >
             <Save className="w-4 h-4" />
-            <span>Lưu cấu hình kịch bản</span>
+            <span>{isCreateMode ? "Tạo kịch bản mới" : "Lưu cấu hình kịch bản"}</span>
           </button>
         </div>
       </form>
     </div>
+  );
+}
+
+export default function ClientEditScenarioPage() {
+  return (
+    <Suspense fallback={null}>
+      <EditScenarioContent />
+    </Suspense>
   );
 }

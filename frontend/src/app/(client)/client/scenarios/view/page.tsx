@@ -9,19 +9,19 @@ import { APP_ROUTES } from "@/constants/routes";
 export default function ClientViewScenarioPage() {
   return (
     <div className="space-y-6">
-      <ClientHeader breadcrumb="Chi tiết Kịch bản" />
+      <ClientHeader breadcrumb="Kịch bản Role-play AI › Chi tiết kịch bản" />
 
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <Link
-          href={APP_ROUTES.CLIENT_SCENARIOS_DASHBOARD}
+          href={APP_ROUTES.CLIENT_SCENARIOS}
           className="inline-flex items-center gap-2 text-[13px] font-semibold text-slate-600 dark:text-slate-300 hover:text-amber-700 dark:hover:text-amber-400 transition"
         >
           <ArrowLeft className="w-4 h-4" />
-          <span>Quay lại Scenario Dashboard</span>
+          <span>Quay lại Danh sách Kịch bản</span>
         </Link>
 
         <Link
-          href={APP_ROUTES.CLIENT_SCENARIOS_EDIT}
+          href={`${APP_ROUTES.CLIENT_SCENARIOS_EDIT}?from=view`}
           className="min-h-[42px] px-4 py-2 rounded-xl text-[13px] font-bold bg-gradient-to-r from-amber-500 via-amber-600 to-amber-700 hover:from-amber-600 hover:to-amber-800 text-white dark:from-amber-400 dark:via-amber-500 dark:to-amber-600 dark:hover:from-amber-300 dark:hover:to-amber-500 dark:text-slate-950 inline-flex items-center gap-2 shadow-sm self-start sm:self-auto"
         >
           <Pencil className="w-4 h-4" />
