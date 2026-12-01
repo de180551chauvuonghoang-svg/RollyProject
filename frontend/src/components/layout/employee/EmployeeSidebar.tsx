@@ -4,12 +4,6 @@ import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { 
-  LayoutDashboard, 
-  BookOpen, 
-  Bot, 
-  History, 
-  UserCircle, 
-  Settings,
   X,
   ExternalLink
 } from "lucide-react";
@@ -20,16 +14,15 @@ import { RollyLogo } from "@/components/common/RollyLogo";
 interface NavItem {
   label: string;
   href: string;
-  icon: React.ComponentType<{ className?: string }>;
   badge?: string | number;
 }
 
 const navItems: NavItem[] = [
-  { label: "Học tập & Tài liệu", href: "/courses", icon: BookOpen },
-  { label: "Kịch bản Role-play", href: "/roleplay", icon: Bot, badge: 12 },
-  { label: "Lịch sử & Đánh giá", href: "/history", icon: History },
-  { label: "Hồ sơ cá nhân", href: "/profile", icon: UserCircle },
-  { label: "Cài đặt tài khoản", href: "/settings", icon: Settings },
+  { label: "Học tập & Tài liệu", href: "/courses" },
+  { label: "Kịch bản Role-play", href: "/roleplay", badge: 12 },
+  { label: "Lịch sử & Đánh giá", href: "/history" },
+  { label: "Hồ sơ cá nhân", href: "/profile" },
+  { label: "Cài đặt tài khoản", href: "/settings" },
 ];
 
 interface EmployeeSidebarProps {
@@ -89,7 +82,6 @@ export function EmployeeSidebar({ isOpen, onClose }: EmployeeSidebarProps) {
           {/* Nav Items */}
           <nav className="space-y-1">
             {navItems.map((item) => {
-              const Icon = item.icon;
               const isActive = pathname.startsWith(item.href) || (item.href === "/courses" && pathname === "/");
               return (
                 <Link
@@ -103,10 +95,7 @@ export function EmployeeSidebar({ isOpen, onClose }: EmployeeSidebarProps) {
                       : "text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/60 hover:text-slate-900 dark:hover:text-white"
                   )}
                 >
-                  <div className="flex items-center gap-3">
-                    <Icon className={cn("w-4 h-4 shrink-0", isActive ? "text-blue-600 dark:text-blue-400" : "text-slate-400 dark:text-slate-500")} />
-                    <span>{item.label}</span>
-                  </div>
+                  <span>{item.label}</span>
                   {item.badge && (
                     <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300">
                       {item.badge}

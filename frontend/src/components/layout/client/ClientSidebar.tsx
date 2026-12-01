@@ -4,12 +4,6 @@ import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  LayoutDashboard,
-  Users,
-  FileText,
-  Bot,
-  BarChart3,
-  Settings,
   X,
   ExternalLink
 } from "lucide-react";
@@ -20,17 +14,16 @@ import { RollyLogo } from "@/components/common/RollyLogo";
 interface NavItem {
   label: string;
   href: string;
-  icon: React.ComponentType<{ className?: string }>;
   badge?: string | number;
 }
 
 const clientNavItems: NavItem[] = [
-  { label: "Tổng quan chi nhánh", href: APP_ROUTES.CLIENT_DASHBOARD, icon: LayoutDashboard },
-  { label: "Quản lý nhân sự", href: APP_ROUTES.CLIENT_EMPLOYEES, icon: Users, badge: 24 },
-  { label: "Kho SOP nhà hàng", href: APP_ROUTES.CLIENT_SOP, icon: FileText, badge: 18 },
-  { label: "Kịch bản Role-play AI", href: APP_ROUTES.CLIENT_SCENARIOS, icon: Bot, badge: 16 },
-  { label: "Báo cáo & Phân tích", href: APP_ROUTES.CLIENT_REPORTS, icon: BarChart3 },
-  { label: "Cài đặt & Phân quyền", href: APP_ROUTES.CLIENT_SETTINGS, icon: Settings },
+  { label: "Tổng quan chi nhánh", href: APP_ROUTES.CLIENT_DASHBOARD },
+  { label: "Quản lý nhân sự", href: APP_ROUTES.CLIENT_EMPLOYEES, badge: 24 },
+  { label: "Kho SOP nhà hàng", href: APP_ROUTES.CLIENT_SOP, badge: 18 },
+  { label: "Kịch bản Role-play AI", href: APP_ROUTES.CLIENT_SCENARIOS, badge: 16 },
+  { label: "Báo cáo & Phân tích", href: APP_ROUTES.CLIENT_REPORTS },
+  { label: "Cài đặt & Phân quyền", href: APP_ROUTES.CLIENT_SETTINGS },
 ];
 
 interface ClientSidebarProps {
@@ -90,7 +83,6 @@ export function ClientSidebar({ isOpen, onClose }: ClientSidebarProps) {
           {/* Nav Items */}
           <nav className="space-y-1">
             {clientNavItems.map((item) => {
-              const Icon = item.icon;
               const isActive = pathname === item.href;
               return (
                 <Link
@@ -104,10 +96,7 @@ export function ClientSidebar({ isOpen, onClose }: ClientSidebarProps) {
                       : "text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/60 hover:text-slate-900 dark:hover:text-white"
                   )}
                 >
-                  <div className="flex items-center gap-3">
-                    <Icon className={cn("w-4 h-4 shrink-0", isActive ? "text-blue-600 dark:text-blue-400" : "text-slate-400 dark:text-slate-500")} />
-                    <span>{item.label}</span>
-                  </div>
+                  <span>{item.label}</span>
                   {item.badge && (
                     <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300">
                       {item.badge}
