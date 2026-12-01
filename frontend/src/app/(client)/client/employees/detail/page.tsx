@@ -127,13 +127,23 @@ const sessionHistory: SessionEvaluation[] = [
 
 const employeeProfiles: Record<
   string,
-  { initials: string; name: string; code: string; role: string; level: string; avgScore: string }
+  { initials: string; name: string; code: string; role: string; branch: string; level: string; avgScore: string }
 > = {
+  tram: {
+    initials: "BT",
+    name: "Lê Bảo Trâm",
+    code: "EMP-2024-089",
+    role: "Sommelier Apprentice",
+    branch: "The Landmark Q.1",
+    level: "Palace Standard Level 2",
+    avgScore: "85.0",
+  },
   long: {
     initials: "HL",
     name: "Nguyễn Hoàng Long",
     code: "EMP-2024-012",
     role: "Head Sommelier",
+    branch: "The Landmark Q.1",
     level: "Palace Standard Level 2",
     avgScore: "84.2",
   },
@@ -142,6 +152,7 @@ const employeeProfiles: Record<
     name: "Trần Mai Anh",
     code: "EMP-2024-015",
     role: "Captain (Trưởng ca)",
+    branch: "The Landmark Q.1",
     level: "Palace Standard Level 2",
     avgScore: "82.0",
   },
@@ -150,14 +161,34 @@ const employeeProfiles: Record<
     name: "Lê Quốc Bảo",
     code: "EMP-2024-023",
     role: "Bartender Specialist",
+    branch: "Bistro Trung tâm",
     level: "Palace Standard Level 1",
     avgScore: "76.5",
+  },
+  linh: {
+    initials: "TL",
+    name: "Phạm Thùy Linh",
+    code: "EMP-2024-031",
+    role: "Hostess Trưởng",
+    branch: "The Landmark Q.1",
+    level: "Palace Standard Level 2",
+    avgScore: "93.0",
+  },
+  duc: {
+    initials: "MĐ",
+    name: "Võ Minh Đức",
+    code: "EMP-2024-044",
+    role: "Food Runner",
+    branch: "Grand Heritage Lounge",
+    level: "Palace Standard Level 1",
+    avgScore: "74.5",
   },
   default: {
     initials: "BT",
     name: "Lê Bảo Trâm",
     code: "EMP-2024-089",
     role: "Trainee Waitstaff / Sommelier Apprentice",
+    branch: "The Landmark Dining Lounge (Chi nhánh Q.1)",
     level: "Palace Standard Level 2",
     avgScore: "85.0",
   },
@@ -166,7 +197,22 @@ const employeeProfiles: Record<
 function ClientEmployeeDetailContent() {
   const searchParams = useSearchParams();
   const empId = searchParams.get("id") || "default";
+  const fromParam = searchParams.get("from");
   const profile = employeeProfiles[empId] || employeeProfiles.default;
+
+  const backHref =
+    fromParam === "dashboard"
+      ? APP_ROUTES.CLIENT_DASHBOARD
+      : fromParam === "all"
+      ? APP_ROUTES.CLIENT_EMPLOYEES_ALL
+      : APP_ROUTES.CLIENT_EMPLOYEES;
+
+  const backLabel =
+    fromParam === "dashboard"
+      ? "Quay lại Tổng quan chi nhánh"
+      : fromParam === "all"
+      ? "Quay lại Danh bạ nhân sự"
+      : "Quay lại Quản lý nhân sự";
 
   const containerRef = useRef<HTMLDivElement>(null);
   const feedbackInputRef = useRef<HTMLTextAreaElement>(null);
@@ -217,11 +263,11 @@ function ClientEmployeeDetailContent() {
 
       <div className="gsap-emp-detail flex items-center justify-between">
         <Link
-          href={APP_ROUTES.CLIENT_EMPLOYEES}
+          href={backHref}
           className="inline-flex items-center gap-2 text-[13px] font-semibold text-slate-600 dark:text-slate-300 hover:text-amber-700 dark:hover:text-amber-400 transition"
         >
           <ArrowLeft className="w-4 h-4" />
-          <span>Quay lại Danh sách nhân sự</span>
+          <span>{backLabel}</span>
         </Link>
       </div>
 

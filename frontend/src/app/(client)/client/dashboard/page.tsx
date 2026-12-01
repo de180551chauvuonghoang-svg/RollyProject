@@ -140,7 +140,7 @@ export function ClientDashboardPage() {
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                 <tr
-                  onClick={() => router.push(`${APP_ROUTES.CLIENT_EMPLOYEES_DETAIL}?id=long`)}
+                  onClick={() => router.push(`${APP_ROUTES.CLIENT_EMPLOYEES_DETAIL}?id=long&from=dashboard`)}
                   className="hover:bg-white dark:hover:bg-slate-800/60 transition cursor-pointer group"
                 >
                   <td className="py-3 px-3 font-semibold text-slate-900 dark:text-white group-hover:text-amber-700 dark:group-hover:text-amber-400 flex items-center gap-2 transition">
@@ -158,7 +158,7 @@ export function ClientDashboardPage() {
                 </tr>
 
                 <tr
-                  onClick={() => router.push(`${APP_ROUTES.CLIENT_EMPLOYEES_DETAIL}?id=anh`)}
+                  onClick={() => router.push(`${APP_ROUTES.CLIENT_EMPLOYEES_DETAIL}?id=anh&from=dashboard`)}
                   className="hover:bg-white dark:hover:bg-slate-800/60 transition cursor-pointer group"
                 >
                   <td className="py-3 px-3 font-semibold text-slate-900 dark:text-white group-hover:text-amber-700 dark:group-hover:text-amber-400 flex items-center gap-2 transition">
@@ -176,7 +176,7 @@ export function ClientDashboardPage() {
                 </tr>
 
                 <tr
-                  onClick={() => router.push(`${APP_ROUTES.CLIENT_EMPLOYEES_DETAIL}?id=bao`)}
+                  onClick={() => router.push(`${APP_ROUTES.CLIENT_EMPLOYEES_DETAIL}?id=bao&from=dashboard`)}
                   className="hover:bg-white dark:hover:bg-slate-800/60 transition cursor-pointer group"
                 >
                   <td className="py-3 px-3 font-semibold text-slate-900 dark:text-white group-hover:text-amber-700 dark:group-hover:text-amber-400 flex items-center gap-2 transition">
