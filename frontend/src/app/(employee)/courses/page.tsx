@@ -116,12 +116,12 @@ export function CoursesPage() {
 
       {/* 1. Welcome & Stats Banner */}
       <section className="bg-[#f6f7f9] dark:bg-slate-900 rounded-2xl p-4 sm:p-6 lg:p-8 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-6 transition-colors">
-        <div className="max-w-xl min-w-0">
+        <div className="flex-1 min-w-0">
           <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-950/80 border border-amber-200 dark:border-amber-900 text-amber-700 dark:text-amber-300 text-[11px] font-semibold mb-2.5">
             <BookOpen className="w-3.5 h-3.5" />
             <span>Chương trình Đào tạo Tiêu chuẩn 2026</span>
           </div>
-          <h1 className="font-serif text-2xl sm:text-3xl lg:text-[32px] font-bold text-slate-900 dark:text-white tracking-tight mb-2">
+          <h1 className="font-serif text-xl sm:text-2xl xl:text-[28px] font-bold text-slate-900 dark:text-white tracking-tight mb-2 xl:whitespace-nowrap">
             Xin chào, Sommelier Nguyễn Hoàng Long
           </h1>
           <p className="text-slate-600 dark:text-slate-300 text-[13px] sm:text-[14px] leading-relaxed mb-4">
