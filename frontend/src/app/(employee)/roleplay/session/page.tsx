@@ -354,9 +354,9 @@ export default function RoleplaySessionPage() {
         </form>
 
         <div className="flex flex-col sm:flex-row items-center justify-between md:justify-end gap-3.5">
-          <div className="w-[310px] h-[104px] rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 shrink-0 shadow-xs">
+          <div className="w-[228px] h-[54px] shrink-0">
             <LiquidVoice
-              theme="dark"
+              theme="light"
               fill
               onSend={handleVoiceSend}
               onCancel={() => setIsRecording(false)}
