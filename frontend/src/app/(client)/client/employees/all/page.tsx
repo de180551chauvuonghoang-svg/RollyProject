@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Search, ChevronRight, Download } from "lucide-react";
 import { ClientHeader } from "@/components/layout/client/ClientHeader";
+import { SelectDropdown } from "@/components/common/SelectDropdown";
 import { APP_ROUTES } from "@/constants/routes";
 
 const allEmployees = [
@@ -69,16 +70,18 @@ export default function ClientAllEmployeesPage() {
           />
         </div>
 
-        <select
+        <SelectDropdown
           value={branchFilter}
-          onChange={(e) => setBranchFilter(e.target.value)}
-          className="min-h-[42px] px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[13px] font-medium text-slate-700 dark:text-slate-200 focus:outline-none focus:border-amber-500 cursor-pointer"
-        >
-          <option value="all">Tất cả chi nhánh</option>
-          <option value="The Landmark Q.1">The Landmark Q.1</option>
-          <option value="Bistro Trung tâm">Bistro Trung tâm</option>
-          <option value="Grand Heritage Lounge">Grand Heritage Lounge</option>
-        </select>
+          onChange={setBranchFilter}
+          ariaLabel="Lọc theo chi nhánh"
+          className="w-full sm:w-56"
+          options={[
+            { value: "all", label: "Tất cả chi nhánh" },
+            { value: "The Landmark Q.1", label: "The Landmark Q.1" },
+            { value: "Bistro Trung tâm", label: "Bistro Trung tâm" },
+            { value: "Grand Heritage Lounge", label: "Grand Heritage Lounge" },
+          ]}
+        />
       </div>
 
       {/* Full Roster Table */}

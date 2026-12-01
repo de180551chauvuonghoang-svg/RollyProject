@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Plus, Search, Eye, Pencil, Trash2, Download, Clock } from "lucide-react";
 import { ClientHeader } from "@/components/layout/client/ClientHeader";
 import { SpotlightCard } from "@/components/reactbits/SpotlightCard";
+import { SelectDropdown } from "@/components/common/SelectDropdown";
 import { APP_ROUTES } from "@/constants/routes";
 
 interface ScenarioRow {
@@ -137,16 +138,18 @@ export default function ClientScenariosDashboardPage() {
           />
         </div>
 
-        <select
+        <SelectDropdown
           value={categoryFilter}
-          onChange={(e) => setCategoryFilter(e.target.value)}
-          className="min-h-[42px] px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[13px] font-medium text-slate-700 dark:text-slate-200 focus:outline-none focus:border-amber-500 cursor-pointer"
-        >
-          <option value="all">Tất cả danh mục</option>
-          <option value="Fine Dining VIP">Fine Dining VIP</option>
-          <option value="Sommelier Service">Sommelier Service</option>
-          <option value="Upsell & Pairing">Upsell &amp; Pairing</option>
-        </select>
+          onChange={setCategoryFilter}
+          ariaLabel="Lọc theo danh mục"
+          className="w-full sm:w-52"
+          options={[
+            { value: "all", label: "Tất cả danh mục" },
+            { value: "Fine Dining VIP", label: "Fine Dining VIP" },
+            { value: "Sommelier Service", label: "Sommelier Service" },
+            { value: "Upsell & Pairing", label: "Upsell & Pairing" },
+          ]}
+        />
       </div>
 
       {/* Scenarios Table */}
