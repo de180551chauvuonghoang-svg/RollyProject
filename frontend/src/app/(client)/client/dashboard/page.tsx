@@ -17,6 +17,42 @@ import {
 import { ClientHeader } from "@/components/layout/client/ClientHeader";
 import { APP_ROUTES } from "@/constants/routes";
 
+const leaderboardData = [
+  {
+    id: "long",
+    rank: 1,
+    name: "Nguyễn Hoàng Long",
+    role: "Head Sommelier",
+    progress: "78%",
+    score: "84.2/100",
+    status: "Xuất sắc",
+    badgeClass:
+      "bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-900",
+  },
+  {
+    id: "anh",
+    rank: 2,
+    name: "Trần Mai Anh",
+    role: "Captain (Trưởng ca)",
+    progress: "85%",
+    score: "82.0/100",
+    status: "Đạt chuẩn",
+    badgeClass:
+      "bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-900",
+  },
+  {
+    id: "bao",
+    rank: 3,
+    name: "Lê Quốc Bảo",
+    role: "Bartender Specialist",
+    progress: "62%",
+    score: "76.5/100",
+    status: "Đang học",
+    badgeClass:
+      "bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-900",
+  },
+];
+
 export function ClientDashboardPage() {
   const router = useRouter();
   return (
@@ -109,7 +145,7 @@ export function ClientDashboardPage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
         {/* Left 2 Cols: Leaderboard */}
         <div className="lg:col-span-2 bg-[#f6f7f9] dark:bg-slate-900 rounded-2xl p-4 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-xs transition-colors">
-          <div className="flex items-center justify-between mb-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
             <div>
               <h3 className="font-sans font-bold text-lg text-slate-900 dark:text-white">
                 Bảng Xếp Hạng Năng Lực Học Viên
@@ -120,14 +156,64 @@ export function ClientDashboardPage() {
             </div>
             <Link
               href={APP_ROUTES.CLIENT_EMPLOYEES}
-              className="text-[12.5px] font-semibold text-amber-600 dark:text-amber-400 hover:underline flex items-center gap-1"
+              className="text-[12.5px] font-semibold text-amber-600 dark:text-amber-400 hover:underline inline-flex items-center gap-1 whitespace-nowrap shrink-0 self-start sm:self-auto"
             >
               <span>Xem tất cả 24 nhân sự</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </Link>
           </div>
 
-          <div className="overflow-x-auto">
+          {/* Mobile Cards View */}
+          <div className="sm:hidden space-y-3">
+            {leaderboardData.map((emp) => (
+              <div
+                key={emp.id}
+                onClick={() =>
+                  router.push(`${APP_ROUTES.CLIENT_EMPLOYEES_DETAIL}?id=${emp.id}&from=dashboard`)
+                }
+                className="p-3.5 rounded-xl bg-white dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 space-y-2.5 cursor-pointer active:scale-[0.99] transition"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <span
+                      className={`w-6 h-6 rounded-full font-bold text-[11px] flex items-center justify-center shrink-0 ${
+                        emp.rank === 1
+                          ? "bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-300"
+                          : "bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300"
+                      }`}
+                    >
+                      {emp.rank}
+                    </span>
+                    <div className="min-w-0">
+                      <div className="font-bold text-[13.5px] text-slate-900 dark:text-white truncate">
+                        {emp.name}
+                      </div>
+                      <div className="text-[12px] text-slate-500 dark:text-slate-400 truncate">
+                        {emp.role}
+                      </div>
+                    </div>
+                  </div>
+                  <span
+                    className={`inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold border whitespace-nowrap shrink-0 ${emp.badgeClass}`}
+                  >
+                    {emp.status}
+                  </span>
+                </div>
+
+                <div className="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-700/60 text-[12px]">
+                  <span className="text-slate-500 dark:text-slate-400">
+                    Tiến độ: <strong className="text-slate-800 dark:text-slate-200">{emp.progress}</strong>
+                  </span>
+                  <span className="text-slate-500 dark:text-slate-400">
+                    Điểm TB: <strong className="text-slate-900 dark:text-white">{emp.score}</strong>
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Desktop / Tablet Table View */}
+          <div className="hidden sm:block overflow-x-auto">
             <table className="w-full text-left border-collapse text-[13px]">
               <thead>
                 <tr className="border-b border-slate-100 dark:border-slate-800 text-[10.5px] font-bold tracking-wider uppercase text-slate-400 dark:text-slate-500">
@@ -139,59 +225,44 @@ export function ClientDashboardPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
-                <tr
-                  onClick={() => router.push(`${APP_ROUTES.CLIENT_EMPLOYEES_DETAIL}?id=long&from=dashboard`)}
-                  className="hover:bg-white dark:hover:bg-slate-800/60 transition cursor-pointer group"
-                >
-                  <td className="py-3 px-3 font-semibold text-slate-900 dark:text-white group-hover:text-amber-700 dark:group-hover:text-amber-400 flex items-center gap-2 transition">
-                    <span className="w-6 h-6 rounded-full bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-300 font-bold text-[11px] flex items-center justify-center">1</span>
-                    <span>Nguyễn Hoàng Long</span>
-                  </td>
-                  <td className="py-3 px-3 text-slate-600 dark:text-slate-300">Head Sommelier</td>
-                  <td className="py-3 px-3 text-center font-medium text-slate-700 dark:text-slate-300">78%</td>
-                  <td className="py-3 px-3 text-center font-bold text-slate-900 dark:text-white">84.2/100</td>
-                  <td className="py-3 px-3 text-right">
-                    <span className="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-900">
-                      Xuất sắc
-                    </span>
-                  </td>
-                </tr>
-
-                <tr
-                  onClick={() => router.push(`${APP_ROUTES.CLIENT_EMPLOYEES_DETAIL}?id=anh&from=dashboard`)}
-                  className="hover:bg-white dark:hover:bg-slate-800/60 transition cursor-pointer group"
-                >
-                  <td className="py-3 px-3 font-semibold text-slate-900 dark:text-white group-hover:text-amber-700 dark:group-hover:text-amber-400 flex items-center gap-2 transition">
-                    <span className="w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold text-[11px] flex items-center justify-center">2</span>
-                    <span>Trần Mai Anh</span>
-                  </td>
-                  <td className="py-3 px-3 text-slate-600 dark:text-slate-300">Captain (Trưởng ca)</td>
-                  <td className="py-3 px-3 text-center font-medium text-slate-700 dark:text-slate-300">85%</td>
-                  <td className="py-3 px-3 text-center font-bold text-slate-900 dark:text-white">82.0/100</td>
-                  <td className="py-3 px-3 text-right">
-                    <span className="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-900">
-                      Đạt chuẩn
-                    </span>
-                  </td>
-                </tr>
-
-                <tr
-                  onClick={() => router.push(`${APP_ROUTES.CLIENT_EMPLOYEES_DETAIL}?id=bao&from=dashboard`)}
-                  className="hover:bg-white dark:hover:bg-slate-800/60 transition cursor-pointer group"
-                >
-                  <td className="py-3 px-3 font-semibold text-slate-900 dark:text-white group-hover:text-amber-700 dark:group-hover:text-amber-400 flex items-center gap-2 transition">
-                    <span className="w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold text-[11px] flex items-center justify-center">3</span>
-                    <span>Lê Quốc Bảo</span>
-                  </td>
-                  <td className="py-3 px-3 text-slate-600 dark:text-slate-300">Bartender Specialist</td>
-                  <td className="py-3 px-3 text-center font-medium text-slate-700 dark:text-slate-300">62%</td>
-                  <td className="py-3 px-3 text-center font-bold text-slate-900 dark:text-white">76.5/100</td>
-                  <td className="py-3 px-3 text-right">
-                    <span className="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-900">
-                      Đang học
-                    </span>
-                  </td>
-                </tr>
+                {leaderboardData.map((emp) => (
+                  <tr
+                    key={emp.id}
+                    onClick={() =>
+                      router.push(`${APP_ROUTES.CLIENT_EMPLOYEES_DETAIL}?id=${emp.id}&from=dashboard`)
+                    }
+                    className="hover:bg-white dark:hover:bg-slate-800/60 transition cursor-pointer group"
+                  >
+                    <td className="py-3 px-3 font-semibold text-slate-900 dark:text-white group-hover:text-amber-700 dark:group-hover:text-amber-400 flex items-center gap-2 transition whitespace-nowrap">
+                      <span
+                        className={`w-6 h-6 rounded-full font-bold text-[11px] flex items-center justify-center shrink-0 ${
+                          emp.rank === 1
+                            ? "bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-300"
+                            : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"
+                        }`}
+                      >
+                        {emp.rank}
+                      </span>
+                      <span>{emp.name}</span>
+                    </td>
+                    <td className="py-3 px-3 text-slate-600 dark:text-slate-300 whitespace-nowrap">
+                      {emp.role}
+                    </td>
+                    <td className="py-3 px-3 text-center font-medium text-slate-700 dark:text-slate-300">
+                      {emp.progress}
+                    </td>
+                    <td className="py-3 px-3 text-center font-bold text-slate-900 dark:text-white">
+                      {emp.score}
+                    </td>
+                    <td className="py-3 px-3 text-right">
+                      <span
+                        className={`inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold border whitespace-nowrap ${emp.badgeClass}`}
+                      >
+                        {emp.status}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>
