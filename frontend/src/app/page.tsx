@@ -462,7 +462,7 @@ export default function GuestHomePage() {
       <section id="workflow" className="py-16 sm:py-24 bg-[#e3e7ee] dark:bg-slate-900/40 border-t border-slate-300/70 dark:border-slate-800 transition-colors">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-14">
-            <span className="text-[11px] font-bold tracking-wider uppercase text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/80 px-3 py-1 rounded-full border border-blue-200 dark:border-blue-900/60">
+            <span className="text-[11px] font-bold tracking-wider uppercase text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/60 px-3 py-1 rounded-full border border-amber-200 dark:border-amber-800/60">
               LỘ TRÌNH ĐÀO TẠO
             </span>
             <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mt-3 mb-4">
@@ -476,8 +476,8 @@ export default function GuestHomePage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
             {/* Step 1 */}
             <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-xs relative">
-              <span className="text-5xl font-black text-blue-100 dark:text-slate-800 absolute top-4 right-4 select-none">01</span>
-              <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/80 text-blue-600 dark:text-blue-400 font-bold flex items-center justify-center mb-4">
+              <span className="text-5xl font-black text-amber-100 dark:text-slate-800 absolute top-4 right-4 select-none">01</span>
+              <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-400 border border-amber-200/70 dark:border-amber-800/50 font-bold flex items-center justify-center mb-4">
                 1
               </div>
               <h4 className="font-bold text-base text-slate-900 dark:text-white mb-2">Học lý thuyết &amp; SOP</h4>
@@ -488,8 +488,8 @@ export default function GuestHomePage() {
 
             {/* Step 2 */}
             <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-xs relative">
-              <span className="text-5xl font-black text-blue-100 dark:text-slate-800 absolute top-4 right-4 select-none">02</span>
-              <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/80 text-blue-600 dark:text-blue-400 font-bold flex items-center justify-center mb-4">
+              <span className="text-5xl font-black text-amber-100 dark:text-slate-800 absolute top-4 right-4 select-none">02</span>
+              <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-400 border border-amber-200/70 dark:border-amber-800/50 font-bold flex items-center justify-center mb-4">
                 2
               </div>
               <h4 className="font-bold text-base text-slate-900 dark:text-white mb-2">Thực chiến với AI Voice</h4>
@@ -500,8 +500,8 @@ export default function GuestHomePage() {
 
             {/* Step 3 */}
             <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-xs relative">
-              <span className="text-5xl font-black text-blue-100 dark:text-slate-800 absolute top-4 right-4 select-none">03</span>
-              <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/80 text-blue-600 dark:text-blue-400 font-bold flex items-center justify-center mb-4">
+              <span className="text-5xl font-black text-amber-100 dark:text-slate-800 absolute top-4 right-4 select-none">03</span>
+              <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-400 border border-amber-200/70 dark:border-amber-800/50 font-bold flex items-center justify-center mb-4">
                 3
               </div>
               <h4 className="font-bold text-base text-slate-900 dark:text-white mb-2">Nhận điểm &amp; Thăng cấp</h4>
