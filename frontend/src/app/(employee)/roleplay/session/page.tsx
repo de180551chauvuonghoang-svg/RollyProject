@@ -186,23 +186,6 @@ export default function RoleplaySessionPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-3 shrink-0">
-          <button
-            type="button"
-            onClick={() => setIsRecording(!isRecording)}
-            className={`px-3 py-1.5 rounded-full text-[11.5px] font-semibold border flex items-center gap-1.5 transition cursor-pointer ${
-              isRecording
-                ? "bg-red-50 dark:bg-red-950/50 text-red-600 dark:text-red-400 border-red-200 dark:border-red-800/70"
-                : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700"
-            }`}
-          >
-            <span
-              className={`w-1.5 h-1.5 rounded-full ${
-                isRecording ? "bg-red-500" : "bg-slate-400"
-              }`}
-            />
-            {isRecording ? "Đang ghi âm" : "Đã tạm dừng"}
-          </button>
-
           <div className="px-3.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[12.5px] font-medium text-slate-600 dark:text-slate-300 tabular-nums">
             <span className="font-bold text-slate-900 dark:text-white">
               {formatTime(secondsElapsed)}
@@ -336,7 +319,7 @@ export default function RoleplaySessionPage() {
 
       {/* Bottom Action Bar */}
       <div className="gsap-session-card bg-[#f6f7f9] dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-3.5 sm:px-5 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 shadow-2xs">
-        <form onSubmit={handleSend} className="flex-1 flex items-center gap-2 max-w-xl">
+        <form onSubmit={handleSend} className="flex-1 flex items-center gap-2 max-w-md">
           <input
             type="text"
             value={inputText}
@@ -353,8 +336,8 @@ export default function RoleplaySessionPage() {
           </button>
         </form>
 
-        <div className="flex flex-col sm:flex-row items-center justify-between md:justify-end gap-3.5">
-          <div className="w-[172px] h-[48px] shrink-0">
+        <div className="flex flex-col sm:flex-row items-center justify-between md:justify-end gap-4 shrink-0">
+          <div className="w-[176px] h-[48px] shrink-0">
             <LiquidVoice
               theme="light"
               fill
