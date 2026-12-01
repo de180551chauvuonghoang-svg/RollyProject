@@ -106,11 +106,11 @@ function CourseLessonDetailContent() {
       {/* Hero Media / Document Banner */}
       <div className="gsap-lesson-el bg-[#f6f7f9] dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-2xs grid grid-cols-1 lg:grid-cols-12">
         {/* Left: Cover / Interactive Video Player */}
-        <div className="lg:col-span-5 relative min-h-[220px] lg:min-h-[260px] bg-slate-900 overflow-hidden">
+        <div className="lg:col-span-5 relative h-52 sm:h-60 lg:h-auto lg:min-h-[240px] bg-slate-900 overflow-hidden">
           <img
             src={course.imageUrl}
             alt={course.title}
-            className="w-full h-full object-cover opacity-80"
+            className="absolute inset-0 w-full h-full object-cover opacity-80"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/35 to-transparent" />
 
