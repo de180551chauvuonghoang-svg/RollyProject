@@ -54,10 +54,10 @@ export default function GuestHomePage() {
   const isDark = mounted && resolvedTheme === "dark";
 
   return (
-    <div className="min-h-screen bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col justify-between selection:bg-blue-100 dark:selection:bg-blue-900 selection:text-blue-700 dark:selection:text-blue-200 transition-colors duration-200">
+    <div className="min-h-screen bg-[#eaedf2] dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col justify-between selection:bg-amber-100 dark:selection:bg-amber-900 selection:text-amber-800 dark:selection:text-amber-200 transition-colors duration-200">
       
       {/* 1. TOP NAVBAR */}
-      <header className="sticky top-0 z-50 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors">
+      <header className="sticky top-0 z-50 bg-[#eaedf2]/90 dark:bg-slate-950/90 backdrop-blur-md border-b border-slate-300/60 dark:border-slate-800 transition-colors">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-2">
           {/* Logo */}
           <RollyLogo href="/" size="md" subtitle="Nền tảng Đào tạo F&B bằng AI" />
@@ -144,9 +144,9 @@ export default function GuestHomePage() {
       </header>
 
       {/* 2. HERO SECTION */}
-      <section className="relative pt-12 pb-20 lg:pt-20 lg:pb-28 overflow-hidden bg-gradient-to-b from-blue-50/50 via-white to-white dark:from-slate-900/60 dark:via-slate-950 dark:to-slate-950 transition-colors">
+      <section className="relative pt-12 pb-20 lg:pt-20 lg:pb-28 overflow-hidden bg-gradient-to-b from-[#e1e5ec] via-[#eaedf2] to-[#eaedf2] dark:from-slate-900/60 dark:via-slate-950 dark:to-slate-950 transition-colors">
         {/* Subtle Background Glow */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 bg-gradient-to-b from-blue-100/40 via-blue-50/20 to-transparent dark:from-blue-600/10 dark:via-blue-900/5 dark:to-transparent blur-3xl pointer-events-none -z-10" />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 bg-gradient-to-b from-amber-100/20 via-slate-300/15 to-transparent dark:from-amber-500/5 dark:via-slate-900/5 dark:to-transparent blur-3xl pointer-events-none -z-10" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
@@ -178,7 +178,7 @@ export default function GuestHomePage() {
           </div>
 
           {/* Classic Simple LMS Preview Card */}
-          <div className="gsap-hero-mockup max-w-4xl mx-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-lg dark:shadow-slate-950/50 overflow-hidden transition-colors">
+          <div className="gsap-hero-mockup max-w-4xl mx-auto rounded-xl border border-slate-300/80 dark:border-slate-800 bg-[#f6f7f9] dark:bg-slate-900 shadow-lg dark:shadow-slate-950/50 overflow-hidden transition-colors">
             {/* Classic LMS Course Header Bar */}
             <div className="bg-slate-100 dark:bg-slate-800/90 px-4 sm:px-6 py-3 border-b border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div className="min-w-0">
@@ -308,7 +308,7 @@ export default function GuestHomePage() {
       </section>
 
       {/* 3. SECTION: ROLLY LÀ GÌ? */}
-      <section id="about" className="py-16 sm:py-24 bg-slate-50 dark:bg-slate-900/40 border-y border-slate-200 dark:border-slate-800 transition-colors">
+      <section id="about" className="py-16 sm:py-24 bg-[#e3e7ee] dark:bg-slate-900/40 border-y border-slate-300/70 dark:border-slate-800 transition-colors">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
             <div>
@@ -395,7 +395,7 @@ export default function GuestHomePage() {
       </section>
 
       {/* 4. SECTION: TÍNH NĂNG CỐT LÕI (WHAT ROLLY DOES) */}
-      <section id="features" className="py-16 sm:py-24 bg-white dark:bg-slate-950 transition-colors">
+      <section id="features" className="py-16 sm:py-24 bg-[#eaedf2] dark:bg-slate-950 transition-colors">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-14">
             <p className="text-[11px] font-bold tracking-[0.16em] uppercase text-amber-700 dark:text-amber-400 mb-2">
@@ -459,7 +459,7 @@ export default function GuestHomePage() {
       </section>
 
       {/* 5. SECTION: QUY TRÌNH 3 BƯỚC HOẠT ĐỘNG */}
-      <section id="workflow" className="py-16 sm:py-24 bg-slate-50 dark:bg-slate-900/40 border-t border-slate-200 dark:border-slate-800 transition-colors">
+      <section id="workflow" className="py-16 sm:py-24 bg-[#e3e7ee] dark:bg-slate-900/40 border-t border-slate-300/70 dark:border-slate-800 transition-colors">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-14">
             <span className="text-[11px] font-bold tracking-wider uppercase text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/80 px-3 py-1 rounded-full border border-blue-200 dark:border-blue-900/60">
@@ -514,7 +514,7 @@ export default function GuestHomePage() {
       </section>
 
       {/* 6. SECTION: HAI CỔNG RIÊNG BIỆT (DUAL-PORTAL) */}
-      <section id="dual-portal" className="py-16 sm:py-24 bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 transition-colors">
+      <section id="dual-portal" className="py-16 sm:py-24 bg-[#eaedf2] dark:bg-slate-950 border-t border-slate-300/70 dark:border-slate-800 transition-colors">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-14">
             <p className="text-[11px] font-bold tracking-[0.16em] uppercase text-amber-700 dark:text-amber-400 mb-2">

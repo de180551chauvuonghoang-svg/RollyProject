@@ -8,7 +8,7 @@ export default function AuthLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="min-h-screen flex flex-col justify-between bg-slate-50 dark:bg-slate-950 transition-colors relative overflow-hidden">
+    <div className="min-h-screen flex flex-col justify-between bg-[#e9ecf1] dark:bg-slate-950 transition-colors relative overflow-hidden">
       {/* Ambient Lighting Gradients */}
       <div 
         className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-gradient-to-b from-amber-500/15 via-blue-900/10 to-transparent blur-3xl pointer-events-none -z-10 dark:from-amber-500/12 dark:via-blue-950/20" 
@@ -27,7 +27,7 @@ export default function AuthLayout({
       
       <main className="w-full max-w-[500px] mx-auto px-4 sm:px-6 py-8 sm:py-12 my-auto flex items-center justify-center relative z-10">
         <div className="w-full rounded-3xl p-1 bg-gradient-to-b from-amber-100/60 via-slate-200/50 to-slate-100/20 dark:from-amber-500/20 dark:via-slate-800/40 dark:to-slate-900/20 shadow-2xl shadow-slate-950/40 backdrop-blur-2xl transition-all duration-300">
-          <div className="w-full rounded-[22px] overflow-hidden bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-white/60 dark:border-slate-800/80 transition-colors">
+          <div className="w-full rounded-[22px] overflow-hidden bg-[#f6f7f9]/95 dark:bg-slate-900/95 backdrop-blur-xl border border-white/60 dark:border-slate-800/80 transition-colors">
             {children}
           </div>
         </div>

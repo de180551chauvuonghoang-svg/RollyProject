@@ -9,7 +9,7 @@ function EmployeeLayoutContent({ children }: { children: React.ReactNode }) {
   const { isOpen, closeSidebar } = useSidebar();
 
   return (
-    <div className="min-h-screen flex bg-[#F8FAFC] dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors">
+    <div className="min-h-screen flex bg-[#e9ecf1] dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors">
       {/* Sidebar: Responsive drawer on mobile, fixed column on md+ */}
       <EmployeeSidebar isOpen={isOpen} onClose={closeSidebar} />
 

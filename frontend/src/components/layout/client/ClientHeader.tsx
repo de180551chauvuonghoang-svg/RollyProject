@@ -15,7 +15,7 @@ export function ClientHeader({ breadcrumb, onOpenSidebar }: ClientHeaderProps) {
   const handleOpen = onOpenSidebar || openSidebar;
 
   return (
-    <header className="h-16 px-4 sm:px-6 md:px-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl flex items-center justify-between shrink-0 shadow-xs transition-colors">
+    <header className="h-16 px-4 sm:px-6 md:px-8 bg-[#f5f7fa] dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl flex items-center justify-between shrink-0 shadow-xs transition-colors">
       {/* Left: Mobile Menu Toggle & Breadcrumb */}
       <div className="flex items-center gap-2 sm:gap-3 min-w-0">
         <button
