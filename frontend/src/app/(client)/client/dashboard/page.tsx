@@ -45,7 +45,7 @@ export function ClientDashboardPage() {
             href={APP_ROUTES.CLIENT_SOP}
             className="min-h-[42px] px-4 py-2 bg-gradient-to-r from-amber-500 via-amber-600 to-amber-700 hover:from-amber-600 hover:to-amber-800 text-white dark:from-amber-400 dark:via-amber-500 dark:to-amber-600 dark:hover:from-amber-300 dark:hover:to-amber-500 dark:text-slate-950 shadow-sm shadow-amber-600/15 border border-amber-600/30 dark:border-amber-300/40 font-bold rounded-xl text-[12.5px] flex items-center gap-1.5 shadow-sm transition"
           >
-            <span>+ Tải lên SOP mới</span>
+            <span>Tải lên SOP mới</span>
           </Link>
         </div>
       </div>

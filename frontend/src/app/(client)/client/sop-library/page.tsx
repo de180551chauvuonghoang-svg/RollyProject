@@ -26,7 +26,7 @@ export function ClientSopLibraryPage() {
           className="min-h-[44px] px-4 py-2.5 bg-gradient-to-r from-amber-500 via-amber-600 to-amber-700 hover:from-amber-600 hover:to-amber-800 text-white dark:from-amber-400 dark:via-amber-500 dark:to-amber-600 dark:hover:from-amber-300 dark:hover:to-amber-500 dark:text-slate-950 shadow-sm shadow-amber-600/15 border border-amber-600/30 dark:border-amber-300/40 font-bold rounded-xl text-[13px] flex items-center gap-2 shadow-xs transition self-start sm:self-auto cursor-pointer"
         >
           <FileUp className="w-4 h-4" />
-          <span>+ Tải lên tài liệu SOP</span>
+          <span>Tải lên tài liệu SOP</span>
         </button>
       </div>
 
