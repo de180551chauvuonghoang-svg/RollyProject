@@ -557,7 +557,7 @@ export default function LiquidVoice({ theme = "light", fill = false, onSend, onC
       setStatus("Recording");
       show(mic, false, { duration: 0.16 });
       /* on a narrow screen the bar gives up a little width, never below what its controls need */
-      track(animate(W, Math.max(260, Math.min(SIZE.open[0], f.w - 24)), reduced ? { duration: 0 } : PILL));
+      track(animate(W, SIZE.open[0], reduced ? { duration: 0 } : PILL));
       track(animate(Hh, SIZE.open[1], reduced ? { duration: 0 } : PILL));
       animate(icoSend, { opacity: 1, rotate: 0, scale: 1 }, { duration: 0 });
       animate(icoStop, { opacity: 0, scale: 0.5 }, { duration: 0 });
