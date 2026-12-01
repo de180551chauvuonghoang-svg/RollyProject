@@ -17,87 +17,7 @@ import {
 import { EmployeeHeader } from "@/components/layout/employee/EmployeeHeader";
 import { SpotlightCard } from "@/components/reactbits/SpotlightCard";
 import { SelectDropdown } from "@/components/common/SelectDropdown";
-
-interface CourseItem {
-  id: string;
-  code: string;
-  title: string;
-  duration: string;
-  description: string;
-  type: "pdf" | "video";
-  status: "completed" | "in_progress" | "not_started";
-  progressPercent: number;
-  imageUrl: string;
-}
-
-const coursesData: CourseItem[] = [
-  {
-    id: "1",
-    code: "SOP-FNB-04",
-    title: "Quy trình Khai mở, Chiết vang Decanter & Kiểm soát Nhiệt độ phục vụ",
-    duration: "12 phút",
-    description: "Quy chuẩn chiết vang Bordeaux & Burgundy Grand Cru, kiểm tra lỗi nút bần...",
-    type: "pdf",
-    status: "completed",
-    progressPercent: 100,
-    imageUrl: "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=600&auto=format&fit=crop&q=80",
-  },
-  {
-    id: "2",
-    code: "SOP-FNB-01",
-    title: "Nghi thức Đón tiếp & Phục vụ Khách VVIP Trễ hẹn 30 Phút",
-    duration: "14 phút",
-    description: "Nghệ thuật xoa dịu tâm lý khách hàng cao cấp, quy chuẩn giữ bàn và phục vụ...",
-    type: "video",
-    status: "in_progress",
-    progressPercent: 60,
-    imageUrl: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&auto=format&fit=crop&q=80",
-  },
-  {
-    id: "3",
-    code: "SOP-FNB-06",
-    title: "Tư vấn Kết hợp Vang Trắng & Hải sản Sống Omakase Thượng hạng",
-    duration: "18 phút",
-    description: "Nguyên lý cân bằng độ chua (acidity), độ khoáng chất của Chablis Grand Cru...",
-    type: "pdf",
-    status: "completed",
-    progressPercent: 100,
-    imageUrl: "https://images.unsplash.com/photo-1563245372-f21724e3856d?w=600&auto=format&fit=crop&q=80",
-  },
-  {
-    id: "4",
-    code: "SOP-FNB-02",
-    title: "Quy chuẩn Xử lý Bàn Khách Dị ứng Thực phẩm & Đổi món Đột xuất",
-    duration: "10 phút",
-    description: "Quy trình đối chiếu 3 bước giữa Sommelier, Quản lý sảnh và Bếp trưởng...",
-    type: "pdf",
-    status: "in_progress",
-    progressPercent: 25,
-    imageUrl: "https://images.unsplash.com/photo-1578474846511-04ba529f0b88?w=600&auto=format&fit=crop&q=80",
-  },
-  {
-    id: "5",
-    code: "SOP-FNB-07",
-    title: "Nghệ thuật Gợi ý Menu Nâng cấp & Vintage Wine Pairing Không phô trương",
-    duration: "15 phút",
-    description: "Kỹ thuật storytelling về niên vụ rượu, nguồn gốc thịt bò Wagyu A5 và cách...",
-    type: "video",
-    status: "not_started",
-    progressPercent: 0,
-    imageUrl: "https://images.unsplash.com/photo-1544148103-0773bf10d330?w=600&auto=format&fit=crop&q=80",
-  },
-  {
-    id: "6",
-    code: "SOP-FNB-05",
-    title: "Xử lý Khách Say Rượu Gây Phiền Toái & Giữ vững Không gian Yên tĩnh",
-    duration: "12 phút",
-    description: "Phương pháp hạ giọng, tách khách lịch thiệp, bảo vệ danh tiếng nhà hàng mà...",
-    type: "pdf",
-    status: "not_started",
-    progressPercent: 0,
-    imageUrl: "https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?w=600&auto=format&fit=crop&q=80",
-  },
-];
+import { coursesData } from "@/constants/coursesData";
 
 export function CoursesPage() {
   const [searchTerm, setSearchTerm] = useState("");
@@ -259,7 +179,7 @@ export function CoursesPage() {
             {/* Bottom Actions */}
             <div className="p-4 sm:p-5 pt-0 grid grid-cols-2 gap-2.5">
               <Link
-                href={APP_ROUTES.EMPLOYEE_LESSON}
+                href={`${APP_ROUTES.EMPLOYEE_LESSON}?id=${course.id}`}
                 className="min-h-[42px] py-2 px-3 bg-[#f6f7f9] dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/80 border border-slate-200 dark:border-slate-700 rounded-xl text-[12.5px] font-semibold text-slate-700 dark:text-slate-200 flex items-center justify-center gap-1.5 transition cursor-pointer"
               >
                 {course.type === "video" ? <Play className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" /> : <FileText className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />}
