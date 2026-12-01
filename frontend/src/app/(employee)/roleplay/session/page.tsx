@@ -63,8 +63,51 @@ export default function RoleplaySessionPage() {
         stagger: 0.07,
         ease: "power2.out",
       });
+
+      gsap.to(".gsap-call-ring", {
+        scale: 1.28,
+        opacity: 0,
+        duration: 2.2,
+        repeat: -1,
+        ease: "sine.out",
+      });
+
+      gsap.to(".gsap-ambient-glow", {
+        scale: 1.12,
+        opacity: 0.16,
+        duration: 3.2,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut",
+      });
     },
     { scope: containerRef }
+  );
+
+  useGSAP(
+    () => {
+      if (isRecording) {
+        gsap.to(".gsap-voice-bar", {
+          scaleY: 1,
+          duration: 0.45,
+          stagger: {
+            each: 0.09,
+            from: "center",
+            repeat: -1,
+            yoyo: true,
+          },
+          ease: "sine.inOut",
+        });
+      } else {
+        gsap.killTweensOf(".gsap-voice-bar");
+        gsap.to(".gsap-voice-bar", {
+          scaleY: 0.22,
+          duration: 0.25,
+          ease: "power2.out",
+        });
+      }
+    },
+    { scope: containerRef, dependencies: [isRecording] }
   );
 
   useEffect(() => {
@@ -159,22 +202,31 @@ export default function RoleplaySessionPage() {
       {/* Main 2-Column Live Stage & Transcript */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         {/* Left: Clean Dark Live Call Stage */}
-        <div className="gsap-session-card lg:col-span-7 bg-[#0b1324] border border-slate-800 rounded-2xl p-5 flex flex-col justify-between min-h-[470px] shadow-lg">
+        <div className="gsap-session-card lg:col-span-7 relative bg-[#0b1324] border border-slate-800 rounded-2xl p-5 flex flex-col justify-between min-h-[470px] overflow-hidden shadow-lg">
+          {/* Subtle ambient breathing glow */}
+          <div className="gsap-ambient-glow pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 rounded-full bg-amber-500/10 blur-3xl" />
+
           {/* Top Call Status Row */}
-          <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="relative z-10 flex flex-wrap items-center justify-between gap-2">
             <span className="px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-slate-100 text-[12px] font-medium">
               Tâm lý khách: <strong className="text-white">Nghi ngại &amp; Khắt khe</strong>
             </span>
 
-            <span className="text-[12px] font-medium text-emerald-400">
-              ● Cuộc gọi đang kết nối
+            <span className="text-[12px] font-medium text-emerald-400 inline-flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              Cuộc gọi đang kết nối
             </span>
           </div>
 
           {/* Center Call Persona */}
-          <div className="flex flex-col items-center justify-center my-8 text-center">
-            <div className="w-20 h-20 rounded-full bg-slate-800/90 border border-amber-400/50 flex items-center justify-center shadow-md">
-              <span className="text-xl font-bold tracking-wider text-amber-300">JP</span>
+          <div className="relative z-10 flex flex-col items-center justify-center my-8 text-center">
+            <div className="relative flex items-center justify-center">
+              {isRecording && (
+                <span className="gsap-call-ring absolute w-20 h-20 rounded-full border border-amber-400/45" />
+              )}
+              <div className="w-20 h-20 rounded-full bg-slate-800/90 border border-amber-400/60 flex items-center justify-center shadow-md">
+                <span className="text-xl font-bold tracking-wider text-amber-300">JP</span>
+              </div>
             </div>
 
             <h2 className="mt-4 text-base font-bold text-white">
@@ -185,6 +237,19 @@ export default function RoleplaySessionPage() {
                 ? "Master Sommelier • Đang lắng nghe qua Micro"
                 : "Master Sommelier • Micro đang tắt"}
             </p>
+
+            {/* Minimalist GSAP Voice Bars */}
+            <div className="flex items-center justify-center gap-1 h-5 mt-3.5" aria-hidden="true">
+              {[0.35, 0.55, 0.4, 0.6, 0.35].map((initialScale, idx) => (
+                <span
+                  key={idx}
+                  className={`gsap-voice-bar w-1 h-5 rounded-full origin-center transition-colors duration-300 ${
+                    isRecording ? "bg-amber-400/80" : "bg-slate-700"
+                  }`}
+                  style={{ transform: `scaleY(${initialScale})` }}
+                />
+              ))}
+            </div>
           </div>
 
           {/* Bottom Floating SOP Hint Card */}
