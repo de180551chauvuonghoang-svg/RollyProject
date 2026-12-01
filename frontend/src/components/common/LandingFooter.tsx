@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useRef, useState, useEffect } from "react";
 import Link from "next/link";
 import { RollyLogo } from "@/components/common/RollyLogo";
 import { APP_ROUTES } from "@/constants/routes";
@@ -19,6 +19,16 @@ export function LandingFooter() {
   const footerRef = useRef<HTMLElement>(null);
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [showScrollTop, setShowScrollTop] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setShowScrollTop(window.scrollY > 300);
+    };
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   useGSAP(
     () => {
@@ -50,7 +60,8 @@ export function LandingFooter() {
   };
 
   return (
-    <footer
+    <>
+      <footer
       ref={footerRef}
       className="relative bg-slate-950 text-slate-300 pt-10 pb-7 border-t border-slate-800/80 overflow-hidden"
     >
@@ -228,17 +239,24 @@ export function LandingFooter() {
             <a href="#" className="hover:text-amber-400 transition">Điều khoản</a>
             <a href="#" className="hover:text-amber-400 transition">Bảo mật</a>
             <a href="#" className="hover:text-amber-400 transition">Hỗ trợ 24/7</a>
-            <button
-              type="button"
-              onClick={scrollToTop}
-              aria-label="Cuộn lên đầu trang"
-              className="w-8 h-8 rounded-full bg-slate-900 border border-slate-800 hover:border-amber-500/50 text-slate-400 hover:text-amber-300 flex items-center justify-center transition cursor-pointer"
-            >
-              <ArrowUp className="w-3.5 h-3.5" />
-            </button>
           </div>
         </div>
       </div>
     </footer>
+
+      {/* Floating Scroll-to-Top Button following the viewport */}
+      <button
+        type="button"
+        onClick={scrollToTop}
+        aria-label="Cuộn lên đầu trang"
+        className={`fixed bottom-6 right-6 z-40 w-10 h-10 rounded-full bg-slate-900/85 dark:bg-slate-800/90 backdrop-blur-md border border-slate-700/80 hover:border-amber-500/70 text-slate-200 hover:text-amber-300 shadow-lg shadow-slate-950/30 flex items-center justify-center transition-all duration-300 cursor-pointer ${
+          showScrollTop
+            ? "opacity-100 translate-y-0 pointer-events-auto"
+            : "opacity-0 translate-y-3 pointer-events-none"
+        }`}
+      >
+        <ArrowUp className="w-4 h-4" />
+      </button>
+    </>
   );
 }
