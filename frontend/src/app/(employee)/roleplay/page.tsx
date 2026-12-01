@@ -144,9 +144,9 @@ export function RoleplayPage() {
           onClick={() => alert("Chuyển tới Lịch sử 12 phiên luyện tập")}
           className="self-start sm:self-auto min-h-[44px] px-3.5 sm:px-4 py-2.5 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-xl text-[13px] font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-2 shadow-2xs transition cursor-pointer shrink-0"
         >
-          <History className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+          <History className="w-4 h-4 text-amber-600 dark:text-amber-400" />
           <span>Lịch sử luyện tập</span>
-          <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300">
+          <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 dark:bg-amber-900/60 text-amber-700 dark:text-amber-300">
             12 phiên
           </span>
         </button>
@@ -162,7 +162,7 @@ export function RoleplayPage() {
             </span>
             <div className="text-2xl sm:text-[28px] font-bold text-slate-900 dark:text-white mt-1">16</div>
           </div>
-          <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-900 flex items-center justify-center text-blue-600 dark:text-blue-400 shrink-0">
+          <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-900 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0">
             <Sparkles className="w-5 h-5" />
           </div>
         </div>
@@ -192,7 +192,7 @@ export function RoleplayPage() {
               84.2 <span className="text-[15px] sm:text-[16px] font-medium text-slate-400 dark:text-slate-500">/ 100</span>
             </div>
           </div>
-          <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-900 flex items-center justify-center text-blue-600 dark:text-blue-400 shrink-0">
+          <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-900 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0">
             <Award className="w-5 h-5" />
           </div>
         </div>
@@ -209,7 +209,7 @@ export function RoleplayPage() {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Tìm kiếm tên kịch bản, tình huống..."
-              className="w-full min-h-[44px] pl-10 pr-4 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-[13px] text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-blue-500 dark:focus:border-blue-500 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/40 transition"
+              className="w-full min-h-[44px] pl-10 pr-4 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-[13px] text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-amber-500 dark:focus:border-amber-500 focus:ring-2 focus:ring-amber-100 dark:focus:ring-amber-900/40 transition"
             />
           </div>
 
@@ -219,7 +219,7 @@ export function RoleplayPage() {
               onClick={() => setActiveTab("all")}
               className={`min-h-[38px] px-4 py-1.5 rounded-xl text-[12.5px] font-semibold transition cursor-pointer ${
                 activeTab === "all"
-                  ? "bg-blue-600 text-white shadow-xs"
+                  ? "bg-amber-600 text-white shadow-xs"
                   : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"
               }`}
             >
@@ -229,7 +229,7 @@ export function RoleplayPage() {
               onClick={() => setActiveTab("basic")}
               className={`min-h-[38px] px-4 py-1.5 rounded-xl text-[12.5px] font-semibold transition cursor-pointer ${
                 activeTab === "basic"
-                  ? "bg-blue-600 text-white shadow-xs"
+                  ? "bg-amber-600 text-white shadow-xs"
                   : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"
               }`}
             >
@@ -239,7 +239,7 @@ export function RoleplayPage() {
               onClick={() => setActiveTab("advanced")}
               className={`min-h-[38px] px-4 py-1.5 rounded-xl text-[12.5px] font-semibold transition cursor-pointer ${
                 activeTab === "advanced"
-                  ? "bg-blue-600 text-white shadow-xs"
+                  ? "bg-amber-600 text-white shadow-xs"
                   : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"
               }`}
             >
@@ -251,7 +251,7 @@ export function RoleplayPage() {
         {/* 3 Dropdowns */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
           <div className="relative">
-            <select className="w-full min-h-[42px] appearance-none pl-3.5 pr-8 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-[12.5px] text-slate-700 dark:text-slate-200 font-medium focus:outline-none focus:border-blue-500 cursor-pointer truncate">
+            <select className="w-full min-h-[42px] appearance-none pl-3.5 pr-8 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-[12.5px] text-slate-700 dark:text-slate-200 font-medium focus:outline-none focus:border-amber-500 cursor-pointer truncate">
               <option className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">Nghiệp vụ: Tất cả</option>
               <option className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">Sommelier / Rượu vang</option>
               <option className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">Tiếp tân / Đặt bàn</option>
@@ -261,7 +261,7 @@ export function RoleplayPage() {
           </div>
 
           <div className="relative">
-            <select className="w-full min-h-[42px] appearance-none pl-3.5 pr-8 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-[12.5px] text-slate-700 dark:text-slate-200 font-medium focus:outline-none focus:border-blue-500 cursor-pointer truncate">
+            <select className="w-full min-h-[42px] appearance-none pl-3.5 pr-8 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-[12.5px] text-slate-700 dark:text-slate-200 font-medium focus:outline-none focus:border-amber-500 cursor-pointer truncate">
               <option className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">Nhân vật AI: Tất cả tính cách</option>
               <option className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">Khách khó tính / VVIP</option>
               <option className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">Chuyên gia nếm rượu</option>
@@ -271,7 +271,7 @@ export function RoleplayPage() {
           </div>
 
           <div className="relative">
-            <select className="w-full min-h-[42px] appearance-none pl-3.5 pr-8 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-[12.5px] text-slate-700 dark:text-slate-200 font-medium focus:outline-none focus:border-blue-500 cursor-pointer truncate">
+            <select className="w-full min-h-[42px] appearance-none pl-3.5 pr-8 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-[12.5px] text-slate-700 dark:text-slate-200 font-medium focus:outline-none focus:border-amber-500 cursor-pointer truncate">
               <option className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">Trạng thái: Tất cả</option>
               <option className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">Chưa luyện tập</option>
               <option className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">Đã đạt điểm xuất sắc (&gt;80)</option>
@@ -286,11 +286,11 @@ export function RoleplayPage() {
         {filteredScenarios.map((scenario) => (
           <div
             key={scenario.id}
-            className="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between hover:shadow-md hover:border-blue-300 dark:hover:border-blue-700 transition group"
+            className="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between hover:shadow-md hover:border-amber-300 dark:hover:border-amber-700 transition group"
           >
             <div>
               {/* Card Title */}
-              <h3 className="font-sans font-bold text-[15px] sm:text-[16px] text-slate-900 dark:text-white leading-snug mb-3 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition">
+              <h3 className="font-sans font-bold text-[15px] sm:text-[16px] text-slate-900 dark:text-white leading-snug mb-3 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition">
                 {scenario.title}
               </h3>
 
@@ -305,7 +305,7 @@ export function RoleplayPage() {
                   <span>
                     Khách: <strong className="text-slate-800 dark:text-slate-200">{scenario.guestName}</strong>
                     <span className="mx-1.5 text-slate-300 dark:text-slate-600">•</span>
-                    Tính cách: <strong className="text-blue-600 dark:text-blue-400">{scenario.guestPersona}</strong>
+                    Tính cách: <strong className="text-amber-600 dark:text-amber-400">{scenario.guestPersona}</strong>
                   </span>
                 </div>
               </div>
@@ -317,7 +317,7 @@ export function RoleplayPage() {
 
               {/* Tags */}
               <div className="flex flex-wrap gap-1.5 mb-4">
-                <span className="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-blue-50 dark:bg-blue-950/60 border border-blue-100 dark:border-blue-900 text-blue-700 dark:text-blue-300">
+                <span className="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-amber-50 dark:bg-amber-950/60 border border-amber-100 dark:border-amber-900 text-amber-700 dark:text-amber-300">
                   {scenario.sopTag}
                 </span>
                 <span className="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">
@@ -345,7 +345,7 @@ export function RoleplayPage() {
                   <button 
                     type="button"
                     onClick={() => alert(`Bắt đầu luyện tập lại: ${scenario.title}`)}
-                    className="min-h-[44px] py-2.5 px-3 bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white rounded-xl text-[12.5px] font-bold flex items-center justify-center gap-1.5 transition shadow-xs cursor-pointer"
+                    className="min-h-[44px] py-2.5 px-3 bg-gradient-to-r from-amber-500 via-amber-600 to-amber-700 hover:from-amber-600 hover:to-amber-800 text-white dark:from-amber-400 dark:via-amber-500 dark:to-amber-600 dark:hover:from-amber-300 dark:hover:to-amber-500 dark:text-slate-950 shadow-sm shadow-amber-600/15 border border-amber-600/30 dark:border-amber-300/40 rounded-xl text-[12.5px] font-bold flex items-center justify-center gap-1.5 transition shadow-xs cursor-pointer"
                   >
                     <Play className="w-3.5 h-3.5 fill-current" />
                     <span>Luyện lại</span>
@@ -363,7 +363,7 @@ export function RoleplayPage() {
                 <button 
                   type="button"
                   onClick={() => alert(`Bắt đầu phòng luyện tập AI cho kịch bản: ${scenario.title}`)}
-                  className="w-full min-h-[44px] py-2.5 px-4 bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white rounded-xl text-[13px] font-bold flex items-center justify-center gap-2 transition shadow-xs cursor-pointer"
+                  className="w-full min-h-[44px] py-2.5 px-4 bg-gradient-to-r from-amber-500 via-amber-600 to-amber-700 hover:from-amber-600 hover:to-amber-800 text-white dark:from-amber-400 dark:via-amber-500 dark:to-amber-600 dark:hover:from-amber-300 dark:hover:to-amber-500 dark:text-slate-950 shadow-sm shadow-amber-600/15 border border-amber-600/30 dark:border-amber-300/40 rounded-xl text-[13px] font-bold flex items-center justify-center gap-2 transition shadow-xs cursor-pointer"
                 >
                   <Play className="w-3.5 h-3.5 fill-current" />
                   <span>Bắt đầu luyện tập AI</span>
@@ -383,7 +383,7 @@ export function RoleplayPage() {
           <button className="min-h-[36px] min-w-[36px] rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-center text-[13px] text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition cursor-pointer">
             &lt;
           </button>
-          <button className="min-h-[36px] min-w-[36px] rounded-lg bg-blue-600 text-white font-bold flex items-center justify-center text-[13px] shadow-xs">
+          <button className="min-h-[36px] min-w-[36px] rounded-lg bg-amber-600 text-white font-bold flex items-center justify-center text-[13px] shadow-xs">
             1
           </button>
           <button className="min-h-[36px] min-w-[36px] rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-center text-[13px] text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition cursor-pointer">
@@ -399,8 +399,8 @@ export function RoleplayPage() {
       </div>
 
       {/* 6. Learning Tip Box */}
-      <div className="bg-blue-50/70 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900 rounded-2xl p-4 sm:p-5 flex items-start gap-3 sm:gap-4 shadow-2xs transition-colors">
-        <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0 shadow-xs mt-0.5">
+      <div className="bg-amber-50/70 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900 rounded-2xl p-4 sm:p-5 flex items-start gap-3 sm:gap-4 shadow-2xs transition-colors">
+        <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-amber-600 text-white flex items-center justify-center shrink-0 shadow-xs mt-0.5">
           <Lightbulb className="w-5 h-5" />
         </div>
         <div className="text-[13px] leading-relaxed">

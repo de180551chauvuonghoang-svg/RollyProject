@@ -23,7 +23,7 @@ export function ClientSopLibraryPage() {
         <button
           type="button"
           onClick={() => alert("Mở modal tải lên file SOP PDF/Word")}
-          className="min-h-[44px] px-4 py-2.5 bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-bold rounded-xl text-[13px] flex items-center gap-2 shadow-xs transition self-start sm:self-auto cursor-pointer"
+          className="min-h-[44px] px-4 py-2.5 bg-gradient-to-r from-amber-500 via-amber-600 to-amber-700 hover:from-amber-600 hover:to-amber-800 text-white dark:from-amber-400 dark:via-amber-500 dark:to-amber-600 dark:hover:from-amber-300 dark:hover:to-amber-500 dark:text-slate-950 shadow-sm shadow-amber-600/15 border border-amber-600/30 dark:border-amber-300/40 font-bold rounded-xl text-[13px] flex items-center gap-2 shadow-xs transition self-start sm:self-auto cursor-pointer"
         >
           <FileUp className="w-4 h-4" />
           <span>+ Tải lên tài liệu SOP</span>
@@ -32,10 +32,10 @@ export function ClientSopLibraryPage() {
 
       {/* SOP Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between hover:border-blue-300 dark:hover:border-blue-700 hover:shadow-md transition">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between hover:border-amber-300 dark:hover:border-amber-700 hover:shadow-md transition">
           <div>
             <div className="flex items-center justify-between mb-3">
-              <span className="px-2.5 py-1 rounded-md text-[11px] font-bold bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-900">
+              <span className="px-2.5 py-1 rounded-md text-[11px] font-bold bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-900">
                 SOP-FNB-04
               </span>
               <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1">
@@ -52,14 +52,14 @@ export function ClientSopLibraryPage() {
           </div>
           <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[12px] text-slate-500 dark:text-slate-400">
             <span>Cập nhật: 12/10/2026</span>
-            <button className="text-blue-600 dark:text-blue-400 font-semibold hover:underline cursor-pointer">Chỉnh sửa</button>
+            <button className="text-amber-600 dark:text-amber-400 font-semibold hover:underline cursor-pointer">Chỉnh sửa</button>
           </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between hover:border-blue-300 dark:hover:border-blue-700 hover:shadow-md transition">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between hover:border-amber-300 dark:hover:border-amber-700 hover:shadow-md transition">
           <div>
             <div className="flex items-center justify-between mb-3">
-              <span className="px-2.5 py-1 rounded-md text-[11px] font-bold bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-900">
+              <span className="px-2.5 py-1 rounded-md text-[11px] font-bold bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-900">
                 SOP-FNB-07
               </span>
               <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1">
@@ -76,14 +76,14 @@ export function ClientSopLibraryPage() {
           </div>
           <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[12px] text-slate-500 dark:text-slate-400">
             <span>Cập nhật: 05/10/2026</span>
-            <button className="text-blue-600 dark:text-blue-400 font-semibold hover:underline cursor-pointer">Chỉnh sửa</button>
+            <button className="text-amber-600 dark:text-amber-400 font-semibold hover:underline cursor-pointer">Chỉnh sửa</button>
           </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between hover:border-blue-300 dark:hover:border-blue-700 hover:shadow-md transition">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between hover:border-amber-300 dark:hover:border-amber-700 hover:shadow-md transition">
           <div>
             <div className="flex items-center justify-between mb-3">
-              <span className="px-2.5 py-1 rounded-md text-[11px] font-bold bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-900">
+              <span className="px-2.5 py-1 rounded-md text-[11px] font-bold bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-900">
                 SOP-UPSELL-02
               </span>
               <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1">
@@ -100,7 +100,7 @@ export function ClientSopLibraryPage() {
           </div>
           <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[12px] text-slate-500 dark:text-slate-400">
             <span>Cập nhật: 28/09/2026</span>
-            <button className="text-blue-600 dark:text-blue-400 font-semibold hover:underline cursor-pointer">Chỉnh sửa</button>
+            <button className="text-amber-600 dark:text-amber-400 font-semibold hover:underline cursor-pointer">Chỉnh sửa</button>
           </div>
         </div>
       </div>

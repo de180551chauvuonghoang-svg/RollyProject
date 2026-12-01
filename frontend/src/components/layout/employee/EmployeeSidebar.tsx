@@ -91,13 +91,13 @@ export function EmployeeSidebar({ isOpen, onClose }: EmployeeSidebarProps) {
                   className={cn(
                     "flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[13.5px] font-medium transition min-h-[44px]",
                     isActive
-                      ? "bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 font-semibold border border-blue-200 dark:border-blue-900/60 shadow-2xs"
+                      ? "bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 font-semibold border border-amber-200 dark:border-amber-800/60 shadow-2xs"
                       : "text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/60 hover:text-slate-900 dark:hover:text-white"
                   )}
                 >
                   <span>{item.label}</span>
                   {item.badge && (
-                    <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300">
+                    <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300">
                       {item.badge}
                     </span>
                   )}
@@ -111,10 +111,10 @@ export function EmployeeSidebar({ isOpen, onClose }: EmployeeSidebarProps) {
         <div className="space-y-3 mt-6">
           <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 shadow-2xs">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-[10px] font-bold tracking-wider uppercase text-blue-700 dark:text-blue-400">
+              <span className="text-[10px] font-bold tracking-wider uppercase text-amber-700 dark:text-amber-400">
                 TIẾN ĐỘ LỘ TRÌNH
               </span>
-              <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-blue-100 dark:bg-blue-950/80 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-900/50">
+              <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-900/50">
                 Level 2
               </span>
             </div>
@@ -122,24 +122,24 @@ export function EmployeeSidebar({ isOpen, onClose }: EmployeeSidebarProps) {
               Sommelier Level 2
             </h4>
             <p className="text-[11.5px] text-slate-500 dark:text-slate-400 mb-3">
-              Chuyên viên Rượu vang & Bàn tiệc
+              Chuyên viên Rượu vang &amp; Bàn tiệc
             </p>
             <div className="w-full bg-slate-200 dark:bg-slate-700 h-1.5 rounded-full overflow-hidden mb-1.5">
-              <div className="bg-blue-600 h-full rounded-full transition-all duration-300" style={{ width: "68%" }}></div>
+              <div className="bg-amber-500 h-full rounded-full transition-all duration-300" style={{ width: "68%" }}></div>
             </div>
             <div className="flex items-center justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400">
               <span>Đã hoàn thành</span>
-              <span className="text-blue-700 dark:text-blue-400 font-bold">68%</span>
+              <span className="text-amber-700 dark:text-amber-400 font-bold">68%</span>
             </div>
           </div>
 
           {/* Quick link to Client Portal */}
           <Link
             href={APP_ROUTES.CLIENT_DASHBOARD}
-            className="w-full py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-[12px] font-semibold flex items-center justify-between transition min-h-[42px] shadow-xs"
+            className="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-500 via-amber-600 to-amber-700 hover:from-amber-600 hover:to-amber-800 text-white dark:from-amber-400 dark:via-amber-500 dark:to-amber-600 dark:hover:from-amber-300 dark:hover:to-amber-500 dark:text-slate-950 text-[12px] font-bold flex items-center justify-between transition min-h-[42px] shadow-sm shadow-amber-600/15 border border-amber-600/30 dark:border-amber-300/40"
           >
             <span>Cổng Quản lý (Admin)</span>
-            <ExternalLink className="w-3.5 h-3.5 text-blue-200" />
+            <ExternalLink className="w-3.5 h-3.5 opacity-80" />
           </Link>
         </div>
       </aside>

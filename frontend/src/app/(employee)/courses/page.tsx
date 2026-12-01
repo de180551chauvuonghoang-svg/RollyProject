@@ -115,7 +115,7 @@ export function CoursesPage() {
       {/* 1. Welcome & Stats Banner */}
       <section className="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-6 lg:p-8 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-6 transition-colors">
         <div className="max-w-xl min-w-0">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-50 dark:bg-blue-950/80 border border-blue-200 dark:border-blue-900 text-blue-700 dark:text-blue-300 text-[11px] font-semibold mb-2.5">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-950/80 border border-amber-200 dark:border-amber-900 text-amber-700 dark:text-amber-300 text-[11px] font-semibold mb-2.5">
             <BookOpen className="w-3.5 h-3.5" />
             <span>Chương trình Đào tạo Tiêu chuẩn 2026</span>
           </div>
@@ -127,14 +127,14 @@ export function CoursesPage() {
           </p>
           <div className="space-y-1.5">
             <div className="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
-              <div className="bg-blue-600 h-full rounded-full transition-all duration-500" style={{ width: "78%" }}></div>
+              <div className="bg-amber-600 h-full rounded-full transition-all duration-500" style={{ width: "78%" }}></div>
             </div>
             <div className="flex items-center justify-between text-[11.5px] font-medium text-slate-600 dark:text-slate-400">
               <span className="flex items-center gap-1.5 text-slate-800 dark:text-slate-200 font-semibold truncate">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
                 <span className="truncate">14/18 Học phần đã đạt chuẩn kiểm định</span>
               </span>
-              <span className="font-bold text-blue-600 dark:text-blue-400 shrink-0">78%</span>
+              <span className="font-bold text-amber-600 dark:text-amber-400 shrink-0">78%</span>
             </div>
           </div>
         </div>
@@ -146,7 +146,7 @@ export function CoursesPage() {
             <div className="text-base sm:text-lg lg:text-[20px] font-bold text-slate-900 dark:text-white mt-0.5 truncate">
               84.2<span className="text-[12px] text-slate-500 dark:text-slate-400 font-normal">/100</span>
             </div>
-            <span className="inline-block mt-1 px-2 py-0.5 bg-blue-100 dark:bg-blue-900/60 text-blue-800 dark:text-blue-300 rounded-md text-[10px] font-bold truncate max-w-full">
+            <span className="inline-block mt-1 px-2 py-0.5 bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-300 rounded-md text-[10px] font-bold truncate max-w-full">
               Khá giỏi
             </span>
           </div>
@@ -164,7 +164,7 @@ export function CoursesPage() {
           <div className="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-xl p-3 sm:p-4 text-center min-w-0 transition-colors">
             <span className="text-[10px] font-bold tracking-wider text-slate-500 dark:text-slate-400 uppercase block truncate">CẤP BẬC</span>
             <div className="text-base sm:text-lg lg:text-[20px] font-bold text-slate-900 dark:text-white mt-0.5 truncate">Level 2</div>
-            <span className="inline-block mt-1 px-2 py-0.5 bg-blue-100 dark:bg-blue-900/60 text-blue-800 dark:text-blue-300 rounded-md text-[10px] font-bold truncate max-w-full">
+            <span className="inline-block mt-1 px-2 py-0.5 bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-300 rounded-md text-[10px] font-bold truncate max-w-full">
               Cellar Master
             </span>
           </div>
@@ -180,7 +180,7 @@ export function CoursesPage() {
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Tìm theo tên bài học, SOP, kỹ năng..."
-            className="w-full min-h-[44px] pl-10 pr-4 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-[13px] text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-blue-500 dark:focus:border-blue-500 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/40 transition"
+            className="w-full min-h-[44px] pl-10 pr-4 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-[13px] text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-amber-500 dark:focus:border-amber-500 focus:ring-2 focus:ring-amber-100 dark:focus:ring-amber-900/40 transition"
           />
         </div>
 
@@ -189,7 +189,7 @@ export function CoursesPage() {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="w-full min-h-[44px] appearance-none pl-3.5 pr-8 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-[13px] text-slate-700 dark:text-slate-200 font-medium focus:outline-none focus:border-blue-500 dark:focus:border-blue-500 transition cursor-pointer"
+              className="w-full min-h-[44px] appearance-none pl-3.5 pr-8 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-[13px] text-slate-700 dark:text-slate-200 font-medium focus:outline-none focus:border-amber-500 dark:focus:border-amber-500 transition cursor-pointer"
             >
               <option value="all" className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">Trạng thái: Tất cả</option>
               <option value="completed" className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">Đã hoàn thành 100%</option>
@@ -207,7 +207,7 @@ export function CoursesPage() {
           <SpotlightCard 
             key={course.id}
             spotlightColor="rgba(59, 130, 246, 0.16)"
-            className="rounded-2xl overflow-hidden shadow-xs flex flex-col justify-between hover:shadow-lg hover:border-blue-300 dark:hover:border-blue-700 transition duration-300 group"
+            className="rounded-2xl overflow-hidden shadow-xs flex flex-col justify-between hover:shadow-lg hover:border-amber-300 dark:hover:border-amber-700 transition duration-300 group"
           >
             <div>
               {/* Image & Badges Header */}
@@ -217,7 +217,7 @@ export function CoursesPage() {
                   alt={course.title} 
                   className="w-full h-full object-cover group-hover:scale-105 transition duration-500" 
                 />
-                <div className="absolute top-3 left-3 bg-blue-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-md tracking-wider shadow-xs">
+                <div className="absolute top-3 left-3 bg-amber-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-md tracking-wider shadow-xs">
                   {course.code}
                 </div>
 
@@ -230,8 +230,8 @@ export function CoursesPage() {
                     </span>
                   )}
                   {course.status === "in_progress" && (
-                    <span className="bg-white/95 dark:bg-slate-900/95 backdrop-blur-xs border border-blue-300 dark:border-blue-800 text-blue-800 dark:text-blue-300 text-[11px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1 shadow-xs">
-                      <Clock className="w-3 h-3 text-blue-600 dark:text-blue-400" />
+                    <span className="bg-white/95 dark:bg-slate-900/95 backdrop-blur-xs border border-amber-300 dark:border-amber-800 text-amber-800 dark:text-amber-300 text-[11px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1 shadow-xs">
+                      <Clock className="w-3 h-3 text-amber-600 dark:text-amber-400" />
                       Đang học {course.progressPercent}%
                     </span>
                   )}
@@ -245,7 +245,7 @@ export function CoursesPage() {
 
               {/* Content Body */}
               <div className="p-4 sm:p-5">
-                <h3 className="font-sans font-bold text-[15px] sm:text-[16px] text-slate-900 dark:text-white leading-snug line-clamp-2 mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition">
+                <h3 className="font-sans font-bold text-[15px] sm:text-[16px] text-slate-900 dark:text-white leading-snug line-clamp-2 mb-2 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition">
                   {course.title}
                 </h3>
                 <div className="flex items-center gap-1 text-[12px] text-slate-400 dark:text-slate-500 mb-3">
@@ -265,14 +265,14 @@ export function CoursesPage() {
                 onClick={() => alert(`Đang mở tài liệu: ${course.title}`)}
                 className="min-h-[42px] py-2 px-3 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/80 border border-slate-200 dark:border-slate-700 rounded-xl text-[12.5px] font-semibold text-slate-700 dark:text-slate-200 flex items-center justify-center gap-1.5 transition cursor-pointer"
               >
-                {course.type === "video" ? <Play className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" /> : <FileText className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />}
+                {course.type === "video" ? <Play className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" /> : <FileText className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />}
                 <span>{course.type === "video" ? "Xem Video" : "Đọc PDF"}</span>
               </button>
 
               <button 
                 type="button"
                 onClick={() => alert(`Bắt đầu bài kiểm tra cho: ${course.code}`)}
-                className="min-h-[42px] py-2 px-3 bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white rounded-xl text-[12.5px] font-bold flex items-center justify-center gap-1.5 transition shadow-xs cursor-pointer"
+                className="min-h-[42px] py-2 px-3 bg-gradient-to-r from-amber-500 via-amber-600 to-amber-700 hover:from-amber-600 hover:to-amber-800 text-white dark:from-amber-400 dark:via-amber-500 dark:to-amber-600 dark:hover:from-amber-300 dark:hover:to-amber-500 dark:text-slate-950 shadow-sm shadow-amber-600/15 border border-amber-600/30 dark:border-amber-300/40 rounded-xl text-[12.5px] font-bold flex items-center justify-center gap-1.5 transition shadow-xs cursor-pointer"
               >
                 <Award className="w-3.5 h-3.5" />
                 <span>Kiểm tra</span>
@@ -291,7 +291,7 @@ export function CoursesPage() {
           <button className="min-h-[36px] min-w-[36px] rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-center text-[13px] text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition cursor-pointer">
             &lt;
           </button>
-          <button className="min-h-[36px] min-w-[36px] rounded-lg bg-blue-600 text-white font-bold flex items-center justify-center text-[13px] shadow-xs">
+          <button className="min-h-[36px] min-w-[36px] rounded-lg bg-amber-600 text-white font-bold flex items-center justify-center text-[13px] shadow-xs">
             1
           </button>
           <button className="min-h-[36px] min-w-[36px] rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-center text-[13px] text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition cursor-pointer">

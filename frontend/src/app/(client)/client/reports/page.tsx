@@ -23,7 +23,7 @@ export function ClientReportsPage() {
         <button
           type="button"
           onClick={() => alert("Xuất dữ liệu báo cáo PDF/Excel")}
-          className="min-h-[44px] px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-[13px] flex items-center gap-2 shadow-xs transition self-start sm:self-auto cursor-pointer"
+          className="min-h-[44px] px-4 py-2.5 bg-gradient-to-r from-amber-500 via-amber-600 to-amber-700 hover:from-amber-600 hover:to-amber-800 text-white dark:from-amber-400 dark:via-amber-500 dark:to-amber-600 dark:hover:from-amber-300 dark:hover:to-amber-500 dark:text-slate-950 shadow-sm shadow-amber-600/15 border border-amber-600/30 dark:border-amber-300/40 font-bold rounded-xl text-[13px] flex items-center gap-2 shadow-xs transition self-start sm:self-auto cursor-pointer"
         >
           <Download className="w-4 h-4 text-white" />
           <span>Tải báo cáo tháng này</span>
@@ -32,7 +32,7 @@ export function ClientReportsPage() {
 
       {/* Analytics Highlights */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-xs hover:border-blue-300 dark:hover:border-blue-700 transition">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-xs hover:border-amber-300 dark:hover:border-amber-700 transition">
           <span className="text-[10.5px] font-bold tracking-wider text-slate-400 dark:text-slate-500 uppercase">
             THỜI GIAN PHẢN XẠ TRUNG BÌNH
           </span>
@@ -42,7 +42,7 @@ export function ClientReportsPage() {
           </p>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-xs hover:border-blue-300 dark:hover:border-blue-700 transition">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-xs hover:border-amber-300 dark:hover:border-amber-700 transition">
           <span className="text-[10.5px] font-bold tracking-wider text-slate-400 dark:text-slate-500 uppercase">
             TỶ LỆ UPSELL THÀNH CÔNG
           </span>
@@ -52,7 +52,7 @@ export function ClientReportsPage() {
           </p>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-xs hover:border-blue-300 dark:hover:border-blue-700 transition">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-xs hover:border-amber-300 dark:hover:border-amber-700 transition">
           <span className="text-[10.5px] font-bold tracking-wider text-slate-400 dark:text-slate-500 uppercase">
             CHỈ SỐ HÀI LÒNG KHÁCH HÀNG
           </span>

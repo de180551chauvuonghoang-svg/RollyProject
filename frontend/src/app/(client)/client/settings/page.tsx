@@ -23,7 +23,7 @@ export function ClientSettingsPage() {
         <button
           type="button"
           onClick={() => alert("Đã lưu thiết lập chi nhánh thành công!")}
-          className="min-h-[44px] px-4 py-2.5 bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-bold rounded-xl text-[13px] flex items-center gap-2 shadow-xs transition self-start sm:self-auto cursor-pointer"
+          className="min-h-[44px] px-4 py-2.5 bg-gradient-to-r from-amber-500 via-amber-600 to-amber-700 hover:from-amber-600 hover:to-amber-800 text-white dark:from-amber-400 dark:via-amber-500 dark:to-amber-600 dark:hover:from-amber-300 dark:hover:to-amber-500 dark:text-slate-950 shadow-sm shadow-amber-600/15 border border-amber-600/30 dark:border-amber-300/40 font-bold rounded-xl text-[13px] flex items-center gap-2 shadow-xs transition self-start sm:self-auto cursor-pointer"
         >
           <Save className="w-4 h-4" />
           <span>Lưu cài đặt</span>
@@ -39,7 +39,7 @@ export function ClientSettingsPage() {
           <input
             type="text"
             defaultValue="The Landmark Dining Lounge"
-            className="w-full min-h-[44px] px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-[14px] text-slate-900 dark:text-slate-100 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/40 transition"
+            className="w-full min-h-[44px] px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-[14px] text-slate-900 dark:text-slate-100 focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-100 dark:focus:ring-amber-900/40 transition"
           />
         </div>
 
@@ -60,7 +60,7 @@ export function ClientSettingsPage() {
             <label className="block text-[12.5px] font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">
               TIÊU CHUẨN ĐÁNH GIÁ AI
             </label>
-            <select className="w-full min-h-[44px] px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-[13.5px] text-slate-800 dark:text-slate-200 focus:outline-none focus:border-blue-500 transition">
+            <select className="w-full min-h-[44px] px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-[13.5px] text-slate-800 dark:text-slate-200 focus:outline-none focus:border-amber-500 transition">
               <option className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">Tiêu chuẩn 5 sao (Nghiêm ngặt)</option>
               <option className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">Boutique Luxury Bistro (Tiêu chuẩn)</option>
               <option className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">Premium Casual Dining (Cơ bản)</option>

@@ -45,7 +45,7 @@ export function ClientDashboardPage() {
           </button>
           <Link
             href={APP_ROUTES.CLIENT_SOP}
-            className="min-h-[42px] px-4 py-2 bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-bold rounded-xl text-[12.5px] flex items-center gap-1.5 shadow-sm transition"
+            className="min-h-[42px] px-4 py-2 bg-gradient-to-r from-amber-500 via-amber-600 to-amber-700 hover:from-amber-600 hover:to-amber-800 text-white dark:from-amber-400 dark:via-amber-500 dark:to-amber-600 dark:hover:from-amber-300 dark:hover:to-amber-500 dark:text-slate-950 shadow-sm shadow-amber-600/15 border border-amber-600/30 dark:border-amber-300/40 font-bold rounded-xl text-[12.5px] flex items-center gap-1.5 shadow-sm transition"
           >
             <span>+ Tải lên SOP mới</span>
           </Link>
@@ -67,7 +67,7 @@ export function ClientDashboardPage() {
               <span>100% tài khoản kích hoạt</span>
             </div>
           </div>
-          <div className="w-11 h-11 rounded-xl bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-900 flex items-center justify-center text-blue-600 dark:text-blue-400 shrink-0">
+          <div className="w-11 h-11 rounded-xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-900 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0">
             <Users className="w-5 h-5" />
           </div>
         </div>
@@ -102,7 +102,7 @@ export function ClientDashboardPage() {
               Trung bình 7.7h / nhân viên
             </div>
           </div>
-          <div className="w-11 h-11 rounded-xl bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-900 flex items-center justify-center text-blue-600 dark:text-blue-400 shrink-0">
+          <div className="w-11 h-11 rounded-xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-900 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0">
             <Bot className="w-5 h-5" />
           </div>
         </div>
@@ -119,7 +119,7 @@ export function ClientDashboardPage() {
               4 quy trình mới tháng này
             </div>
           </div>
-          <div className="w-11 h-11 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-900 flex items-center justify-center text-indigo-600 dark:text-indigo-400 shrink-0">
+          <div className="w-11 h-11 rounded-xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-900 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0">
             <FileText className="w-5 h-5" />
           </div>
         </div>
@@ -140,7 +140,7 @@ export function ClientDashboardPage() {
             </div>
             <Link
               href={APP_ROUTES.CLIENT_EMPLOYEES}
-              className="text-[12.5px] font-semibold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1"
+              className="text-[12.5px] font-semibold text-amber-600 dark:text-amber-400 hover:underline flex items-center gap-1"
             >
               <span>Xem tất cả 24 nhân sự</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -161,7 +161,7 @@ export function ClientDashboardPage() {
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                 <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
                   <td className="py-3 px-3 font-semibold text-slate-900 dark:text-white flex items-center gap-2">
-                    <span className="w-6 h-6 rounded-full bg-blue-100 dark:bg-blue-900/60 text-blue-800 dark:text-blue-300 font-bold text-[11px] flex items-center justify-center">1</span>
+                    <span className="w-6 h-6 rounded-full bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-300 font-bold text-[11px] flex items-center justify-center">1</span>
                     <span>Nguyễn Hoàng Long</span>
                   </td>
                   <td className="py-3 px-3 text-slate-600 dark:text-slate-300">Head Sommelier</td>
@@ -198,7 +198,7 @@ export function ClientDashboardPage() {
                   <td className="py-3 px-3 text-center font-medium text-slate-700 dark:text-slate-300">62%</td>
                   <td className="py-3 px-3 text-center font-bold text-slate-900 dark:text-white">76.5/100</td>
                   <td className="py-3 px-3 text-right">
-                    <span className="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-900">
+                    <span className="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-900">
                       Đang học
                     </span>
                   </td>
@@ -210,8 +210,8 @@ export function ClientDashboardPage() {
 
         {/* Right Col: Cảnh báo sự cố SOP & Quick Actions */}
         <div className="space-y-4">
-          <div className="bg-blue-50/60 dark:bg-blue-950/40 rounded-2xl p-4 sm:p-5 border border-blue-200 dark:border-blue-900 shadow-xs transition-colors">
-            <div className="flex items-center gap-2 text-blue-700 dark:text-blue-400 font-bold text-[14px] mb-2">
+          <div className="bg-amber-50/60 dark:bg-amber-950/40 rounded-2xl p-4 sm:p-5 border border-amber-200 dark:border-amber-900 shadow-xs transition-colors">
+            <div className="flex items-center gap-2 text-amber-700 dark:text-amber-400 font-bold text-[14px] mb-2">
               <AlertCircle className="w-4 h-4" />
               <span>Điểm cần củng cố tuần này</span>
             </div>
@@ -220,7 +220,7 @@ export function ClientDashboardPage() {
             </p>
             <Link
               href={APP_ROUTES.CLIENT_SCENARIOS}
-              className="inline-flex items-center gap-1.5 text-[12.5px] font-bold text-blue-700 dark:text-blue-400 hover:underline"
+              className="inline-flex items-center gap-1.5 text-[12.5px] font-bold text-amber-700 dark:text-amber-400 hover:underline"
             >
               <span>Xem cấu hình kịch bản này</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -234,21 +234,21 @@ export function ClientDashboardPage() {
             <div className="space-y-2">
               <Link
                 href={APP_ROUTES.CLIENT_EMPLOYEES}
-                className="w-full p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-blue-400 dark:hover:border-blue-600 hover:bg-blue-50/50 dark:hover:bg-slate-800/60 transition flex items-center justify-between text-[13px] text-slate-700 dark:text-slate-200"
+                className="w-full p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-amber-400 dark:hover:border-amber-600 hover:bg-amber-50/50 dark:hover:bg-slate-800/60 transition flex items-center justify-between text-[13px] text-slate-700 dark:text-slate-200"
               >
                 <span>Thêm nhân sự mới vào hệ thống</span>
                 <Users className="w-4 h-4 text-slate-400 dark:text-slate-500" />
               </Link>
               <Link
                 href={APP_ROUTES.CLIENT_SOP}
-                className="w-full p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-blue-400 dark:hover:border-blue-600 hover:bg-blue-50/50 dark:hover:bg-slate-800/60 transition flex items-center justify-between text-[13px] text-slate-700 dark:text-slate-200"
+                className="w-full p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-amber-400 dark:hover:border-amber-600 hover:bg-amber-50/50 dark:hover:bg-slate-800/60 transition flex items-center justify-between text-[13px] text-slate-700 dark:text-slate-200"
               >
                 <span>Cập nhật Menu Tasting &amp; Wine List</span>
                 <FileText className="w-4 h-4 text-slate-400 dark:text-slate-500" />
               </Link>
               <Link
                 href={APP_ROUTES.CLIENT_REPORTS}
-                className="w-full p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-blue-400 dark:hover:border-blue-600 hover:bg-blue-50/50 dark:hover:bg-slate-800/60 transition flex items-center justify-between text-[13px] text-slate-700 dark:text-slate-200"
+                className="w-full p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-amber-400 dark:hover:border-amber-600 hover:bg-amber-50/50 dark:hover:bg-slate-800/60 transition flex items-center justify-between text-[13px] text-slate-700 dark:text-slate-200"
               >
                 <span>Phân tích dữ liệu giọng nói AI Voice</span>
                 <BarChart3 className="w-4 h-4 text-slate-400 dark:text-slate-500" />
