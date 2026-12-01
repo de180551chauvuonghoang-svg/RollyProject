@@ -104,7 +104,7 @@ export default function CourseLessonPage() {
           <button
             type="button"
             onClick={() => alert("Đang tải xuống tài liệu SOP-FNB-04.pdf (3.4 MB)...")}
-            className="min-h-[40px] px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-amber-500/50 text-[12.5px] font-semibold text-slate-700 dark:text-slate-200 inline-flex items-center gap-2 transition cursor-pointer"
+            className="min-h-[40px] px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#f6f7f9] dark:bg-slate-900 hover:border-amber-500/50 text-[12.5px] font-semibold text-slate-700 dark:text-slate-200 inline-flex items-center gap-2 transition cursor-pointer"
           >
             <Download className="w-4 h-4 text-amber-600 dark:text-amber-400" />
             <span>Tải PDF gốc (3.4 MB)</span>
@@ -121,7 +121,7 @@ export default function CourseLessonPage() {
       </div>
 
       {/* Lesson Header Card */}
-      <div className="gsap-lesson-el bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-2xs">
+      <div className="gsap-lesson-el bg-[#f6f7f9] dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-2xs">
         <div className="flex flex-wrap items-center gap-2.5 mb-2">
           <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
             SOP-FNB-04
@@ -145,7 +145,7 @@ export default function CourseLessonPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Left TOC */}
         <div className="gsap-lesson-el lg:col-span-4 space-y-4">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-2xs">
+          <div className="bg-[#f6f7f9] dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-2xs">
             <div className="flex items-center justify-between mb-3">
               <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
                 <BookOpen className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
@@ -192,7 +192,7 @@ export default function CourseLessonPage() {
         </div>
 
         {/* Right Reading Content */}
-        <div className="gsap-lesson-el lg:col-span-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xs flex flex-col justify-between space-y-6">
+        <div className="gsap-lesson-el lg:col-span-8 bg-[#f6f7f9] dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xs flex flex-col justify-between space-y-6">
           <div className="space-y-5">
             <div className="pb-4 border-b border-slate-100 dark:border-slate-800">
               <div className="text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 mb-1">

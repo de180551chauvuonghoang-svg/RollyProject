@@ -143,7 +143,7 @@ export function RoleplayPage() {
         <button 
           type="button"
           onClick={() => alert("Chuyển tới Lịch sử 12 phiên luyện tập")}
-          className="self-start sm:self-auto min-h-[44px] px-3.5 sm:px-4 py-2.5 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-xl text-[13px] font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-2 shadow-2xs transition cursor-pointer shrink-0"
+          className="self-start sm:self-auto min-h-[44px] px-3.5 sm:px-4 py-2.5 bg-[#f6f7f9] dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-xl text-[13px] font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-2 shadow-2xs transition cursor-pointer shrink-0"
         >
           <History className="w-4 h-4 text-amber-600 dark:text-amber-400" />
           <span>Lịch sử luyện tập</span>
@@ -156,7 +156,7 @@ export function RoleplayPage() {
       {/* 2. Top 3 KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
         {/* Card 1 */}
-        <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-2xs flex items-center justify-between transition-colors">
+        <div className="bg-[#f6f7f9] dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-2xs flex items-center justify-between transition-colors">
           <div>
             <span className="text-[10px] sm:text-[10.5px] font-bold tracking-wider uppercase text-slate-400 dark:text-slate-500">
               TỔNG KỊCH BẢN
@@ -169,7 +169,7 @@ export function RoleplayPage() {
         </div>
 
         {/* Card 2 */}
-        <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-2xs flex items-center justify-between transition-colors">
+        <div className="bg-[#f6f7f9] dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-2xs flex items-center justify-between transition-colors">
           <div>
             <span className="text-[10px] sm:text-[10.5px] font-bold tracking-wider uppercase text-slate-400 dark:text-slate-500">
               ĐÃ CHINH PHỤC
@@ -184,7 +184,7 @@ export function RoleplayPage() {
         </div>
 
         {/* Card 3 */}
-        <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-2xs flex items-center justify-between transition-colors">
+        <div className="bg-[#f6f7f9] dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-2xs flex items-center justify-between transition-colors">
           <div>
             <span className="text-[10px] sm:text-[10.5px] font-bold tracking-wider uppercase text-slate-400 dark:text-slate-500">
               ĐIỂM TRUNG BÌNH
@@ -200,7 +200,7 @@ export function RoleplayPage() {
       </div>
 
       {/* 3. Search & Filters Bar */}
-      <div className="bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border border-slate-200 dark:border-slate-800 shadow-xs space-y-3 sm:space-y-3.5 transition-colors">
+      <div className="bg-[#f6f7f9] dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border border-slate-200 dark:border-slate-800 shadow-xs space-y-3 sm:space-y-3.5 transition-colors">
         <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
           {/* Search Box */}
           <div className="relative w-full lg:w-96">
@@ -210,7 +210,7 @@ export function RoleplayPage() {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Tìm kiếm tên kịch bản, tình huống..."
-              className="w-full min-h-[44px] pl-10 pr-4 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-[13px] text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-amber-500 dark:focus:border-amber-500 focus:ring-2 focus:ring-amber-100 dark:focus:ring-amber-900/40 transition"
+              className="w-full min-h-[44px] pl-10 pr-4 py-2 bg-[#f6f7f9] dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-[13px] text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-amber-500 dark:focus:border-amber-500 focus:ring-2 focus:ring-amber-100 dark:focus:ring-amber-900/40 transition"
             />
           </div>
 
@@ -253,29 +253,29 @@ export function RoleplayPage() {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
           <div className="relative">
             <select className="w-full min-h-[42px] appearance-none pl-3.5 pr-8 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-[12.5px] text-slate-700 dark:text-slate-200 font-medium focus:outline-none focus:border-amber-500 cursor-pointer truncate">
-              <option className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">Nghiệp vụ: Tất cả</option>
-              <option className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">Sommelier / Rượu vang</option>
-              <option className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">Tiếp tân / Đặt bàn</option>
-              <option className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">Xử lý sự cố dịch vụ</option>
+              <option className="bg-[#f6f7f9] dark:bg-slate-900 text-slate-800 dark:text-slate-100">Nghiệp vụ: Tất cả</option>
+              <option className="bg-[#f6f7f9] dark:bg-slate-900 text-slate-800 dark:text-slate-100">Sommelier / Rượu vang</option>
+              <option className="bg-[#f6f7f9] dark:bg-slate-900 text-slate-800 dark:text-slate-100">Tiếp tân / Đặt bàn</option>
+              <option className="bg-[#f6f7f9] dark:bg-slate-900 text-slate-800 dark:text-slate-100">Xử lý sự cố dịch vụ</option>
             </select>
             <ChevronDown className="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 pointer-events-none" />
           </div>
 
           <div className="relative">
             <select className="w-full min-h-[42px] appearance-none pl-3.5 pr-8 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-[12.5px] text-slate-700 dark:text-slate-200 font-medium focus:outline-none focus:border-amber-500 cursor-pointer truncate">
-              <option className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">Nhân vật AI: Tất cả tính cách</option>
-              <option className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">Khách khó tính / VVIP</option>
-              <option className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">Chuyên gia nếm rượu</option>
-              <option className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">Doanh nhân bận rộn</option>
+              <option className="bg-[#f6f7f9] dark:bg-slate-900 text-slate-800 dark:text-slate-100">Nhân vật AI: Tất cả tính cách</option>
+              <option className="bg-[#f6f7f9] dark:bg-slate-900 text-slate-800 dark:text-slate-100">Khách khó tính / VVIP</option>
+              <option className="bg-[#f6f7f9] dark:bg-slate-900 text-slate-800 dark:text-slate-100">Chuyên gia nếm rượu</option>
+              <option className="bg-[#f6f7f9] dark:bg-slate-900 text-slate-800 dark:text-slate-100">Doanh nhân bận rộn</option>
             </select>
             <ChevronDown className="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 pointer-events-none" />
           </div>
 
           <div className="relative">
             <select className="w-full min-h-[42px] appearance-none pl-3.5 pr-8 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-[12.5px] text-slate-700 dark:text-slate-200 font-medium focus:outline-none focus:border-amber-500 cursor-pointer truncate">
-              <option className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">Trạng thái: Tất cả</option>
-              <option className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">Chưa luyện tập</option>
-              <option className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">Đã đạt điểm xuất sắc (&gt;80)</option>
+              <option className="bg-[#f6f7f9] dark:bg-slate-900 text-slate-800 dark:text-slate-100">Trạng thái: Tất cả</option>
+              <option className="bg-[#f6f7f9] dark:bg-slate-900 text-slate-800 dark:text-slate-100">Chưa luyện tập</option>
+              <option className="bg-[#f6f7f9] dark:bg-slate-900 text-slate-800 dark:text-slate-100">Đã đạt điểm xuất sắc (&gt;80)</option>
             </select>
             <ChevronDown className="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 pointer-events-none" />
           </div>
@@ -287,7 +287,7 @@ export function RoleplayPage() {
         {filteredScenarios.map((scenario) => (
           <div
             key={scenario.id}
-            className="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between hover:shadow-md hover:border-amber-300 dark:hover:border-amber-700 transition group"
+            className="bg-[#f6f7f9] dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between hover:shadow-md hover:border-amber-300 dark:hover:border-amber-700 transition group"
           >
             <div>
               {/* Card Title */}
@@ -352,7 +352,7 @@ export function RoleplayPage() {
                   </Link>
                   <Link
                     href={APP_ROUTES.EMPLOYEE_ROLEPLAY_FEEDBACK}
-                    className="min-h-[44px] py-2.5 px-3 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 rounded-xl text-[12.5px] font-semibold text-slate-700 dark:text-slate-200 flex items-center justify-center gap-1.5 transition cursor-pointer"
+                    className="min-h-[44px] py-2.5 px-3 bg-[#f6f7f9] dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 rounded-xl text-[12.5px] font-semibold text-slate-700 dark:text-slate-200 flex items-center justify-center gap-1.5 transition cursor-pointer"
                   >
                     <RotateCcw className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
                     <span>Xem lại</span>
@@ -378,19 +378,19 @@ export function RoleplayPage() {
           Hiển thị 1 - 6 trên tổng số 16 kịch bản (Trang 1/3)
         </div>
         <div className="flex items-center gap-1.5">
-          <button className="min-h-[36px] min-w-[36px] rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-center text-[13px] text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition cursor-pointer">
+          <button className="min-h-[36px] min-w-[36px] rounded-lg border border-slate-200 dark:border-slate-800 bg-[#f6f7f9] dark:bg-slate-900 flex items-center justify-center text-[13px] text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition cursor-pointer">
             &lt;
           </button>
           <button className="min-h-[36px] min-w-[36px] rounded-lg bg-amber-600 text-white font-bold flex items-center justify-center text-[13px] shadow-xs">
             1
           </button>
-          <button className="min-h-[36px] min-w-[36px] rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-center text-[13px] text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition cursor-pointer">
+          <button className="min-h-[36px] min-w-[36px] rounded-lg border border-slate-200 dark:border-slate-800 bg-[#f6f7f9] dark:bg-slate-900 flex items-center justify-center text-[13px] text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition cursor-pointer">
             2
           </button>
-          <button className="min-h-[36px] min-w-[36px] rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-center text-[13px] text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition cursor-pointer">
+          <button className="min-h-[36px] min-w-[36px] rounded-lg border border-slate-200 dark:border-slate-800 bg-[#f6f7f9] dark:bg-slate-900 flex items-center justify-center text-[13px] text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition cursor-pointer">
             3
           </button>
-          <button className="min-h-[36px] min-w-[36px] rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-center text-[13px] text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition cursor-pointer">
+          <button className="min-h-[36px] min-w-[36px] rounded-lg border border-slate-200 dark:border-slate-800 bg-[#f6f7f9] dark:bg-slate-900 flex items-center justify-center text-[13px] text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition cursor-pointer">
             &gt;
           </button>
         </div>

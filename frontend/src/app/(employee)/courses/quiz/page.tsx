@@ -167,7 +167,7 @@ export default function CourseQuizPage() {
       <EmployeeHeader breadcrumb="Bài kiểm tra kiến thức SOP" />
 
       {/* Top Quiz Header Bar */}
-      <div className="gsap-quiz-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-2xs">
+      <div className="gsap-quiz-card bg-[#f6f7f9] dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-2xs">
         <div className="flex items-start sm:items-center gap-3">
           <Link
             href={APP_ROUTES.EMPLOYEE_LESSON}
@@ -194,7 +194,7 @@ export default function CourseQuizPage() {
           <button
             type="button"
             onClick={() => setPaused(!paused)}
-            className="min-h-[40px] px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-[12.5px] font-semibold text-slate-700 dark:text-slate-200 inline-flex items-center gap-1.5 cursor-pointer"
+            className="min-h-[40px] px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#f6f7f9] dark:bg-slate-800 text-[12.5px] font-semibold text-slate-700 dark:text-slate-200 inline-flex items-center gap-1.5 cursor-pointer"
           >
             {paused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
             <span>{paused ? "Tiếp tục" : "Tạm dừng"}</span>
@@ -211,7 +211,7 @@ export default function CourseQuizPage() {
       </div>
 
       {/* Progress Strip */}
-      <div className="gsap-quiz-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-2xs">
+      <div className="gsap-quiz-card bg-[#f6f7f9] dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-2xs">
         <div className="flex items-center justify-between text-[12.5px] font-semibold mb-2">
           <span className="text-slate-600 dark:text-slate-300">
             Tiến trình thẩm định: <strong className="text-slate-900 dark:text-white">Câu hỏi 0{q.id} trên tổng 0{quizQuestions.length}</strong>
@@ -229,7 +229,7 @@ export default function CourseQuizPage() {
       {/* Main 2-Column Quiz Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Question & Options */}
-        <div className="gsap-quiz-card lg:col-span-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xs flex flex-col justify-between space-y-6">
+        <div className="gsap-quiz-card lg:col-span-8 bg-[#f6f7f9] dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xs flex flex-col justify-between space-y-6">
           <div className="space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
@@ -262,7 +262,7 @@ export default function CourseQuizPage() {
                       className={`w-6 h-6 rounded-full flex items-center justify-center text-[12px] font-bold shrink-0 mt-0.5 border ${
                         selected
                           ? "bg-amber-600 border-amber-600 text-white"
-                          : "bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-600 text-slate-600 dark:text-slate-300"
+                          : "bg-[#f6f7f9] dark:bg-slate-800 border-slate-300 dark:border-slate-600 text-slate-600 dark:text-slate-300"
                       }`}
                     >
                       {opt.key}
@@ -313,7 +313,7 @@ export default function CourseQuizPage() {
 
         {/* Right Context & Navigator */}
         <div className="gsap-quiz-card lg:col-span-4 space-y-4">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-2xs space-y-2.5">
+          <div className="bg-[#f6f7f9] dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-2xs space-y-2.5">
             <div className="text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
               BỐI CẢNH NGHIỆP VỤ
             </div>
@@ -343,7 +343,7 @@ export default function CourseQuizPage() {
                         ? "bg-amber-600 border-amber-600 text-white"
                         : isAnswered
                           ? "bg-amber-50 dark:bg-amber-950/40 border-amber-300 dark:border-amber-700 text-amber-800 dark:text-amber-300"
-                          : "bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300"
+                          : "bg-[#f6f7f9] dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300"
                     }`}
                   >
                     0{item.id}

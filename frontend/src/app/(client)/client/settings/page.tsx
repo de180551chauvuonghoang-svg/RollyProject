@@ -31,7 +31,7 @@ export function ClientSettingsPage() {
       </div>
 
       {/* Settings Form Card */}
-      <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-xs max-w-3xl space-y-5 transition-colors">
+      <div className="bg-[#f6f7f9] dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-xs max-w-3xl space-y-5 transition-colors">
         <div>
           <label className="block text-[12.5px] font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">
             TÊN CƠ SỞ / CHI NHÁNH NHÀ HÀNG
@@ -61,9 +61,9 @@ export function ClientSettingsPage() {
               TIÊU CHUẨN ĐÁNH GIÁ AI
             </label>
             <select className="w-full min-h-[44px] px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-[13.5px] text-slate-800 dark:text-slate-200 focus:outline-none focus:border-amber-500 transition">
-              <option className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">Tiêu chuẩn 5 sao (Nghiêm ngặt)</option>
-              <option className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">Boutique Luxury Bistro (Tiêu chuẩn)</option>
-              <option className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">Premium Casual Dining (Cơ bản)</option>
+              <option className="bg-[#f6f7f9] dark:bg-slate-900 text-slate-800 dark:text-slate-100">Tiêu chuẩn 5 sao (Nghiêm ngặt)</option>
+              <option className="bg-[#f6f7f9] dark:bg-slate-900 text-slate-800 dark:text-slate-100">Boutique Luxury Bistro (Tiêu chuẩn)</option>
+              <option className="bg-[#f6f7f9] dark:bg-slate-900 text-slate-800 dark:text-slate-100">Premium Casual Dining (Cơ bản)</option>
             </select>
           </div>
         </div>

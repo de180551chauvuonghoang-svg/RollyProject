@@ -38,7 +38,7 @@ export function ClientDashboardPage() {
           <button
             type="button"
             onClick={() => alert("Xuất báo cáo định dạng PDF/Excel")}
-            className="min-h-[42px] px-3.5 py-2 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-xl text-[12.5px] font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-2 shadow-2xs transition cursor-pointer"
+            className="min-h-[42px] px-3.5 py-2 bg-[#f6f7f9] dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-xl text-[12.5px] font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-2 shadow-2xs transition cursor-pointer"
           >
             <Download className="w-4 h-4 text-slate-500 dark:text-slate-400" />
             <span>Xuất báo cáo</span>
@@ -54,7 +54,7 @@ export function ClientDashboardPage() {
 
       {/* 2. 4 Key Metric Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-2xs flex items-center justify-between transition-colors">
+        <div className="bg-[#f6f7f9] dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-2xs flex items-center justify-between transition-colors">
           <div>
             <span className="text-[10.5px] font-bold tracking-wider uppercase text-slate-400 dark:text-slate-500">
               NHÂN SỰ ĐANG ĐÀO TẠO
@@ -72,7 +72,7 @@ export function ClientDashboardPage() {
           </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-2xs flex items-center justify-between transition-colors">
+        <div className="bg-[#f6f7f9] dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-2xs flex items-center justify-between transition-colors">
           <div>
             <span className="text-[10.5px] font-bold tracking-wider uppercase text-slate-400 dark:text-slate-500">
               TỶ LỆ TUÂN THỦ SOP
@@ -90,7 +90,7 @@ export function ClientDashboardPage() {
           </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-2xs flex items-center justify-between transition-colors">
+        <div className="bg-[#f6f7f9] dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-2xs flex items-center justify-between transition-colors">
           <div>
             <span className="text-[10.5px] font-bold tracking-wider uppercase text-slate-400 dark:text-slate-500">
               TỔNG GIỜ LUYỆN TẬP AI
@@ -107,7 +107,7 @@ export function ClientDashboardPage() {
           </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-2xs flex items-center justify-between transition-colors">
+        <div className="bg-[#f6f7f9] dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-2xs flex items-center justify-between transition-colors">
           <div>
             <span className="text-[10.5px] font-bold tracking-wider uppercase text-slate-400 dark:text-slate-500">
               KHO SOP HIỆN HÀNH
@@ -128,7 +128,7 @@ export function ClientDashboardPage() {
       {/* 3. Main Dashboard Panels */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
         {/* Left 2 Cols: Leaderboard */}
-        <div className="lg:col-span-2 bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-xs transition-colors">
+        <div className="lg:col-span-2 bg-[#f6f7f9] dark:bg-slate-900 rounded-2xl p-4 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-xs transition-colors">
           <div className="flex items-center justify-between mb-4">
             <div>
               <h3 className="font-sans font-bold text-lg text-slate-900 dark:text-white">
@@ -227,7 +227,7 @@ export function ClientDashboardPage() {
             </Link>
           </div>
 
-          <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-2xs transition-colors">
+          <div className="bg-[#f6f7f9] dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-2xs transition-colors">
             <h4 className="font-bold text-[14px] text-slate-900 dark:text-white mb-2">
               Lối tắt tác vụ Quản lý
             </h4>

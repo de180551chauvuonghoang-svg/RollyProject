@@ -71,7 +71,7 @@ export function ClientEmployeesPage() {
         <div className="flex flex-wrap items-center gap-2.5 self-start sm:self-auto">
           <Link
             href={APP_ROUTES.CLIENT_EMPLOYEES_ALL}
-            className="min-h-[42px] px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-amber-500/50 text-[13px] font-semibold text-slate-700 dark:text-slate-200 inline-flex items-center gap-2 transition"
+            className="min-h-[42px] px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#f6f7f9] dark:bg-slate-900 hover:border-amber-500/50 text-[13px] font-semibold text-slate-700 dark:text-slate-200 inline-flex items-center gap-2 transition"
           >
             <Users className="w-4 h-4 text-amber-600 dark:text-amber-400" />
             <span>Xem tất cả nhân sự</span>
@@ -122,14 +122,14 @@ export function ClientEmployeesPage() {
       </div>
 
       {/* Tabs + Search Bar */}
-      <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+      <div className="bg-[#f6f7f9] dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div className="inline-flex flex-wrap rounded-xl bg-slate-100 dark:bg-slate-800 p-1 border border-slate-200 dark:border-slate-700 self-start">
           <button
             type="button"
             onClick={() => setActiveTab("pending")}
             className={`px-3.5 py-2 rounded-lg text-[12.5px] font-bold transition cursor-pointer ${
               activeTab === "pending"
-                ? "bg-white dark:bg-slate-900 text-amber-700 dark:text-amber-400 shadow-2xs"
+                ? "bg-[#f6f7f9] dark:bg-slate-900 text-amber-700 dark:text-amber-400 shadow-2xs"
                 : "text-slate-600 dark:text-slate-400"
             }`}
           >
@@ -140,7 +140,7 @@ export function ClientEmployeesPage() {
             onClick={() => setActiveTab("active")}
             className={`px-3.5 py-2 rounded-lg text-[12.5px] font-bold transition cursor-pointer ${
               activeTab === "active"
-                ? "bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-2xs"
+                ? "bg-[#f6f7f9] dark:bg-slate-900 text-slate-900 dark:text-white shadow-2xs"
                 : "text-slate-600 dark:text-slate-400"
             }`}
           >
@@ -151,7 +151,7 @@ export function ClientEmployeesPage() {
             onClick={() => setActiveTab("disabled")}
             className={`px-3.5 py-2 rounded-lg text-[12.5px] font-bold transition cursor-pointer ${
               activeTab === "disabled"
-                ? "bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-2xs"
+                ? "bg-[#f6f7f9] dark:bg-slate-900 text-slate-900 dark:text-white shadow-2xs"
                 : "text-slate-600 dark:text-slate-400"
             }`}
           >
@@ -172,7 +172,7 @@ export function ClientEmployeesPage() {
       </div>
 
       {/* Staff Table */}
-      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden">
+      <div className="bg-[#f6f7f9] dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-[13.5px]">
             <thead>
@@ -243,7 +243,7 @@ export function ClientEmployeesPage() {
                           <button
                             type="button"
                             onClick={() => handleDecision(staff.id, "disabled")}
-                            className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-red-50 dark:hover:bg-red-950/40 text-slate-700 dark:text-slate-300 hover:text-red-600 text-[12px] font-semibold inline-flex items-center gap-1 cursor-pointer transition"
+                            className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-[#f6f7f9] dark:bg-slate-800 hover:bg-red-50 dark:hover:bg-red-950/40 text-slate-700 dark:text-slate-300 hover:text-red-600 text-[12px] font-semibold inline-flex items-center gap-1 cursor-pointer transition"
                           >
                             <X className="w-3.5 h-3.5" />
                             <span>Từ chối</span>

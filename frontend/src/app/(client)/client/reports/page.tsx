@@ -32,7 +32,7 @@ export function ClientReportsPage() {
 
       {/* Analytics Highlights */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-xs hover:border-amber-300 dark:hover:border-amber-700 transition">
+        <div className="bg-[#f6f7f9] dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-xs hover:border-amber-300 dark:hover:border-amber-700 transition">
           <span className="text-[10.5px] font-bold tracking-wider text-slate-400 dark:text-slate-500 uppercase">
             THỜI GIAN PHẢN XẠ TRUNG BÌNH
           </span>
@@ -42,7 +42,7 @@ export function ClientReportsPage() {
           </p>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-xs hover:border-amber-300 dark:hover:border-amber-700 transition">
+        <div className="bg-[#f6f7f9] dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-xs hover:border-amber-300 dark:hover:border-amber-700 transition">
           <span className="text-[10.5px] font-bold tracking-wider text-slate-400 dark:text-slate-500 uppercase">
             TỶ LỆ UPSELL THÀNH CÔNG
           </span>
@@ -52,7 +52,7 @@ export function ClientReportsPage() {
           </p>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-xs hover:border-amber-300 dark:hover:border-amber-700 transition">
+        <div className="bg-[#f6f7f9] dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-xs hover:border-amber-300 dark:hover:border-amber-700 transition">
           <span className="text-[10.5px] font-bold tracking-wider text-slate-400 dark:text-slate-500 uppercase">
             CHỈ SỐ HÀI LÒNG KHÁCH HÀNG
           </span>

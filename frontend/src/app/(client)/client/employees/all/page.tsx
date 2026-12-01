@@ -49,7 +49,7 @@ export default function ClientAllEmployeesPage() {
         <button
           type="button"
           onClick={() => alert("Đang xuất báo cáo danh sách 24 nhân sự (.CSV)...")}
-          className="min-h-[42px] px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-[13px] font-semibold text-slate-700 dark:text-slate-200 inline-flex items-center gap-2 hover:border-amber-500/50 cursor-pointer self-start sm:self-auto"
+          className="min-h-[42px] px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#f6f7f9] dark:bg-slate-900 text-[13px] font-semibold text-slate-700 dark:text-slate-200 inline-flex items-center gap-2 hover:border-amber-500/50 cursor-pointer self-start sm:self-auto"
         >
           <Download className="w-4 h-4 text-amber-600 dark:text-amber-400" />
           <span>Xuất báo cáo</span>
@@ -57,7 +57,7 @@ export default function ClientAllEmployeesPage() {
       </div>
 
       {/* Filters */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-col sm:flex-row gap-3 justify-between shadow-2xs">
+      <div className="bg-[#f6f7f9] dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-col sm:flex-row gap-3 justify-between shadow-2xs">
         <div className="relative flex-1 max-w-md">
           <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
           <input
@@ -82,7 +82,7 @@ export default function ClientAllEmployeesPage() {
       </div>
 
       {/* Full Roster Table */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-2xs">
+      <div className="bg-[#f6f7f9] dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-2xs">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-[13.5px]">
             <thead>

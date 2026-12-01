@@ -115,7 +115,7 @@ export function CoursesPage() {
       <EmployeeHeader breadcrumb="Khóa học & Tài liệu SOP" />
 
       {/* 1. Welcome & Stats Banner */}
-      <section className="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-6 lg:p-8 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-6 transition-colors">
+      <section className="bg-[#f6f7f9] dark:bg-slate-900 rounded-2xl p-4 sm:p-6 lg:p-8 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-6 transition-colors">
         <div className="max-w-xl min-w-0">
           <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-950/80 border border-amber-200 dark:border-amber-900 text-amber-700 dark:text-amber-300 text-[11px] font-semibold mb-2.5">
             <BookOpen className="w-3.5 h-3.5" />
@@ -182,7 +182,7 @@ export function CoursesPage() {
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Tìm theo tên bài học, SOP, kỹ năng..."
-            className="w-full min-h-[44px] pl-10 pr-4 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-[13px] text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-amber-500 dark:focus:border-amber-500 focus:ring-2 focus:ring-amber-100 dark:focus:ring-amber-900/40 transition"
+            className="w-full min-h-[44px] pl-10 pr-4 py-2.5 bg-[#f6f7f9] dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-[13px] text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-amber-500 dark:focus:border-amber-500 focus:ring-2 focus:ring-amber-100 dark:focus:ring-amber-900/40 transition"
           />
         </div>
 
@@ -191,12 +191,12 @@ export function CoursesPage() {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="w-full min-h-[44px] appearance-none pl-3.5 pr-8 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-[13px] text-slate-700 dark:text-slate-200 font-medium focus:outline-none focus:border-amber-500 dark:focus:border-amber-500 transition cursor-pointer"
+              className="w-full min-h-[44px] appearance-none pl-3.5 pr-8 py-2.5 bg-[#f6f7f9] dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-[13px] text-slate-700 dark:text-slate-200 font-medium focus:outline-none focus:border-amber-500 dark:focus:border-amber-500 transition cursor-pointer"
             >
-              <option value="all" className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">Trạng thái: Tất cả</option>
-              <option value="completed" className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">Đã hoàn thành 100%</option>
-              <option value="in_progress" className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">Đang học</option>
-              <option value="not_started" className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">Chưa học</option>
+              <option value="all" className="bg-[#f6f7f9] dark:bg-slate-900 text-slate-800 dark:text-slate-100">Trạng thái: Tất cả</option>
+              <option value="completed" className="bg-[#f6f7f9] dark:bg-slate-900 text-slate-800 dark:text-slate-100">Đã hoàn thành 100%</option>
+              <option value="in_progress" className="bg-[#f6f7f9] dark:bg-slate-900 text-slate-800 dark:text-slate-100">Đang học</option>
+              <option value="not_started" className="bg-[#f6f7f9] dark:bg-slate-900 text-slate-800 dark:text-slate-100">Chưa học</option>
             </select>
             <ChevronDown className="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
           </div>
@@ -226,19 +226,19 @@ export function CoursesPage() {
                 {/* Status Pill on Bottom Right */}
                 <div className="absolute bottom-3 right-3">
                   {course.status === "completed" && (
-                    <span className="bg-white/95 dark:bg-slate-900/95 backdrop-blur-xs border border-emerald-300 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-[11px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1 shadow-xs">
+                    <span className="bg-[#f6f7f9]/95 dark:bg-slate-900/95 backdrop-blur-xs border border-emerald-300 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-[11px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1 shadow-xs">
                       <CheckCircle2 className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
                       Hoàn thành 100%
                     </span>
                   )}
                   {course.status === "in_progress" && (
-                    <span className="bg-white/95 dark:bg-slate-900/95 backdrop-blur-xs border border-amber-300 dark:border-amber-800 text-amber-800 dark:text-amber-300 text-[11px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1 shadow-xs">
+                    <span className="bg-[#f6f7f9]/95 dark:bg-slate-900/95 backdrop-blur-xs border border-amber-300 dark:border-amber-800 text-amber-800 dark:text-amber-300 text-[11px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1 shadow-xs">
                       <Clock className="w-3 h-3 text-amber-600 dark:text-amber-400" />
                       Đang học {course.progressPercent}%
                     </span>
                   )}
                   {course.status === "not_started" && (
-                    <span className="bg-white/95 dark:bg-slate-900/95 backdrop-blur-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 text-[11px] font-medium px-2.5 py-1 rounded-full flex items-center gap-1 shadow-xs">
+                    <span className="bg-[#f6f7f9]/95 dark:bg-slate-900/95 backdrop-blur-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 text-[11px] font-medium px-2.5 py-1 rounded-full flex items-center gap-1 shadow-xs">
                       Chưa học
                     </span>
                   )}
@@ -264,7 +264,7 @@ export function CoursesPage() {
             <div className="p-4 sm:p-5 pt-0 grid grid-cols-2 gap-2.5">
               <Link
                 href={APP_ROUTES.EMPLOYEE_LESSON}
-                className="min-h-[42px] py-2 px-3 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/80 border border-slate-200 dark:border-slate-700 rounded-xl text-[12.5px] font-semibold text-slate-700 dark:text-slate-200 flex items-center justify-center gap-1.5 transition cursor-pointer"
+                className="min-h-[42px] py-2 px-3 bg-[#f6f7f9] dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/80 border border-slate-200 dark:border-slate-700 rounded-xl text-[12.5px] font-semibold text-slate-700 dark:text-slate-200 flex items-center justify-center gap-1.5 transition cursor-pointer"
               >
                 {course.type === "video" ? <Play className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" /> : <FileText className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />}
                 <span>{course.type === "video" ? "Xem Video" : "Đọc PDF"}</span>
@@ -288,19 +288,19 @@ export function CoursesPage() {
           Hiển thị 1 - 6 trong tổng số 18 bài học tài liệu
         </div>
         <div className="flex items-center gap-1.5">
-          <button className="min-h-[36px] min-w-[36px] rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-center text-[13px] text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition cursor-pointer">
+          <button className="min-h-[36px] min-w-[36px] rounded-lg border border-slate-200 dark:border-slate-800 bg-[#f6f7f9] dark:bg-slate-900 flex items-center justify-center text-[13px] text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition cursor-pointer">
             &lt;
           </button>
           <button className="min-h-[36px] min-w-[36px] rounded-lg bg-amber-600 text-white font-bold flex items-center justify-center text-[13px] shadow-xs">
             1
           </button>
-          <button className="min-h-[36px] min-w-[36px] rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-center text-[13px] text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition cursor-pointer">
+          <button className="min-h-[36px] min-w-[36px] rounded-lg border border-slate-200 dark:border-slate-800 bg-[#f6f7f9] dark:bg-slate-900 flex items-center justify-center text-[13px] text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition cursor-pointer">
             2
           </button>
-          <button className="min-h-[36px] min-w-[36px] rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-center text-[13px] text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition cursor-pointer">
+          <button className="min-h-[36px] min-w-[36px] rounded-lg border border-slate-200 dark:border-slate-800 bg-[#f6f7f9] dark:bg-slate-900 flex items-center justify-center text-[13px] text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition cursor-pointer">
             3
           </button>
-          <button className="min-h-[36px] min-w-[36px] rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-center text-[13px] text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition cursor-pointer">
+          <button className="min-h-[36px] min-w-[36px] rounded-lg border border-slate-200 dark:border-slate-800 bg-[#f6f7f9] dark:bg-slate-900 flex items-center justify-center text-[13px] text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition cursor-pointer">
             &gt;
           </button>
         </div>

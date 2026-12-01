@@ -55,7 +55,7 @@ function QuizResultContent() {
             onClick={() => router.replace(`${APP_ROUTES.EMPLOYEE_QUIZ_RESULT}?status=pass&score=92`)}
             className={`px-3 py-1.5 rounded-lg text-[12px] font-semibold transition cursor-pointer ${
               isPass
-                ? "bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-400 shadow-2xs"
+                ? "bg-[#f6f7f9] dark:bg-slate-900 text-emerald-700 dark:text-emerald-400 shadow-2xs"
                 : "text-slate-500 dark:text-slate-400"
             }`}
           >
@@ -66,7 +66,7 @@ function QuizResultContent() {
             onClick={() => router.replace(`${APP_ROUTES.EMPLOYEE_QUIZ_RESULT}?status=fail&score=68`)}
             className={`px-3 py-1.5 rounded-lg text-[12px] font-semibold transition cursor-pointer ${
               !isPass
-                ? "bg-white dark:bg-slate-900 text-red-600 dark:text-red-400 shadow-2xs"
+                ? "bg-[#f6f7f9] dark:bg-slate-900 text-red-600 dark:text-red-400 shadow-2xs"
                 : "text-slate-500 dark:text-slate-400"
             }`}
           >
@@ -133,7 +133,7 @@ function QuizResultContent() {
 
       {/* Metrics Row */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="gsap-res-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-2xs">
+        <div className="gsap-res-card bg-[#f6f7f9] dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-2xs">
           <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">
             THỜI GIAN HOÀN TẤT
           </div>
@@ -145,7 +145,7 @@ function QuizResultContent() {
           </div>
         </div>
 
-        <div className="gsap-res-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-2xs">
+        <div className="gsap-res-card bg-[#f6f7f9] dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-2xs">
           <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">
             ĐỘ CHÍNH XÁC
           </div>
@@ -157,7 +157,7 @@ function QuizResultContent() {
           </div>
         </div>
 
-        <div className="gsap-res-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-2xs">
+        <div className="gsap-res-card bg-[#f6f7f9] dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-2xs">
           <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">
             XẾP HẠNG NĂNG LỰC
           </div>
@@ -172,7 +172,7 @@ function QuizResultContent() {
 
       {/* Conditional Detail: Pass Highlights vs Fail Error Diagnosis */}
       {isPass ? (
-        <div className="gsap-res-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-2xs space-y-4">
+        <div className="gsap-res-card bg-[#f6f7f9] dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-2xs space-y-4">
           <div className="flex items-center gap-2 text-sm font-bold text-amber-700 dark:text-amber-400 uppercase tracking-wider">
             <Award className="w-4 h-4" />
             <span>Nhận xét tổng kết &amp; Điểm sáng vượt trội</span>
@@ -182,7 +182,7 @@ function QuizResultContent() {
           </p>
         </div>
       ) : (
-        <div className="gsap-res-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-2xs space-y-4">
+        <div className="gsap-res-card bg-[#f6f7f9] dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-2xs space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 text-sm font-bold text-red-600 dark:text-red-400 uppercase tracking-wider">
               <AlertTriangle className="w-4 h-4" />
@@ -225,7 +225,7 @@ function QuizResultContent() {
       <div className="gsap-res-card flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-3">
         <Link
           href={APP_ROUTES.EMPLOYEE_LESSON}
-          className="min-h-[44px] px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-[13px] font-semibold text-slate-700 dark:text-slate-200 inline-flex items-center justify-center gap-2 hover:border-amber-500/50 transition"
+          className="min-h-[44px] px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#f6f7f9] dark:bg-slate-900 text-[13px] font-semibold text-slate-700 dark:text-slate-200 inline-flex items-center justify-center gap-2 hover:border-amber-500/50 transition"
         >
           <BookOpen className="w-4 h-4" />
           <span>{isPass ? "Xem lại bài học" : "Ôn lại bài học SOP"}</span>

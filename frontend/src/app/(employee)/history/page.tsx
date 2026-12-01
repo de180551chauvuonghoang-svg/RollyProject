@@ -165,7 +165,7 @@ export default function EmployeeHistoryPage() {
       </div>
 
       {/* Filter & Search Bar */}
-      <div className="gsap-hist-item bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between shadow-2xs">
+      <div className="gsap-hist-item bg-[#f6f7f9] dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between shadow-2xs">
         <div className="relative flex-1">
           <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
@@ -196,7 +196,7 @@ export default function EmployeeHistoryPage() {
         {filtered.map((session) => (
           <div
             key={session.id}
-            className="gsap-hist-item bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-2xs space-y-4"
+            className="gsap-hist-item bg-[#f6f7f9] dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-2xs space-y-4"
           >
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
               <div className="space-y-1.5">
@@ -234,7 +234,7 @@ export default function EmployeeHistoryPage() {
 
                 <Link
                   href={APP_ROUTES.EMPLOYEE_ROLEPLAY_FEEDBACK}
-                  className="min-h-[40px] px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-amber-500/50 text-[12.5px] font-semibold text-slate-700 dark:text-slate-200 inline-flex items-center gap-1.5 transition"
+                  className="min-h-[40px] px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#f6f7f9] dark:bg-slate-800 hover:border-amber-500/50 text-[12.5px] font-semibold text-slate-700 dark:text-slate-200 inline-flex items-center gap-1.5 transition"
                 >
                   <FileText className="w-3.5 h-3.5" />
                   <span>Xem báo cáo</span>
@@ -259,13 +259,13 @@ export default function EmployeeHistoryPage() {
                   </div>
                   {session.ratings && (
                     <div className="flex flex-wrap items-center gap-2 text-[11.5px]">
-                      <span className="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-800 font-semibold text-slate-700 dark:text-slate-300">
+                      <span className="px-2 py-0.5 rounded bg-[#f6f7f9] dark:bg-slate-900 border border-amber-200 dark:border-amber-800 font-semibold text-slate-700 dark:text-slate-300">
                         Thái độ: <strong className="text-amber-700 dark:text-amber-400">{session.ratings.attitude}</strong>
                       </span>
-                      <span className="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-800 font-semibold text-slate-700 dark:text-slate-300">
+                      <span className="px-2 py-0.5 rounded bg-[#f6f7f9] dark:bg-slate-900 border border-amber-200 dark:border-amber-800 font-semibold text-slate-700 dark:text-slate-300">
                         Kiến thức: <strong className="text-amber-700 dark:text-amber-400">{session.ratings.knowledge}</strong>
                       </span>
-                      <span className="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-800 font-semibold text-slate-700 dark:text-slate-300">
+                      <span className="px-2 py-0.5 rounded bg-[#f6f7f9] dark:bg-slate-900 border border-amber-200 dark:border-amber-800 font-semibold text-slate-700 dark:text-slate-300">
                         Xử lý khiếu nại: <strong className="text-amber-700 dark:text-amber-400">{session.ratings.resolution}</strong>
                       </span>
                     </div>

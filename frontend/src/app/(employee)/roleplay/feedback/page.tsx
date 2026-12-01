@@ -62,7 +62,7 @@ export default function RoleplayFeedbackPage() {
             onClick={() => setShowManagerFeedback(false)}
             className={`px-3 py-1.5 rounded-lg text-[12px] font-semibold transition cursor-pointer ${
               !showManagerFeedback
-                ? "bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-2xs"
+                ? "bg-[#f6f7f9] dark:bg-slate-900 text-slate-900 dark:text-white shadow-2xs"
                 : "text-slate-500 dark:text-slate-400"
             }`}
           >
@@ -73,7 +73,7 @@ export default function RoleplayFeedbackPage() {
             onClick={() => setShowManagerFeedback(true)}
             className={`px-3 py-1.5 rounded-lg text-[12px] font-semibold transition cursor-pointer ${
               showManagerFeedback
-                ? "bg-white dark:bg-slate-900 text-amber-700 dark:text-amber-400 shadow-2xs"
+                ? "bg-[#f6f7f9] dark:bg-slate-900 text-amber-700 dark:text-amber-400 shadow-2xs"
                 : "text-slate-500 dark:text-slate-400"
             }`}
           >
@@ -140,7 +140,7 @@ export default function RoleplayFeedbackPage() {
       {/* Radar Chart + Pillar Breakdown */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Left: Clean SVG Radar Chart */}
-        <div className="gsap-fb-card lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-2xs flex flex-col items-center justify-between">
+        <div className="gsap-fb-card lg:col-span-5 bg-[#f6f7f9] dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-2xs flex flex-col items-center justify-between">
           <div className="w-full flex items-center justify-between mb-4">
             <h3 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider">
               Biểu đồ Năng lực 5 Trụ cột
@@ -198,7 +198,7 @@ export default function RoleplayFeedbackPage() {
 
         {/* Right: Strengths & Improvements */}
         <div className="gsap-fb-card lg:col-span-7 space-y-5">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-2xs">
+          <div className="bg-[#f6f7f9] dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-2xs">
             <h3 className="text-sm font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider flex items-center gap-2 mb-4">
               <CheckCircle2 className="w-4 h-4" />
               Điểm sáng thực hiện
@@ -216,7 +216,7 @@ export default function RoleplayFeedbackPage() {
             </ul>
           </div>
 
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-2xs">
+          <div className="bg-[#f6f7f9] dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-2xs">
             <h3 className="text-sm font-bold text-amber-700 dark:text-amber-400 uppercase tracking-wider flex items-center gap-2 mb-4">
               <AlertTriangle className="w-4 h-4" />
               Điểm cần cải thiện &amp; Lời khuyên thực chiến
@@ -253,13 +253,13 @@ export default function RoleplayFeedbackPage() {
             </div>
 
             <div className="flex flex-wrap items-center gap-3 text-[12px]">
-              <span className="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-800 font-semibold text-slate-700 dark:text-slate-200">
+              <span className="px-2.5 py-1 rounded-lg bg-[#f6f7f9] dark:bg-slate-900 border border-amber-200 dark:border-amber-800 font-semibold text-slate-700 dark:text-slate-200">
                 Thái độ: <strong className="text-amber-700 dark:text-amber-400">9.5/10</strong>
               </span>
-              <span className="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-800 font-semibold text-slate-700 dark:text-slate-200">
+              <span className="px-2.5 py-1 rounded-lg bg-[#f6f7f9] dark:bg-slate-900 border border-amber-200 dark:border-amber-800 font-semibold text-slate-700 dark:text-slate-200">
                 Kiến thức: <strong className="text-amber-700 dark:text-amber-400">9.0/10</strong>
               </span>
-              <span className="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-800 font-semibold text-slate-700 dark:text-slate-200">
+              <span className="px-2.5 py-1 rounded-lg bg-[#f6f7f9] dark:bg-slate-900 border border-amber-200 dark:border-amber-800 font-semibold text-slate-700 dark:text-slate-200">
                 Xử lý khiếu nại: <strong className="text-amber-700 dark:text-amber-400">8.5/10</strong>
               </span>
             </div>

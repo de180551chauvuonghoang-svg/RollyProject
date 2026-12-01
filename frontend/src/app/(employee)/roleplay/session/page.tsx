@@ -106,7 +106,7 @@ export default function RoleplaySessionPage() {
       <EmployeeHeader breadcrumb="Phòng thực hành Role-play" />
 
       {/* Top Session Control Bar */}
-      <div className="gsap-session-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-2xs">
+      <div className="gsap-session-card bg-[#f6f7f9] dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-2xs">
         <div className="flex items-start sm:items-center gap-3 min-w-0">
           <Link
             href={APP_ROUTES.ROLEPLAY}
@@ -153,7 +153,7 @@ export default function RoleplaySessionPage() {
       {/* Main 2-Column Practice Area */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Left/Center: Transcript & Voice/Text Controls */}
-        <div className="gsap-session-card lg:col-span-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl flex flex-col overflow-hidden shadow-2xs min-h-[520px]">
+        <div className="gsap-session-card lg:col-span-8 bg-[#f6f7f9] dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl flex flex-col overflow-hidden shadow-2xs min-h-[520px]">
           {/* Guest Context Header */}
           <div className="px-5 py-3.5 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
             <div>
@@ -203,7 +203,7 @@ export default function RoleplaySessionPage() {
                 className={`min-h-[44px] px-4 py-2 rounded-xl text-[12.5px] font-bold flex items-center justify-center gap-2 border transition cursor-pointer shrink-0 ${
                   isRecording
                     ? "bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800"
-                    : "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700"
+                    : "bg-[#f6f7f9] dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700"
                 }`}
               >
                 {isRecording ? <Mic className="w-4 h-4" /> : <MicOff className="w-4 h-4" />}
@@ -215,7 +215,7 @@ export default function RoleplaySessionPage() {
                 value={inputText}
                 onChange={(e) => setInputText(e.target.value)}
                 placeholder="Nhập câu trả lời bằng văn bản (nếu mic gặp sự cố)..."
-                className="flex-1 min-h-[44px] px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[13.5px] text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-amber-500"
+                className="flex-1 min-h-[44px] px-4 py-2 rounded-xl bg-[#f6f7f9] dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[13.5px] text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-amber-500"
               />
 
               <button
@@ -231,7 +231,7 @@ export default function RoleplaySessionPage() {
 
         {/* Right: SOP Hints & Criteria Sidebar */}
         <div className="gsap-session-card lg:col-span-4 space-y-4">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-2xs">
+          <div className="bg-[#f6f7f9] dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-2xs">
             <div className="flex items-center justify-between mb-3">
               <span className="text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 flex items-center gap-1.5">
                 <BookOpen className="w-3.5 h-3.5" />
