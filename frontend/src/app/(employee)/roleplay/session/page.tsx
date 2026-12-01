@@ -3,8 +3,9 @@
 import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, ArrowRight, Mic, MicOff, Send } from "lucide-react";
+import { ArrowLeft, ArrowRight, Send } from "lucide-react";
 import { EmployeeHeader } from "@/components/layout/employee/EmployeeHeader";
+import LiquidVoice from "@/components/pinui/LiquidVoice";
 import { APP_ROUTES } from "@/constants/routes";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -143,6 +144,20 @@ export default function RoleplaySessionPage() {
     };
     setMessages((prev) => [...prev, newMsg]);
     setInputText("");
+  };
+
+  const handleVoiceSend = (durationMs: number) => {
+    const secs = Math.max(1, Math.round(durationMs / 1000));
+    const newMsg: ChatMessage = {
+      id: Date.now().toString(),
+      sender: "trainee",
+      initials: "HL",
+      name: "Sommelier (Bạn)",
+      time: formatTime(secondsElapsed),
+      text: `Dạ thưa quý khách, trước khi rót thử, em sẽ kiểm tra mùi ẩm mốc trên nút bần để loại trừ lỗi TCA và đo lại nhiệt độ chai vang ở mức chuẩn 16°C ạ. (Thu âm ${secs}s)`,
+    };
+    setMessages((prev) => [...prev, newMsg]);
+    setIsRecording(true);
   };
 
   return (
@@ -338,24 +353,20 @@ export default function RoleplaySessionPage() {
           </button>
         </form>
 
-        <div className="flex items-center justify-between md:justify-end gap-3.5">
-          <button
-            type="button"
-            onClick={() => setIsRecording(!isRecording)}
-            aria-label={isRecording ? "Tắt micro" : "Bật micro"}
-            className={`w-11 h-11 rounded-full flex items-center justify-center transition cursor-pointer ${
-              isRecording
-                ? "bg-amber-600 hover:bg-amber-700 text-white shadow-sm"
-                : "bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-700"
-            }`}
-          >
-            {isRecording ? <Mic className="w-4 h-4" /> : <MicOff className="w-4 h-4" />}
-          </button>
+        <div className="flex flex-col sm:flex-row items-center justify-between md:justify-end gap-3.5">
+          <div className="w-[310px] h-[104px] rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 shrink-0 shadow-xs">
+            <LiquidVoice
+              theme="dark"
+              fill
+              onSend={handleVoiceSend}
+              onCancel={() => setIsRecording(false)}
+            />
+          </div>
 
           <button
             type="button"
             onClick={() => router.push(APP_ROUTES.EMPLOYEE_ROLEPLAY_FEEDBACK)}
-            className="min-h-[42px] px-5 py-2 rounded-xl text-[13px] font-bold bg-gradient-to-r from-amber-500 via-amber-600 to-amber-700 hover:from-amber-600 hover:to-amber-800 text-white dark:from-amber-400 dark:via-amber-500 dark:to-amber-600 dark:text-slate-950 shadow-sm shadow-amber-600/20 flex items-center gap-2 transition cursor-pointer"
+            className="min-h-[42px] px-5 py-2 rounded-xl text-[13px] font-bold bg-gradient-to-r from-amber-500 via-amber-600 to-amber-700 hover:from-amber-600 hover:to-amber-800 text-white dark:from-amber-400 dark:via-amber-500 dark:to-amber-600 dark:text-slate-950 shadow-sm shadow-amber-600/20 flex items-center gap-2 transition cursor-pointer shrink-0"
           >
             <span>Kết thúc</span>
             <ArrowRight className="w-4 h-4" />

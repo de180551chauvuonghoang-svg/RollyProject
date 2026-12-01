@@ -417,16 +417,6 @@ export default function LiquidVoice({ theme = "light", fill = false, onSend, onC
     let lastBox = "";
 
     const layout = () => {
-      /* continuously keep canvas & layout dimensions synced even during CSS transforms or reflows */
-      const cw = root.clientWidth || root.offsetWidth;
-      const ch = root.clientHeight || root.offsetHeight;
-      if (cw > 0 && ch > 0 && (Math.abs(cw - f.w) > 0.5 || Math.abs(ch - f.h) > 0.5)) {
-        f.w = cw;
-        f.h = ch;
-        f.maxR = Math.hypot(f.w, f.h) / 2 + REVEAL_FEATHER;
-        renderer?.resize(f.w, f.h);
-      }
-
       /* jelly: trade a little height for width while the pill is changing size */
       const k = GLASS.springSizeFactor / 10;
       const squash = Math.max(-0.14, Math.min(0.14, (W.getVelocity() / 5200) * k));
@@ -445,11 +435,9 @@ export default function LiquidVoice({ theme = "light", fill = false, onSend, onC
     /* ── the renderer ── */
     let renderer: ReturnType<typeof createRenderer> = null;
     const measure = () => {
-      /* use layout pixel dimensions (clientWidth/clientHeight) which are immune to ancestor CSS transforms like GSAP scale */
-      const cw = root.clientWidth || root.offsetWidth || root.getBoundingClientRect().width;
-      const ch = root.clientHeight || root.offsetHeight || root.getBoundingClientRect().height;
-      f.w = Math.max(1, cw);
-      f.h = Math.max(1, ch);
+      const r = root.getBoundingClientRect();
+      f.w = Math.max(1, r.width);
+      f.h = Math.max(1, r.height);
       f.maxR = Math.hypot(f.w, f.h) / 2 + REVEAL_FEATHER;
     };
     const start = () => {
@@ -472,30 +460,12 @@ export default function LiquidVoice({ theme = "light", fill = false, onSend, onC
     canvas.addEventListener("webglcontextrestored", start);
     start();
 
-    const ro = new ResizeObserver((entries) => {
-      if (entries[0]?.contentRect) {
-        const cr = entries[0].contentRect;
-        if (cr.width > 0 && cr.height > 0) {
-          f.w = cr.width;
-          f.h = cr.height;
-          f.maxR = Math.hypot(f.w, f.h) / 2 + REVEAL_FEATHER;
-        } else {
-          measure();
-        }
-      } else {
-        measure();
-      }
+    const ro = new ResizeObserver(() => {
+      measure();
       renderer?.resize(f.w, f.h);
       layout();
     });
     ro.observe(root);
-
-    const onWinResize = () => {
-      measure();
-      renderer?.resize(f.w, f.h);
-      layout();
-    };
-    window.addEventListener("resize", onWinResize, { passive: true });
 
     /* ── the frame loop: Motion's render step, after every value has updated, so the
        HTML layer and the glass always draw the same geometry. It only runs while the
@@ -722,7 +692,6 @@ export default function LiquidVoice({ theme = "light", fill = false, onSend, onC
       cancelFrame(loop);
       io.disconnect();
       ro.disconnect();
-      window.removeEventListener("resize", onWinResize);
       document.removeEventListener("visibilitychange", onVisibility);
       canvas.removeEventListener("webglcontextlost", onLost);
       canvas.removeEventListener("webglcontextrestored", start);

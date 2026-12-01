@@ -149,9 +149,7 @@
 }
 
 .plvoice__mic {
-  top: 50%;
   left: 50%;
-  margin-top: -23px;
   margin-left: -23px;
   opacity: 0;
 }
