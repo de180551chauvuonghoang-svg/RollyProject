@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   Plus,
   Sliders,
@@ -67,6 +68,7 @@ const scenariosData: ScenarioItem[] = [
 ];
 
 export function ClientScenariosPage() {
+  const router = useRouter();
   const [viewMode, setViewMode] = useState<"grid" | "table">("grid");
   const [searchTerm, setSearchTerm] = useState("");
   const [difficultyFilter, setDifficultyFilter] = useState("all");
@@ -169,7 +171,8 @@ export function ClientScenariosPage() {
           {filtered.map((item) => (
             <div
               key={item.id}
-              className="bg-[#f6f7f9] dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between hover:border-amber-300 dark:hover:border-amber-700 hover:shadow-md transition"
+              onClick={() => router.push(`${APP_ROUTES.CLIENT_SCENARIOS_VIEW}?id=${item.id}`)}
+              className="bg-[#f6f7f9] dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between hover:border-amber-300 dark:hover:border-amber-700 hover:shadow-md transition cursor-pointer group"
             >
               <div>
                 <div className="flex items-center justify-between mb-2.5 gap-2">
@@ -182,13 +185,13 @@ export function ClientScenariosPage() {
                   </span>
                 </div>
 
-                <h3 className="font-sans font-bold text-[16px] text-slate-900 dark:text-white mb-1">
+                <h3 className="font-sans font-bold text-[16px] leading-snug text-slate-900 dark:text-white group-hover:text-amber-700 dark:group-hover:text-amber-300 transition mb-1 line-clamp-2 min-h-[44px]">
                   {item.title}
                 </h3>
                 <p className="text-[12px] text-amber-600 dark:text-amber-400 font-semibold mb-3">
                   Nhân vật: {item.persona}
                 </p>
-                <p className="text-[13px] text-slate-600 dark:text-slate-300 line-clamp-3 mb-4">
+                <p className="text-[13px] text-slate-600 dark:text-slate-300 line-clamp-3 min-h-[60px] mb-4">
                   {item.description}
                 </p>
               </div>
@@ -201,6 +204,7 @@ export function ClientScenariosPage() {
                 <div className="flex items-center gap-3">
                   <Link
                     href={`${APP_ROUTES.CLIENT_SCENARIOS_VIEW}?id=${item.id}`}
+                    onClick={(e) => e.stopPropagation()}
                     className="text-[12px] font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white inline-flex items-center gap-1"
                   >
                     <Eye className="w-3.5 h-3.5" />
@@ -209,6 +213,7 @@ export function ClientScenariosPage() {
 
                   <Link
                     href={`${APP_ROUTES.CLIENT_SCENARIOS_EDIT}?id=${item.id}&from=list`}
+                    onClick={(e) => e.stopPropagation()}
                     className="text-[12px] font-bold text-amber-600 dark:text-amber-400 hover:underline inline-flex items-center gap-1"
                   >
                     <Sliders className="w-3.5 h-3.5" />
@@ -236,7 +241,8 @@ export function ClientScenariosPage() {
                 {filtered.map((item) => (
                   <tr
                     key={item.id}
-                    className="hover:bg-white/80 dark:hover:bg-slate-800/40 transition"
+                    onClick={() => router.push(`${APP_ROUTES.CLIENT_SCENARIOS_VIEW}?id=${item.id}`)}
+                    className="hover:bg-white/80 dark:hover:bg-slate-800/40 transition cursor-pointer"
                   >
                     <td className="py-3.5 px-5 font-bold text-amber-700 dark:text-amber-400">
                       {item.code}
@@ -261,6 +267,7 @@ export function ClientScenariosPage() {
                       <div className="inline-flex items-center gap-3">
                         <Link
                           href={`${APP_ROUTES.CLIENT_SCENARIOS_VIEW}?id=${item.id}`}
+                          onClick={(e) => e.stopPropagation()}
                           className="text-[12.5px] font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white inline-flex items-center gap-1"
                         >
                           <Eye className="w-3.5 h-3.5" />
@@ -268,6 +275,7 @@ export function ClientScenariosPage() {
                         </Link>
                         <Link
                           href={`${APP_ROUTES.CLIENT_SCENARIOS_EDIT}?id=${item.id}&from=list`}
+                          onClick={(e) => e.stopPropagation()}
                           className="text-[12.5px] font-bold text-amber-600 dark:text-amber-400 hover:underline inline-flex items-center gap-1"
                         >
                           <Sliders className="w-3.5 h-3.5" />
