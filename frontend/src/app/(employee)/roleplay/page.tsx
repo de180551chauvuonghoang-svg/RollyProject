@@ -13,6 +13,7 @@ import {
   RotateCcw
 } from "lucide-react";
 import { EmployeeHeader } from "@/components/layout/employee/EmployeeHeader";
+import { SelectDropdown } from "@/components/common/SelectDropdown";
 
 interface ScenarioItem {
   id: string;
@@ -112,6 +113,9 @@ const scenariosData: ScenarioItem[] = [
 export function RoleplayPage() {
   const [searchTerm, setSearchTerm] = useState("");
   const [activeTab, setActiveTab] = useState<"all" | "basic" | "advanced">("all");
+  const [skillFilter, setSkillFilter] = useState("all");
+  const [personaFilter, setPersonaFilter] = useState("all");
+  const [statusFilter, setStatusFilter] = useState("all");
 
   const filteredScenarios = scenariosData.filter((s) => {
     const matchSearch = s.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -232,34 +236,40 @@ export function RoleplayPage() {
 
         {/* 3 Dropdowns */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
-          <div className="relative">
-            <select className="w-full min-h-[42px] appearance-none pl-3.5 pr-8 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-[12.5px] text-slate-700 dark:text-slate-200 font-medium focus:outline-none focus:border-amber-500 cursor-pointer truncate">
-              <option className="bg-[#f6f7f9] dark:bg-slate-900 text-slate-800 dark:text-slate-100">Nghiệp vụ: Tất cả</option>
-              <option className="bg-[#f6f7f9] dark:bg-slate-900 text-slate-800 dark:text-slate-100">Sommelier / Rượu vang</option>
-              <option className="bg-[#f6f7f9] dark:bg-slate-900 text-slate-800 dark:text-slate-100">Tiếp tân / Đặt bàn</option>
-              <option className="bg-[#f6f7f9] dark:bg-slate-900 text-slate-800 dark:text-slate-100">Xử lý sự cố dịch vụ</option>
-            </select>
-            <ChevronDown className="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 pointer-events-none" />
-          </div>
+          <SelectDropdown
+            value={skillFilter}
+            onChange={setSkillFilter}
+            ariaLabel="Lọc theo nghiệp vụ"
+            options={[
+              { value: "all", label: "Nghiệp vụ: Tất cả" },
+              { value: "sommelier", label: "Sommelier / Rượu vang" },
+              { value: "host", label: "Tiếp tân / Đặt bàn" },
+              { value: "crisis", label: "Xử lý sự cố dịch vụ" },
+            ]}
+          />
 
-          <div className="relative">
-            <select className="w-full min-h-[42px] appearance-none pl-3.5 pr-8 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-[12.5px] text-slate-700 dark:text-slate-200 font-medium focus:outline-none focus:border-amber-500 cursor-pointer truncate">
-              <option className="bg-[#f6f7f9] dark:bg-slate-900 text-slate-800 dark:text-slate-100">Nhân vật AI: Tất cả tính cách</option>
-              <option className="bg-[#f6f7f9] dark:bg-slate-900 text-slate-800 dark:text-slate-100">Khách khó tính / VVIP</option>
-              <option className="bg-[#f6f7f9] dark:bg-slate-900 text-slate-800 dark:text-slate-100">Chuyên gia nếm rượu</option>
-              <option className="bg-[#f6f7f9] dark:bg-slate-900 text-slate-800 dark:text-slate-100">Doanh nhân bận rộn</option>
-            </select>
-            <ChevronDown className="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 pointer-events-none" />
-          </div>
+          <SelectDropdown
+            value={personaFilter}
+            onChange={setPersonaFilter}
+            ariaLabel="Lọc theo nhân vật"
+            options={[
+              { value: "all", label: "Nhân vật: Tất cả tính cách" },
+              { value: "vvip", label: "Khách khó tính / VVIP" },
+              { value: "expert", label: "Chuyên gia nếm rượu" },
+              { value: "exec", label: "Doanh nhân bận rộn" },
+            ]}
+          />
 
-          <div className="relative">
-            <select className="w-full min-h-[42px] appearance-none pl-3.5 pr-8 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-[12.5px] text-slate-700 dark:text-slate-200 font-medium focus:outline-none focus:border-amber-500 cursor-pointer truncate">
-              <option className="bg-[#f6f7f9] dark:bg-slate-900 text-slate-800 dark:text-slate-100">Trạng thái: Tất cả</option>
-              <option className="bg-[#f6f7f9] dark:bg-slate-900 text-slate-800 dark:text-slate-100">Chưa luyện tập</option>
-              <option className="bg-[#f6f7f9] dark:bg-slate-900 text-slate-800 dark:text-slate-100">Đã đạt điểm xuất sắc (&gt;80)</option>
-            </select>
-            <ChevronDown className="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 pointer-events-none" />
-          </div>
+          <SelectDropdown
+            value={statusFilter}
+            onChange={setStatusFilter}
+            ariaLabel="Lọc theo trạng thái"
+            options={[
+              { value: "all", label: "Trạng thái: Tất cả" },
+              { value: "pending", label: "Chưa luyện tập" },
+              { value: "done", label: "Đã đạt điểm xuất sắc (>80)" },
+            ]}
+          />
         </div>
       </div>
 

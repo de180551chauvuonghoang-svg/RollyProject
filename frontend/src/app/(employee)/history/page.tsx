@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { EmployeeHeader } from "@/components/layout/employee/EmployeeHeader";
 import { SpotlightCard } from "@/components/reactbits/SpotlightCard";
+import { SelectDropdown } from "@/components/common/SelectDropdown";
 import { APP_ROUTES } from "@/constants/routes";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -177,18 +178,17 @@ export default function EmployeeHistoryPage() {
           />
         </div>
 
-        <div className="relative w-full md:w-56">
-          <select
-            value={feedbackFilter}
-            onChange={(e) => setFeedbackFilter(e.target.value)}
-            className="w-full min-h-[42px] appearance-none pl-3.5 pr-9 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-[13px] font-medium text-slate-700 dark:text-slate-200 focus:outline-none focus:border-amber-500 cursor-pointer"
-          >
-            <option value="all">Phản hồi: Tất cả</option>
-            <option value="manager">Có nhận xét Quản lý</option>
-            <option value="system">Chỉ đánh giá Hệ thống</option>
-          </select>
-          <ChevronDown className="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-        </div>
+        <SelectDropdown
+          value={feedbackFilter}
+          onChange={setFeedbackFilter}
+          ariaLabel="Lọc theo phản hồi"
+          className="w-full md:w-56"
+          options={[
+            { value: "all", label: "Phản hồi: Tất cả" },
+            { value: "manager", label: "Có nhận xét Quản lý" },
+            { value: "system", label: "Chỉ đánh giá Hệ thống" },
+          ]}
+        />
       </div>
 
       {/* Practice Sessions List */}

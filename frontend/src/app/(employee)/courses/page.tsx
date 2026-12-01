@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { EmployeeHeader } from "@/components/layout/employee/EmployeeHeader";
 import { SpotlightCard } from "@/components/reactbits/SpotlightCard";
+import { SelectDropdown } from "@/components/common/SelectDropdown";
 
 interface CourseItem {
   id: string;
@@ -187,19 +188,18 @@ export function CoursesPage() {
         </div>
 
         <div className="flex items-center gap-2 w-full sm:w-auto">
-          <div className="relative w-full sm:w-52">
-            <select
-              value={statusFilter}
-              onChange={(e) => setStatusFilter(e.target.value)}
-              className="w-full min-h-[44px] appearance-none pl-3.5 pr-8 py-2.5 bg-[#f6f7f9] dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-[13px] text-slate-700 dark:text-slate-200 font-medium focus:outline-none focus:border-amber-500 dark:focus:border-amber-500 transition cursor-pointer"
-            >
-              <option value="all" className="bg-[#f6f7f9] dark:bg-slate-900 text-slate-800 dark:text-slate-100">Trạng thái: Tất cả</option>
-              <option value="completed" className="bg-[#f6f7f9] dark:bg-slate-900 text-slate-800 dark:text-slate-100">Đã hoàn thành 100%</option>
-              <option value="in_progress" className="bg-[#f6f7f9] dark:bg-slate-900 text-slate-800 dark:text-slate-100">Đang học</option>
-              <option value="not_started" className="bg-[#f6f7f9] dark:bg-slate-900 text-slate-800 dark:text-slate-100">Chưa học</option>
-            </select>
-            <ChevronDown className="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
-          </div>
+          <SelectDropdown
+            value={statusFilter}
+            onChange={setStatusFilter}
+            ariaLabel="Lọc theo trạng thái bài học"
+            className="w-full sm:w-56"
+            options={[
+              { value: "all", label: "Trạng thái: Tất cả" },
+              { value: "completed", label: "Đã hoàn thành 100%" },
+              { value: "in_progress", label: "Đang học" },
+              { value: "not_started", label: "Chưa học" },
+            ]}
+          />
         </div>
       </div>
 
