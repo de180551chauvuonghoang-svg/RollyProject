@@ -86,8 +86,49 @@ export default function ClientAllEmployeesPage() {
         />
       </div>
 
-      {/* Full Roster Table */}
-      <div className="bg-[#f6f7f9] dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-2xs">
+      {/* Mobile Cards View */}
+      <div className="md:hidden space-y-3">
+        {filtered.map((emp) => (
+          <div
+            key={emp.id}
+            onClick={() => router.push(`${APP_ROUTES.CLIENT_EMPLOYEES_DETAIL}?id=${emp.id}&from=all`)}
+            className="p-4 rounded-2xl bg-[#f6f7f9] dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xs space-y-3 cursor-pointer active:scale-[0.99] transition"
+          >
+            <div className="flex items-start justify-between gap-2">
+              <div className="min-w-0">
+                <div className="font-bold text-[14.5px] text-slate-900 dark:text-white truncate">
+                  {emp.name}
+                </div>
+                <div className="text-[11.5px] text-slate-400">
+                  {emp.code} • {emp.role}
+                </div>
+              </div>
+              <span className="px-2 py-0.5 rounded-md bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/60 text-[11px] font-semibold whitespace-nowrap shrink-0">
+                {emp.branch}
+              </span>
+            </div>
+
+            <div className="flex items-center justify-between pt-2.5 border-t border-slate-200/70 dark:border-slate-800 text-[12.5px]">
+              <div className="flex items-center gap-4">
+                <span className="text-slate-500 dark:text-slate-400">
+                  SOP: <strong className="text-slate-800 dark:text-slate-200">{emp.progress}</strong>
+                </span>
+                <span className="text-slate-500 dark:text-slate-400">
+                  Điểm TB: <strong className="text-slate-900 dark:text-white">{emp.score}/100</strong>
+                </span>
+              </div>
+
+              <span className="text-[12px] font-semibold text-amber-700 dark:text-amber-400 inline-flex items-center gap-0.5">
+                <span>Chi tiết</span>
+                <ChevronRight className="w-3.5 h-3.5" />
+              </span>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Desktop Full Roster Table */}
+      <div className="hidden md:block bg-[#f6f7f9] dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-2xs">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-[13.5px]">
             <thead>
