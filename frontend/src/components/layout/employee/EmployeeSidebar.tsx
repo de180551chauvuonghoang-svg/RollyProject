@@ -80,7 +80,7 @@ export function EmployeeSidebar({ isOpen, onClose }: EmployeeSidebarProps) {
           </p>
 
           {/* Nav Items */}
-          <nav className="space-y-2">
+          <nav className="space-y-1.5">
             {navItems.map((item) => {
               const isActive = pathname.startsWith(item.href) || (item.href === "/courses" && pathname === "/");
               return (
@@ -89,20 +89,25 @@ export function EmployeeSidebar({ isOpen, onClose }: EmployeeSidebarProps) {
                   href={item.href}
                   onClick={onClose}
                   className={cn(
-                    "flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[13.5px] transition-all min-h-[44px]",
+                    "group relative flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[13.5px] transition-all duration-200 min-h-[42px]",
                     isActive
-                      ? "bg-amber-50 dark:bg-amber-950/50 text-amber-900 dark:text-amber-200 font-bold border-2 border-amber-500/80 dark:border-amber-500 shadow-xs"
-                      : "bg-[#eaedf2]/70 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 font-semibold border border-slate-300/70 dark:border-slate-700/80 hover:bg-amber-50/60 dark:hover:bg-amber-950/30 hover:border-amber-400/70 dark:hover:border-amber-600/70 hover:text-slate-900 dark:hover:text-white shadow-2xs"
+                      ? "bg-gradient-to-r from-amber-500/15 via-amber-500/8 to-amber-500/5 dark:from-amber-400/20 dark:via-amber-500/10 dark:to-transparent text-amber-900 dark:text-amber-200 font-bold border border-amber-400/35 dark:border-amber-500/30 shadow-2xs"
+                      : "bg-slate-200/45 dark:bg-slate-800/40 text-slate-700 dark:text-slate-300 font-medium border border-transparent hover:bg-slate-200/80 dark:hover:bg-slate-800/75 hover:text-slate-900 dark:hover:text-white"
                   )}
                 >
-                  <span>{item.label}</span>
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    {isActive && (
+                      <span className="w-1 h-4 rounded-full bg-amber-600 dark:bg-amber-400 shrink-0" aria-hidden="true" />
+                    )}
+                    <span className="truncate">{item.label}</span>
+                  </div>
                   {item.badge && (
                     <span
                       className={cn(
-                        "px-2.5 py-0.5 rounded-full text-[11px] font-bold",
+                        "px-2 py-0.5 rounded-full text-[11px] font-bold transition-colors",
                         isActive
-                          ? "bg-amber-500 text-white dark:text-slate-950"
-                          : "bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800"
+                          ? "bg-amber-600 text-white dark:bg-amber-400 dark:text-slate-950"
+                          : "bg-white/80 dark:bg-slate-900/80 text-amber-800 dark:text-amber-300"
                       )}
                     >
                       {item.badge}
