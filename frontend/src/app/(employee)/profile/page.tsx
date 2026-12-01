@@ -4,14 +4,12 @@ import React, { useRef } from "react";
 import Link from "next/link";
 import {
   Award,
-  BookOpen,
   CheckCircle2,
   Mail,
   MapPin,
   Mic,
   Phone,
   ShieldCheck,
-  Sparkles,
   TrendingUp,
 } from "lucide-react";
 import { EmployeeHeader } from "@/components/layout/employee/EmployeeHeader";
@@ -149,8 +147,7 @@ export default function EmployeeProfilePage() {
           <div className="text-2xl font-black text-slate-900 dark:text-white">
             16 <span className="text-sm font-semibold text-slate-500">/ 20 tài liệu</span>
           </div>
-          <div className="text-[12px] text-emerald-600 dark:text-emerald-400 font-semibold mt-1 inline-flex items-center gap-1">
-            <BookOpen className="w-3.5 h-3.5" />
+          <div className="text-[12px] text-emerald-600 dark:text-emerald-400 font-semibold mt-1">
             Đạt chuẩn kỳ kiểm tra tuần
           </div>
         </div>
@@ -159,8 +156,7 @@ export default function EmployeeProfilePage() {
           <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">
             XẾP HẠNG HIỆN TẠI
           </div>
-          <div className="text-xl font-black text-slate-900 dark:text-white flex items-center gap-2">
-            <Sparkles className="w-5 h-5 text-amber-500" />
+          <div className="text-xl font-black text-slate-900 dark:text-white">
             Haute Silver
           </div>
           <div className="text-[12px] text-slate-500 dark:text-slate-400 mt-1">
