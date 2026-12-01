@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState, useRef } from "react";
+import React, { Suspense, useState, useRef } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import {
   ArrowLeft,
   Send,
@@ -124,7 +125,49 @@ const sessionHistory: SessionEvaluation[] = [
   },
 ];
 
-export default function ClientEmployeeDetailPage() {
+const employeeProfiles: Record<
+  string,
+  { initials: string; name: string; code: string; role: string; level: string; avgScore: string }
+> = {
+  long: {
+    initials: "HL",
+    name: "Nguyễn Hoàng Long",
+    code: "EMP-2024-012",
+    role: "Head Sommelier",
+    level: "Palace Standard Level 2",
+    avgScore: "84.2",
+  },
+  anh: {
+    initials: "MA",
+    name: "Trần Mai Anh",
+    code: "EMP-2024-015",
+    role: "Captain (Trưởng ca)",
+    level: "Palace Standard Level 2",
+    avgScore: "82.0",
+  },
+  bao: {
+    initials: "QB",
+    name: "Lê Quốc Bảo",
+    code: "EMP-2024-023",
+    role: "Bartender Specialist",
+    level: "Palace Standard Level 1",
+    avgScore: "76.5",
+  },
+  default: {
+    initials: "BT",
+    name: "Lê Bảo Trâm",
+    code: "EMP-2024-089",
+    role: "Trainee Waitstaff / Sommelier Apprentice",
+    level: "Palace Standard Level 2",
+    avgScore: "85.0",
+  },
+};
+
+function ClientEmployeeDetailContent() {
+  const searchParams = useSearchParams();
+  const empId = searchParams.get("id") || "default";
+  const profile = employeeProfiles[empId] || employeeProfiles.default;
+
   const containerRef = useRef<HTMLDivElement>(null);
   const feedbackInputRef = useRef<HTMLTextAreaElement>(null);
   const [selectedSession, setSelectedSession] = useState<SessionEvaluation | null>(null);
@@ -187,23 +230,23 @@ export default function ClientEmployeeDetailPage() {
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="flex items-start gap-4">
             <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-500 to-amber-700 text-white font-black text-lg flex items-center justify-center shrink-0">
-              BT
+              {profile.initials}
             </div>
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-2">
                 <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
-                  Lê Bảo Trâm
+                  {profile.name}
                 </h1>
                 <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
                   Đang hoạt động
                 </span>
               </div>
               <div className="text-[13px] font-medium text-slate-600 dark:text-slate-300">
-                Mã: <strong>EMP-2024-089</strong> • Trainee Waitstaff / Sommelier Apprentice
+                Mã: <strong>{profile.code}</strong> • {profile.role}
               </div>
               <div className="text-[12px] text-slate-500 dark:text-slate-400">
                 The Landmark Dining Lounge (Chi nhánh Q.1) • Tham gia: 15/09/2024 (40 ngày rèn luyện) • Cấp độ:{" "}
-                <strong className="text-amber-700 dark:text-amber-400">Palace Standard Level 2</strong>
+                <strong className="text-amber-700 dark:text-amber-400">{profile.level}</strong>
               </div>
             </div>
           </div>
@@ -214,7 +257,7 @@ export default function ClientEmployeeDetailPage() {
                 ĐIỂM THỰC CHIẾN TB
               </div>
               <div className="text-3xl font-black text-amber-600 dark:text-amber-400">
-                85.0 <span className="text-sm font-semibold text-slate-400">/ 100</span>
+                {profile.avgScore} <span className="text-sm font-semibold text-slate-400">/ 100</span>
               </div>
             </div>
           </div>
@@ -515,5 +558,13 @@ export default function ClientEmployeeDetailPage() {
         </div>
       )}
     </div>
+  );
+}
+
+export default function ClientEmployeeDetailPage() {
+  return (
+    <Suspense fallback={null}>
+      <ClientEmployeeDetailContent />
+    </Suspense>
   );
 }

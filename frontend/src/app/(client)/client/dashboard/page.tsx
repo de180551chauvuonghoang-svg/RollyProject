@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { 
   Users, 
   FileText, 
@@ -17,6 +18,7 @@ import { ClientHeader } from "@/components/layout/client/ClientHeader";
 import { APP_ROUTES } from "@/constants/routes";
 
 export function ClientDashboardPage() {
+  const router = useRouter();
   return (
     <div className="space-y-4 sm:space-y-6">
       <ClientHeader breadcrumb="Tổng quan chi nhánh" />
@@ -137,8 +139,11 @@ export function ClientDashboardPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
-                <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
-                  <td className="py-3 px-3 font-semibold text-slate-900 dark:text-white flex items-center gap-2">
+                <tr
+                  onClick={() => router.push(`${APP_ROUTES.CLIENT_EMPLOYEES_DETAIL}?id=long`)}
+                  className="hover:bg-white dark:hover:bg-slate-800/60 transition cursor-pointer group"
+                >
+                  <td className="py-3 px-3 font-semibold text-slate-900 dark:text-white group-hover:text-amber-700 dark:group-hover:text-amber-400 flex items-center gap-2 transition">
                     <span className="w-6 h-6 rounded-full bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-300 font-bold text-[11px] flex items-center justify-center">1</span>
                     <span>Nguyễn Hoàng Long</span>
                   </td>
@@ -152,8 +157,11 @@ export function ClientDashboardPage() {
                   </td>
                 </tr>
 
-                <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
-                  <td className="py-3 px-3 font-semibold text-slate-900 dark:text-white flex items-center gap-2">
+                <tr
+                  onClick={() => router.push(`${APP_ROUTES.CLIENT_EMPLOYEES_DETAIL}?id=anh`)}
+                  className="hover:bg-white dark:hover:bg-slate-800/60 transition cursor-pointer group"
+                >
+                  <td className="py-3 px-3 font-semibold text-slate-900 dark:text-white group-hover:text-amber-700 dark:group-hover:text-amber-400 flex items-center gap-2 transition">
                     <span className="w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold text-[11px] flex items-center justify-center">2</span>
                     <span>Trần Mai Anh</span>
                   </td>
@@ -167,8 +175,11 @@ export function ClientDashboardPage() {
                   </td>
                 </tr>
 
-                <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
-                  <td className="py-3 px-3 font-semibold text-slate-900 dark:text-white flex items-center gap-2">
+                <tr
+                  onClick={() => router.push(`${APP_ROUTES.CLIENT_EMPLOYEES_DETAIL}?id=bao`)}
+                  className="hover:bg-white dark:hover:bg-slate-800/60 transition cursor-pointer group"
+                >
+                  <td className="py-3 px-3 font-semibold text-slate-900 dark:text-white group-hover:text-amber-700 dark:group-hover:text-amber-400 flex items-center gap-2 transition">
                     <span className="w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold text-[11px] flex items-center justify-center">3</span>
                     <span>Lê Quốc Bảo</span>
                   </td>
