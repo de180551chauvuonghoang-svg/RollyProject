@@ -121,8 +121,8 @@ export function CoursesPage() {
             <BookOpen className="w-3.5 h-3.5" />
             <span>Chương trình Đào tạo Tiêu chuẩn 2026</span>
           </div>
-          <h1 className="font-sans text-xl sm:text-2xl lg:text-[26px] font-bold text-slate-900 dark:text-white tracking-tight mb-2">
-            Xin chào, Sommelier Nguyễn Hoàng Long 👋
+          <h1 className="font-serif text-2xl sm:text-3xl lg:text-[32px] font-bold text-slate-900 dark:text-white tracking-tight mb-2">
+            Xin chào, Sommelier Nguyễn Hoàng Long
           </h1>
           <p className="text-slate-600 dark:text-slate-300 text-[13px] sm:text-[14px] leading-relaxed mb-4">
             Lộ trình Chuyên gia Rượu vang &amp; Dịch vụ Bàn Cao cấp (Level 2). Đã hoàn thành 78% chỉ tiêu học tập chuyên sâu tháng này.
