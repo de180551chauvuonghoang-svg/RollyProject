@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { APP_ROUTES } from "@/constants/routes";
 import { 
   Search, 
   ChevronDown, 
@@ -342,32 +343,29 @@ export function RoleplayPage() {
 
               {scenario.recordScore !== null ? (
                 <div className="grid grid-cols-2 gap-2">
-                  <button 
-                    type="button"
-                    onClick={() => alert(`Bắt đầu luyện tập lại: ${scenario.title}`)}
+                  <Link
+                    href={APP_ROUTES.EMPLOYEE_ROLEPLAY_SESSION}
                     className="min-h-[44px] py-2.5 px-3 bg-gradient-to-r from-amber-500 via-amber-600 to-amber-700 hover:from-amber-600 hover:to-amber-800 text-white dark:from-amber-400 dark:via-amber-500 dark:to-amber-600 dark:hover:from-amber-300 dark:hover:to-amber-500 dark:text-slate-950 shadow-sm shadow-amber-600/15 border border-amber-600/30 dark:border-amber-300/40 rounded-xl text-[12.5px] font-bold flex items-center justify-center gap-1.5 transition shadow-xs cursor-pointer"
                   >
                     <Play className="w-3.5 h-3.5 fill-current" />
                     <span>Luyện lại</span>
-                  </button>
-                  <button 
-                    type="button"
-                    onClick={() => alert(`Xem lại phiên trước: ${scenario.title}`)}
+                  </Link>
+                  <Link
+                    href={APP_ROUTES.EMPLOYEE_ROLEPLAY_FEEDBACK}
                     className="min-h-[44px] py-2.5 px-3 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 rounded-xl text-[12.5px] font-semibold text-slate-700 dark:text-slate-200 flex items-center justify-center gap-1.5 transition cursor-pointer"
                   >
                     <RotateCcw className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
                     <span>Xem lại</span>
-                  </button>
+                  </Link>
                 </div>
               ) : (
-                <button 
-                  type="button"
-                  onClick={() => alert(`Bắt đầu phòng luyện tập AI cho kịch bản: ${scenario.title}`)}
+                <Link
+                  href={APP_ROUTES.EMPLOYEE_ROLEPLAY_SESSION}
                   className="w-full min-h-[44px] py-2.5 px-4 bg-gradient-to-r from-amber-500 via-amber-600 to-amber-700 hover:from-amber-600 hover:to-amber-800 text-white dark:from-amber-400 dark:via-amber-500 dark:to-amber-600 dark:hover:from-amber-300 dark:hover:to-amber-500 dark:text-slate-950 shadow-sm shadow-amber-600/15 border border-amber-600/30 dark:border-amber-300/40 rounded-xl text-[13px] font-bold flex items-center justify-center gap-2 transition shadow-xs cursor-pointer"
                 >
                   <Play className="w-3.5 h-3.5 fill-current" />
                   <span>Bắt đầu luyện tập AI</span>
-                </button>
+                </Link>
               )}
             </div>
           </div>

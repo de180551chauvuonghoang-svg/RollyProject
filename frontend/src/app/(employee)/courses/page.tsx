@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
+import { APP_ROUTES } from "@/constants/routes";
 import { 
   Search, 
   ChevronDown, 
@@ -260,23 +262,21 @@ export function CoursesPage() {
 
             {/* Bottom Actions */}
             <div className="p-4 sm:p-5 pt-0 grid grid-cols-2 gap-2.5">
-              <button 
-                type="button"
-                onClick={() => alert(`Đang mở tài liệu: ${course.title}`)}
+              <Link
+                href={APP_ROUTES.EMPLOYEE_LESSON}
                 className="min-h-[42px] py-2 px-3 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/80 border border-slate-200 dark:border-slate-700 rounded-xl text-[12.5px] font-semibold text-slate-700 dark:text-slate-200 flex items-center justify-center gap-1.5 transition cursor-pointer"
               >
                 {course.type === "video" ? <Play className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" /> : <FileText className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />}
                 <span>{course.type === "video" ? "Xem Video" : "Đọc PDF"}</span>
-              </button>
+              </Link>
 
-              <button 
-                type="button"
-                onClick={() => alert(`Bắt đầu bài kiểm tra cho: ${course.code}`)}
+              <Link
+                href={APP_ROUTES.EMPLOYEE_QUIZ}
                 className="min-h-[42px] py-2 px-3 bg-gradient-to-r from-amber-500 via-amber-600 to-amber-700 hover:from-amber-600 hover:to-amber-800 text-white dark:from-amber-400 dark:via-amber-500 dark:to-amber-600 dark:hover:from-amber-300 dark:hover:to-amber-500 dark:text-slate-950 shadow-sm shadow-amber-600/15 border border-amber-600/30 dark:border-amber-300/40 rounded-xl text-[12.5px] font-bold flex items-center justify-center gap-1.5 transition shadow-xs cursor-pointer"
               >
                 <Award className="w-3.5 h-3.5" />
                 <span>Kiểm tra</span>
-              </button>
+              </Link>
             </div>
           </SpotlightCard>
         ))}

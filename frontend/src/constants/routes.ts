@@ -5,7 +5,12 @@ export const APP_ROUTES = {
 
   // 1. Employee Portal (Nhân viên / Học viên)
   EMPLOYEE_COURSES: "/courses",
+  EMPLOYEE_LESSON: "/courses/lesson",
+  EMPLOYEE_QUIZ: "/courses/quiz",
+  EMPLOYEE_QUIZ_RESULT: "/courses/quiz/result",
   EMPLOYEE_ROLEPLAY: "/roleplay",
+  EMPLOYEE_ROLEPLAY_SESSION: "/roleplay/session",
+  EMPLOYEE_ROLEPLAY_FEEDBACK: "/roleplay/feedback",
   EMPLOYEE_HISTORY: "/history",
   EMPLOYEE_PROFILE: "/profile",
   EMPLOYEE_SETTINGS: "/settings",
