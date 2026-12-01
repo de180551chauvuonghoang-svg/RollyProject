@@ -84,19 +84,19 @@ export function LandingFooter() {
         <div className="gsap-footer-banner mb-14 sm:mb-16">
           <SpotlightCard
             spotlightColor="rgba(245, 158, 11, 0.15)"
-            className="p-6 sm:p-8 rounded-3xl border border-slate-800/90 bg-slate-900/70 backdrop-blur-xl shadow-2xl relative overflow-hidden"
+            className="p-6 sm:p-8 rounded-3xl !border-slate-800/90 !bg-slate-900/95 backdrop-blur-xl shadow-2xl relative overflow-hidden"
           >
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 sm:gap-8">
               <div className="max-w-xl">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-300 text-[11px] font-bold tracking-wide uppercase mb-3">
-                  <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-                  <ShinyText text="Dịch vụ Tư vấn Triển khai F&B 5★" speed={4} />
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[11px] font-bold tracking-wide uppercase mb-3">
+                  <Award className="w-3.5 h-3.5 text-amber-400" />
+                  <ShinyText text="Dịch vụ Tư vấn Triển khai F&B 5★" speed={4} className="text-amber-200" />
                 </div>
                 <h3 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight leading-snug mb-2">
                   Chuẩn hóa nghiệp vụ đội ngũ &amp; tăng tốc doanh thu nhà hàng
                 </h3>
-                <p className="text-[13.5px] text-slate-400 leading-relaxed">
-                  Đăng ký nhận bộ tài liệu <strong className="text-slate-200">20 Kịch bản Xử lý Tình huống Sommelier &amp; VIP Service</strong> chuẩn Michelin Guide 2026.
+                <p className="text-[13.5px] text-slate-300 leading-relaxed">
+                  Đăng ký nhận bộ tài liệu <strong className="text-amber-200">20 Kịch bản Xử lý Tình huống Sommelier &amp; VIP Service</strong> chuẩn Michelin Guide 2026.
                 </p>
               </div>
 

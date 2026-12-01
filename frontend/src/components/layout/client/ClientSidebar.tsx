@@ -10,7 +10,6 @@ import {
   Bot,
   BarChart3,
   Settings,
-  Store,
   X,
   ExternalLink
 } from "lucide-react";
@@ -79,8 +78,7 @@ export function ClientSidebar({ isOpen, onClose }: ClientSidebarProps) {
           </div>
 
           {/* Current Branch Badge */}
-          <div className="mb-5 px-3 py-2 bg-blue-50 dark:bg-blue-950/60 border border-blue-100 dark:border-blue-900/60 rounded-xl flex items-center gap-2 text-[12px] text-blue-900 dark:text-blue-300 font-medium">
-            <Store className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400 shrink-0" />
+          <div className="mb-5 px-3 py-2 bg-blue-50 dark:bg-blue-950/60 border border-blue-100 dark:border-blue-900/60 rounded-xl flex items-center text-[12px] text-blue-900 dark:text-blue-300 font-medium">
             <span className="truncate">The Landmark Dining</span>
           </div>
 

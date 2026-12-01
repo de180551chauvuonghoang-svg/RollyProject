@@ -9,8 +9,7 @@ import {
   Bot, 
   History, 
   UserCircle, 
-  Settings, 
-  Store,
+  Settings,
   X,
   ExternalLink
 } from "lucide-react";
@@ -78,8 +77,7 @@ export function EmployeeSidebar({ isOpen, onClose }: EmployeeSidebarProps) {
           </div>
 
           {/* Branch / Store Badge */}
-          <div className="mb-5 px-3 py-2 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-xl flex items-center gap-2 text-[12px] text-slate-700 dark:text-slate-300 font-medium">
-            <Store className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400 shrink-0" />
+          <div className="mb-5 px-3 py-2 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-xl flex items-center text-[12px] text-slate-700 dark:text-slate-300 font-medium">
             <span className="truncate">The Landmark Dining</span>
           </div>
 
