@@ -238,31 +238,33 @@ export function ClientSopLibraryPage() {
                 )}
               </div>
 
-              <h3 className="font-sans font-bold text-[16px] text-slate-900 dark:text-white mb-2">
+              <h3 className="font-sans font-bold text-[16px] leading-snug text-slate-900 dark:text-white mb-2 line-clamp-2 min-h-[44px]">
                 {doc.title}
               </h3>
 
-              <p className="text-[13px] text-slate-600 dark:text-slate-300 line-clamp-2 mb-3">
+              <p className="text-[13px] leading-relaxed text-slate-600 dark:text-slate-300 line-clamp-2 min-h-[42px] mb-4">
                 {doc.description}
               </p>
+            </div>
 
+            <div className="space-y-3">
               {doc.fileName && (
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11.5px] text-slate-500 dark:text-slate-400 mb-3 max-w-full">
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11.5px] text-slate-500 dark:text-slate-400 max-w-full">
                   <FileText className="w-3.5 h-3.5 text-amber-600 shrink-0" />
                   <span className="truncate">{doc.fileName}</span>
                 </div>
               )}
-            </div>
 
-            <div className="pt-3 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between text-[12px] text-slate-500 dark:text-slate-400">
-              <span>Cập nhật: {doc.updatedAt}</span>
-              <button
-                type="button"
-                onClick={() => openEditModal(doc)}
-                className="text-amber-600 dark:text-amber-400 font-semibold hover:underline cursor-pointer"
-              >
-                Chỉnh sửa
-              </button>
+              <div className="pt-3 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between text-[12px] text-slate-500 dark:text-slate-400">
+                <span>Cập nhật: {doc.updatedAt}</span>
+                <button
+                  type="button"
+                  onClick={() => openEditModal(doc)}
+                  className="text-amber-600 dark:text-amber-400 font-semibold hover:underline cursor-pointer"
+                >
+                  Chỉnh sửa
+                </button>
+              </div>
             </div>
           </div>
         ))}
